@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>Mobeen Ul Islam — Software Engineering, Data Science &amp; ML Portfolio</title>
+    <meta
+      name="description"
+      content="Personal portfolio of Mobeen Ul Islam — Software Engineering Graduate from Abbottabad University of Science and Technology focused on Python, Data Science, Machine Learning, and AI."
+    />
+    <meta
+      name="keywords"
+      content="Mobeen Ul Islam, Software Engineer, Data Science, Machine Learning, Python, AI, Abbottabad, Pakistan, Portfolio"
+    />
+    <meta name="author" content="Mobeen Ul Islam" />
+    <meta name="theme-color" content="#05070B" />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Mobeen Ul Islam — Software Engineering &amp; Data Science Portfolio" />
+    <meta
+      property="og:description"
+      content="Explore verified machine learning projects, data analytics repositories, IBM &amp; Johns Hopkins certifications, and academic credentials of Mobeen Ul Islam."
+    />
+    <meta property="og:image" content="./assets/profile.jpg" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Mobeen Ul Islam — Software Engineering &amp; Data Science Portfolio" />
+    <meta
+      name="twitter:description"
+      content="BS Software Engineering graduate focused on Python, Data Science, Machine Learning, and practical problem solving."
+    />
+    <meta name="twitter:image" content="./assets/profile.jpg" />
+
+    <!-- Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Mobeen Ul Islam",
+        "jobTitle": "Software Engineering Graduate | Aspiring Data Scientist",
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Abbottabad University of Science and Technology"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Havelian, Abbottabad",
+          "addressCountry": "PK"
+        },
+        "email": "mailto:sardarmobeen345@gmail.com",
+        "sameAs": [
+          "https://github.com/Sardar980",
+          "https://www.linkedin.com/in/sardar-mobeen-5428b1452"
+        ]
+      }
+    </script>
+
+    <!-- Prevent theme flash before React mounts -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('mobeen-theme');
+          var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+          document.documentElement.setAttribute('data-theme', theme);
+          document.documentElement.classList.toggle('dark', theme === 'dark');
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

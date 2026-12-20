@@ -1,0 +1,229 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  --bg-primary: #f6f8fc;
+  --bg-secondary: #edf2f9;
+  --bg-elevated: rgba(255, 255, 255, 0.84);
+  --bg-elevated-solid: #ffffff;
+  --bg-subtle: rgba(15, 23, 42, 0.04);
+  --text-primary: #0b1120;
+  --text-secondary: #334155;
+  --text-muted: #52627a;
+  --border-subtle: rgba(15, 23, 42, 0.1);
+  --border-strong: rgba(37, 99, 235, 0.34);
+  --accent-blue: #2563eb;
+  --accent-cyan: #0284c7;
+  --accent-violet: #6366f1;
+  --glow-blue: rgba(37, 99, 235, 0.18);
+  --glow-violet: rgba(99, 102, 241, 0.12);
+  --nav-bg: rgba(246, 248, 252, 0.78);
+  --shadow-card: 0 18px 42px -24px rgba(15, 23, 42, 0.18);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg-primary: #05070b;
+  --bg-secondary: #0a0f18;
+  --bg-elevated: rgba(12, 18, 29, 0.68);
+  --bg-elevated-solid: #0d1320;
+  --bg-subtle: rgba(148, 163, 184, 0.07);
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #8b9bb4;
+  --border-subtle: rgba(148, 163, 184, 0.13);
+  --border-strong: rgba(56, 189, 248, 0.38);
+  --accent-blue: #3b82f6;
+  --accent-cyan: #38bdf8;
+  --accent-violet: #818cf8;
+  --glow-blue: rgba(56, 189, 248, 0.22);
+  --glow-violet: rgba(129, 140, 248, 0.16);
+  --nav-bg: rgba(5, 7, 11, 0.72);
+  --shadow-card: 0 24px 60px -30px rgba(0, 0, 0, 0.85);
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  ::selection {
+    background: rgba(56, 189, 248, 0.28);
+    color: var(--text-primary);
+  }
+}
+
+/* Custom utility surfaces */
+.surface-glass {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: var(--shadow-card);
+}
+
+.surface-glass-interactive {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.28s ease, transform 0.28s ease, box-shadow 0.28s ease, background-color 0.28s ease;
+}
+
+.surface-glass-interactive:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-card), 0 0 0 1px rgba(56, 189, 248, 0.08), 0 18px 40px -22px var(--glow-blue);
+}
+
+.text-gradient-accent {
+  background: linear-gradient(125deg, var(--accent-cyan) 0%, var(--accent-blue) 52%, var(--accent-violet) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.75rem;
+  padding: 0.72rem 1.3rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: linear-gradient(120deg, #2563eb 0%, #3b82f6 55%, #6366f1 100%);
+  box-shadow: 0 10px 28px -10px rgba(37, 99, 235, 0.65);
+  border: 1px solid rgba(147, 197, 253, 0.28);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  box-shadow: 0 14px 34px -10px rgba(56, 189, 248, 0.55);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.75rem;
+  padding: 0.72rem 1.3rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(12px);
+  transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  transform: translateY(-1px);
+  border-color: var(--border-strong);
+  background: rgba(56, 189, 248, 0.08);
+}
+
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-cyan);
+}
+
+.section-divider {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(90deg, transparent 0%, var(--border-subtle) 20%, var(--border-subtle) 80%, transparent 100%);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 9999px;
+  border: 2px solid var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Subtle portrait ambient ring */
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.portrait-ring-spin {
+  animation: slow-spin 22s linear infinite;
+}
+
+/* Hairline noise grain overlay for tactile depth */
+.noise-overlay {
+  background-image: radial-gradient(rgba(148, 163, 184, 0.08) 0.5px, transparent 0.5px);
+  background-size: 24px 24px;
+}
+
+/* Focus accessibility */
+:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 2px;
+}
