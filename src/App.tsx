@@ -153,7 +153,11 @@ export function App() {
             <CertificationsSection onSelectCertificate={setSelectedCertificate} />
             <div className="section-divider" />
             <ExperienceSection />
-            <EuropassCvSection cvStatus={cvStatus} onCvAction={handleCvAction} />
+            <EuropassCvSection
+              cvStatus={cvStatus}
+              onCvAction={handleCvAction}
+              onOpenPreview={() => setCvModalOpen(true)}
+            />
             <div className="section-divider" />
             <GitHubLinkedInSection
               user={github.user}

@@ -90,19 +90,26 @@ export function HeroSection({ cvStatus, onCvAction, publicRepoCount }: HeroSecti
               <ArrowDownRight className="h-4 w-4" />
             </button>
 
-            <button
-              type="button"
-              onClick={() => onCvAction('download')}
-              className="btn-secondary"
-              title={
-                cvStatus === 'available'
-                  ? 'Download Mobeen Ul Islam Europass CV'
-                  : 'Europass CV PDF status & setup'
-              }
-            >
-              <Download className="h-4 w-4 text-[var(--accent-cyan)]" />
-              Download CV
-            </button>
+            {cvStatus === 'available' ? (
+              <a
+                href={resolveAssetUrl(PROFILE.cvPath)}
+                download={PROFILE.cvDownloadName}
+                className="btn-secondary"
+              >
+                <Download className="h-4 w-4 text-[var(--accent-cyan)]" />
+                Download CV
+              </a>
+            ) : (
+              <button
+                type="button"
+                onClick={() => onCvAction('download')}
+                className="btn-secondary"
+                title="Europass CV PDF status & setup"
+              >
+                <Download className="h-4 w-4 text-[var(--accent-cyan)]" />
+                Download CV
+              </button>
+            )}
 
             <button
               type="button"

@@ -1,14 +1,31 @@
-import { AlertCircle, CheckCircle2, Download, ExternalLink, FileText, Loader2 } from 'lucide-react';
+import {
+  AlertCircle,
+  CheckCircle2,
+  Download,
+  ExternalLink,
+  Eye,
+  FileText,
+  Loader2,
+} from 'lucide-react';
 import { Reveal } from '../components/Reveal';
 import { PROFILE } from '../data/profile';
 import type { AssetStatus } from '../hooks/useAssetAvailability';
+import { resolveAssetUrl } from '../utils/assets';
 
 interface EuropassCvSectionProps {
   cvStatus: AssetStatus;
   onCvAction: (mode: 'view' | 'download') => void;
+  onOpenPreview: () => void;
 }
 
-export function EuropassCvSection({ cvStatus, onCvAction }: EuropassCvSectionProps) {
+export function EuropassCvSection({
+  cvStatus,
+  onCvAction,
+  onOpenPreview,
+}: EuropassCvSectionProps) {
+  const cvUrl = resolveAssetUrl(PROFILE.cvPath);
+  const isAvailable = cvStatus === 'available';
+
   return (
     <section
       id="cv"
@@ -36,9 +53,8 @@ export function EuropassCvSection({ cvStatus, onCvAction }: EuropassCvSectionPro
                 Review my latest Europass CV
               </h2>
               <p className="mt-3 max-w-xl text-sm leading-relaxed text-[var(--text-secondary)]">
-                Access the complete academic, certification, and project profile in standard
-                European format. Sensitive identification numbers are intentionally excluded from
-                the public webpage for privacy.
+                Access the original uploaded Europass CV in standard European PDF format — open it
+                directly in a new tab or download it with a clean professional filename.
               </p>
 
               {/* Dynamic asset status badge */}
@@ -49,11 +65,14 @@ export function EuropassCvSection({ cvStatus, onCvAction }: EuropassCvSectionPro
                     <span className="text-[var(--text-muted)]">Checking CV PDF availability…</span>
                   </>
                 )}
-                {cvStatus === 'available' && (
+                {isAvailable && (
                   <>
                     <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
                     <span className="text-[var(--text-secondary)]">
-                      PDF Ready — <code className="font-mono">{PROFILE.cvDownloadName}</code>
+                      Original PDF verified —{' '}
+                      <code className="font-mono text-[var(--text-primary)]">
+                        {PROFILE.cvDownloadName}
+                      </code>
                     </span>
                   </>
                 )}
@@ -61,7 +80,7 @@ export function EuropassCvSection({ cvStatus, onCvAction }: EuropassCvSectionPro
                   <>
                     <AlertCircle className="h-3.5 w-3.5 text-amber-400" />
                     <span className="text-[var(--text-secondary)]">
-                      Placeholder active — add file at{' '}
+                      File missing — add it at{' '}
                       <code className="font-mono text-[var(--accent-cyan)]">
                         public/{PROFILE.cvPath}
                       </code>
@@ -72,24 +91,57 @@ export function EuropassCvSection({ cvStatus, onCvAction }: EuropassCvSectionPro
             </div>
 
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:col-span-5 lg:flex-col lg:items-end">
-              <button
-                type="button"
-                onClick={() => onCvAction('view')}
-                className="btn-primary w-full whitespace-nowrap sm:w-auto lg:min-w-[230px]"
-              >
-                <FileText className="h-4 w-4 shrink-0" />
-                View Europass CV
-                <ExternalLink className="h-3.5 w-3.5 shrink-0 opacity-80" />
-              </button>
+              {isAvailable ? (
+                <>
+                  <a
+                    href={cvUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-primary w-full whitespace-nowrap sm:w-auto lg:min-w-[240px]"
+                  >
+                    <FileText className="h-4 w-4 shrink-0" />
+                    View Europass CV
+                    <ExternalLink className="h-3.5 w-3.5 shrink-0 opacity-80" />
+                  </a>
 
-              <button
-                type="button"
-                onClick={() => onCvAction('download')}
-                className="btn-secondary w-full whitespace-nowrap sm:w-auto lg:min-w-[230px]"
-              >
-                <Download className="h-4 w-4 shrink-0 text-[var(--accent-cyan)]" />
-                Download Europass CV
-              </button>
+                  <a
+                    href={cvUrl}
+                    download={PROFILE.cvDownloadName}
+                    className="btn-secondary w-full whitespace-nowrap sm:w-auto lg:min-w-[240px]"
+                  >
+                    <Download className="h-4 w-4 shrink-0 text-[var(--accent-cyan)]" />
+                    Download Europass CV
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={onOpenPreview}
+                    className="inline-flex cursor-pointer items-center justify-center gap-1.5 px-2 py-1 text-xs font-medium text-[var(--text-muted)] transition-colors hover:text-[var(--accent-cyan)]"
+                  >
+                    <Eye className="h-3.5 w-3.5" />
+                    Preview PDF inside page
+                  </button>
+                </>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => onCvAction('view')}
+                    className="btn-primary w-full whitespace-nowrap sm:w-auto lg:min-w-[240px]"
+                  >
+                    <FileText className="h-4 w-4 shrink-0" />
+                    View Europass CV
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onCvAction('download')}
+                    className="btn-secondary w-full whitespace-nowrap sm:w-auto lg:min-w-[240px]"
+                  >
+                    <Download className="h-4 w-4 shrink-0 text-[var(--accent-cyan)]" />
+                    Download Europass CV
+                  </button>
+                </>
+              )}
             </div>
           </div>
         </div>

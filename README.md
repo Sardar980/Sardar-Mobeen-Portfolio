@@ -29,14 +29,14 @@ Place your original files in `public/assets/` to enable full portrait, CV, and c
 ```text
 public/
   assets/
-    profile.jpg                      # Original portrait (pre-populated from GitHub avatar; replace with higher-res copy if desired)
-    Europass_CV.pdf                  # Drop your latest Europass CV PDF here
+    profile.jpg                         # Original portrait (from GitHub profile Sardar980)
+    Europass_CV.pdf                     # Original Europass CV PDF (unmodified)
     certificates/
-      ibm-data-science.pdf           # IBM Data Science Professional Certificate
-      johns-hopkins-statistics.pdf   # Advanced Statistics for Data Science
-      data-visualization.pdf         # Data Visualization with Python: Hands-On Projects
-      generative-ai.pdf              # Generative AI: Elevate Your Data Science Career
-      data-scientist-career.pdf      # Data Scientist Career Guide and Interview Preparation
+      ibm-data-science.pdf              # + ibm-data-science.jpg thumbnail
+      johns-hopkins-statistics.pdf      # + johns-hopkins-statistics.jpg thumbnail
+      data-visualization-python.pdf     # + data-visualization-python.jpg thumbnail
+      generative-ai.pdf                 # + generative-ai.jpg thumbnail
+      data-scientist-career-guide.pdf   # + data-scientist-career-guide.jpg thumbnail
 ```
 
 ## File Organization
