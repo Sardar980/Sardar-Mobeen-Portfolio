@@ -1,11 +1,13 @@
 export const PROFILE = {
   fullName: 'Mobeen Ul Islam',
   firstName: 'Mobeen',
-  displayRole: 'Software Engineering Graduate | Data Science & Machine Learning Enthusiast',
+  brandMark: 'SARDAR MOBEEN • MOBEEN DIGITAL SOLUTIONS',
+  footerCredit: 'CREATED BY SARDAR MOBEEN • MOBEEN DIGITAL SOLUTIONS',
+  displayRole: 'Software Engineering Graduate | Full-Stack, AI & Data Science Builder',
   headline:
     'Software Engineering Graduate | Aspiring Data Scientist | Machine Learning & AI Enthusiast',
   shortBio:
-    'BS Software Engineering graduate focused on Python, Data Science, Machine Learning, AI, and practical software solutions — turning raw data into clear, actionable insights.',
+    'BS Software Engineering graduate building full-stack web apps, 3D interactive experiences, Android AR games, and Python machine learning systems under Mobeen Digital Solutions.',
   location: 'Havelian, Abbottabad, Pakistan',
   email: 'sardarmobeen345@gmail.com',
   phones: [
@@ -16,6 +18,8 @@ export const PROFILE = {
   githubUrl: 'https://github.com/Sardar980',
   githubUsername: 'Sardar980',
   linkedinUrl: 'https://www.linkedin.com/in/sardar-mobeen-5428b1452',
+  vercelPortfolioUrl: 'https://sardar-mobeen-portfolio.vercel.app',
+  githubPagesUrl: 'https://sardar980.github.io/Sardar-Mobeen-Portfolio/',
   profileImage: 'assets/profile.jpg',
   cvPath: 'assets/Europass_CV.pdf',
   cvDownloadName: 'Mobeen_Ul_Islam_Europass_CV.pdf',
@@ -26,9 +30,9 @@ export const PROFILE = {
 } as const;
 
 export const ABOUT_PARAGRAPHS = [
-  'I am a Bachelor of Science in Software Engineering graduate from Abbottabad University of Science and Technology (CGPA 3.40 / 4.00), combining structured software engineering fundamentals with a strong focus on Python, Data Science, Machine Learning, and Artificial Intelligence.',
-  'Through practical project development and continuous learning — including verified credentials from IBM and Johns Hopkins University on Coursera — I enjoy working across the full analytical workflow: cleaning and exploring datasets, building predictive models with Scikit-learn, evaluating statistical hypotheses, and communicating findings clearly.',
-  'Alongside my academic background, my earlier workplace safety support experience at Pakistan Ordnance Factories strengthened my discipline, attention to detail, observation skills, and collaborative problem-solving. I am actively seeking opportunities where I can grow as a Data Scientist, ML Engineer, or Software Developer while contributing reliable, evidence-driven work.',
+  'I am a Bachelor of Science in Software Engineering graduate from Abbottabad University of Science and Technology (CGPA 3.40 / 4.00), combining structured software engineering fundamentals with hands-on work across full-stack web development, interactive 3D/AR applications, Python, Data Science, and Machine Learning.',
+  'Under the independent brand Mobeen Digital Solutions, I design, build, and deploy complete digital products — ranging from school ERP platforms and client management apps to real-time 3D WebGL experiences, Android AR games, and analytical ML pipelines backed by 14 verified Coursera credentials from IBM and Johns Hopkins University.',
+  'Alongside my academic background, my earlier workplace safety support experience at Pakistan Ordnance Factories strengthened my discipline, attention to detail, hazard awareness, and structured reporting habits. I focus on delivering honest, practical, maintainable software.',
 ] as const;
 
 export interface EducationItem {
@@ -50,7 +54,7 @@ export const EDUCATION: EducationItem[] = [
     scoreValue: '3.40 / 4.00',
     location: 'Abbottabad, Pakistan',
     details:
-      'Focused on software engineering principles, databases, programming, web technologies, and applied data science & machine learning coursework and projects.',
+      'Focused on software engineering principles, databases, OOP, web technologies, software quality assurance, and applied data science & machine learning projects.',
   },
   {
     degree: 'FSc Pre-Engineering',
@@ -89,7 +93,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     period: 'December 2020 – October 2022',
     location: 'Pakistan',
     contextNote:
-      'Non-software operational safety support role demonstrating discipline, hazard awareness, and structured reporting.',
+      'Operational workplace safety support role — presented accurately and not framed as software engineering employment.',
     responsibilities: [
       'Monitored workplace safety in areas where workers operated machinery.',
       'Observed work activities for safety compliance.',
@@ -110,44 +114,44 @@ export interface SkillCategory {
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
     id: 'programming',
-    title: 'Programming',
-    subtitle: 'Core scripting and application languages',
-    skills: ['Python', 'JavaScript'],
+    title: 'Programming Languages',
+    subtitle: 'Core application and analytical languages',
+    skills: ['TypeScript', 'JavaScript', 'Python', 'SQL'],
+  },
+  {
+    id: 'frontend',
+    title: 'Frontend & 3D Web',
+    subtitle: 'Modern interfaces, PWAs, and interactive WebGL',
+    skills: ['React', 'Next.js', 'Vite', 'Tailwind CSS', 'Three.js / WebGL', 'HTML & CSS'],
+  },
+  {
+    id: 'mobile-ar',
+    title: 'Android & Interactive',
+    subtitle: 'Mobile packaging, ARCore, and real-time systems',
+    skills: ['Capacitor Android', 'ARCore / CameraX', 'HTML5 Canvas', 'PWA Offline-First'],
   },
   {
     id: 'data-science',
-    title: 'Data Science',
-    subtitle: 'Exploration, wrangling, and visual storytelling',
-    skills: ['Pandas', 'NumPy', 'Data Analysis', 'Data Visualization'],
+    title: 'Data Science & Analytics',
+    subtitle: 'Statistical modeling, EDA, and visual storytelling',
+    skills: ['Pandas', 'NumPy', 'Matplotlib', 'Data Analysis', 'A/B Testing', 'Biostatistics'],
   },
   {
     id: 'machine-learning',
-    title: 'Machine Learning',
-    subtitle: 'Supervised modeling and evaluation workflows',
-    skills: ['Scikit-learn', 'Classification', 'Regression', 'Predictive Modelling'],
+    title: 'Machine Learning & AI',
+    subtitle: 'Supervised, unsupervised, and NLP workflows',
+    skills: ['Scikit-learn', 'Classification', 'Regression', 'Random Forest', 'K-Means & RFM', 'TF-IDF NLP'],
   },
   {
     id: 'databases',
-    title: 'Databases',
-    subtitle: 'Structured querying and schema fundamentals',
-    skills: ['SQL', 'Database Management Systems'],
-  },
-  {
-    id: 'web-development',
-    title: 'Web Development',
-    subtitle: 'Responsive interfaces and modern frontend fundamentals',
-    skills: ['HTML', 'CSS', 'JavaScript'],
+    title: 'Data & Backend',
+    subtitle: 'Relational schemas, persistence, and APIs',
+    skills: ['DBMS', 'Supabase', 'Node.js WebSockets', 'LocalStorage Architecture'],
   },
   {
     id: 'tools',
-    title: 'Tools & Workflow',
-    subtitle: 'Version control and interactive notebooks',
-    skills: ['Git', 'GitHub', 'Jupyter Notebook'],
-  },
-  {
-    id: 'other',
-    title: 'Additional Skills',
-    subtitle: 'Creative communication and digital presence',
-    skills: ['Graphic Design', 'SEO', 'Digital Marketing'],
+    title: 'Tools, Cloud & Creative',
+    subtitle: 'Version control, deployments, and brand design',
+    skills: ['Git & GitHub', 'Vercel', 'Jupyter Notebook', 'Graphic Design', 'SEO', 'Digital Marketing'],
   },
 ];

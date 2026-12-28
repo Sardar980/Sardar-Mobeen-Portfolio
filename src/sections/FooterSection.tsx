@@ -11,30 +11,40 @@ export function FooterSection() {
   };
 
   return (
-    <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)]/55 backdrop-blur-md">
+    <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)]/65 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-10 sm:px-6 md:flex-row md:items-center md:justify-between">
         <div>
           <p className="font-display text-lg font-semibold text-[var(--text-primary)]">
             {PROFILE.fullName}
           </p>
-          <p className="mt-1 text-xs text-[var(--text-muted)]">
-            BS Software Engineering · {PROFILE.location}
+          <p className="mt-1 font-mono text-[11px] tracking-[0.12em] uppercase text-[var(--accent-cyan)]">
+            {PROFILE.footerCredit}
           </p>
         </div>
 
-        <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-5 gap-y-2 text-xs text-[var(--text-secondary)]">
-          {['about', 'education', 'skills', 'projects', 'certifications', 'experience', 'contact'].map(
-            (id) => (
-              <button
-                key={id}
-                type="button"
-                onClick={() => scrollTo(id)}
-                className="cursor-pointer capitalize transition-colors hover:text-[var(--accent-cyan)]"
-              >
-                {id}
-              </button>
-            )
-          )}
+        <nav
+          aria-label="Footer navigation"
+          className="flex flex-wrap gap-x-4 gap-y-2 text-xs text-[var(--text-secondary)]"
+        >
+          {[
+            { id: 'about', label: 'About' },
+            { id: 'projects', label: 'Projects' },
+            { id: 'live-apps', label: 'Live Apps' },
+            { id: 'certifications', label: 'Certificates' },
+            { id: 'posters', label: 'Posters' },
+            { id: 'articles', label: 'Articles' },
+            { id: 'cv', label: 'CV' },
+            { id: 'contact', label: 'Contact' },
+          ].map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => scrollTo(item.id)}
+              className="cursor-pointer transition-colors hover:text-[var(--accent-cyan)]"
+            >
+              {item.label}
+            </button>
+          ))}
         </nav>
 
         <div className="flex items-center gap-2">
@@ -75,7 +85,7 @@ export function FooterSection() {
       </div>
 
       <div className="border-t border-[var(--border-subtle)] px-5 py-4 text-center text-[11px] text-[var(--text-muted)]">
-        © {CURRENT_YEAR} {PROFILE.fullName}. Built with React, TypeScript, Tailwind CSS &amp; Framer Motion.
+        © {CURRENT_YEAR} · {PROFILE.footerCredit}
       </div>
     </footer>
   );

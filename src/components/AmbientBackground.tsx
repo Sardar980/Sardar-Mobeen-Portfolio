@@ -74,8 +74,8 @@ export function AmbientBackground({ theme }: AmbientBackgroundProps) {
     document.addEventListener('pointerleave', onPointerLeave);
 
     const isDark = theme === 'dark';
-    const dotRgb = isDark ? '56, 189, 248' : '37, 99, 235';
-    const linkRgb = isDark ? '99, 102, 241' : '59, 130, 246';
+    const dotRgb = isDark ? '167, 139, 250' : '109, 40, 217';
+    const linkRgb = isDark ? '99, 102, 241' : '79, 70, 229';
 
     const drawFrame = () => {
       ctx.clearRect(0, 0, width, height);
@@ -93,7 +93,7 @@ export function AmbientBackground({ theme }: AmbientBackgroundProps) {
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${dotRgb}, ${isDark ? p.alpha : p.alpha * 0.45})`;
+        ctx.fillStyle = `rgba(${dotRgb}, ${isDark ? p.alpha * 0.72 : p.alpha * 0.35})`;
         ctx.fill();
 
         for (let j = i + 1; j < particles.length; j++) {
@@ -102,7 +102,7 @@ export function AmbientBackground({ theme }: AmbientBackgroundProps) {
           const dy = p.y - q.y;
           const distSq = dx * dx + dy * dy;
           if (distSq < 19000) {
-            const alpha = (1 - distSq / 19000) * (isDark ? 0.14 : 0.08);
+            const alpha = (1 - distSq / 19000) * (isDark ? 0.1 : 0.06);
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(q.x, q.y);
@@ -116,12 +116,12 @@ export function AmbientBackground({ theme }: AmbientBackgroundProps) {
         const pdy = p.y - pointer.y;
         const pDistSq = pdx * pdx + pdy * pdy;
         if (pDistSq < 26000) {
-          const alpha = (1 - pDistSq / 26000) * (isDark ? 0.28 : 0.14);
+          const alpha = (1 - pDistSq / 26000) * (isDark ? 0.22 : 0.12);
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(pointer.x, pointer.y);
           ctx.strokeStyle = `rgba(${dotRgb}, ${alpha})`;
-          ctx.lineWidth = 0.85;
+          ctx.lineWidth = 0.8;
           ctx.stroke();
         }
       }
@@ -146,32 +146,31 @@ export function AmbientBackground({ theme }: AmbientBackgroundProps) {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
     >
-      {/* Base ambient radial lighting */}
       <div
-        className="absolute -top-48 left-1/2 h-[34rem] w-[62rem] -translate-x-1/2 rounded-full blur-[130px] transition-opacity duration-500"
+        className="absolute -top-48 left-1/2 h-[34rem] w-[62rem] -translate-x-1/2 rounded-full blur-[140px] transition-opacity duration-500"
         style={{
           background:
             theme === 'dark'
-              ? 'radial-gradient(ellipse at center, rgba(37, 99, 235, 0.22), rgba(99, 102, 241, 0.08) 52%, transparent 74%)'
-              : 'radial-gradient(ellipse at center, rgba(59, 130, 246, 0.16), rgba(99, 102, 241, 0.06) 52%, transparent 74%)',
+              ? 'radial-gradient(ellipse at center, rgba(124, 58, 237, 0.18), rgba(79, 70, 229, 0.08) 52%, transparent 74%)'
+              : 'radial-gradient(ellipse at center, rgba(109, 40, 217, 0.12), rgba(79, 70, 229, 0.05) 52%, transparent 74%)',
         }}
       />
       <div
-        className="absolute top-[42%] -right-40 h-[28rem] w-[36rem] rounded-full blur-[120px]"
+        className="absolute top-[44%] -right-40 h-[28rem] w-[36rem] rounded-full blur-[130px]"
         style={{
           background:
             theme === 'dark'
-              ? 'radial-gradient(circle, rgba(99, 102, 241, 0.14), transparent 70%)'
-              : 'radial-gradient(circle, rgba(99, 102, 241, 0.1), transparent 70%)',
+              ? 'radial-gradient(circle, rgba(99, 102, 241, 0.11), transparent 70%)'
+              : 'radial-gradient(circle, rgba(99, 102, 241, 0.08), transparent 70%)',
         }}
       />
       <div
-        className="absolute bottom-[-12rem] -left-32 h-[26rem] w-[38rem] rounded-full blur-[120px]"
+        className="absolute bottom-[-12rem] -left-32 h-[26rem] w-[38rem] rounded-full blur-[130px]"
         style={{
           background:
             theme === 'dark'
-              ? 'radial-gradient(circle, rgba(56, 189, 248, 0.12), transparent 70%)'
-              : 'radial-gradient(circle, rgba(2, 132, 199, 0.08), transparent 70%)',
+              ? 'radial-gradient(circle, rgba(139, 92, 246, 0.1), transparent 70%)'
+              : 'radial-gradient(circle, rgba(109, 40, 217, 0.06), transparent 70%)',
         }}
       />
 

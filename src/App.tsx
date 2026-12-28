@@ -15,14 +15,17 @@ import { usePdfAvailability } from './hooks/useAssetAvailability';
 import { useGitHubData } from './hooks/useGitHubData';
 import { useTheme } from './hooks/useTheme';
 import { AboutSection } from './sections/AboutSection';
+import { ArticlesSection } from './sections/ArticlesSection';
 import { CertificationsSection } from './sections/CertificationsSection';
 import { ContactSection } from './sections/ContactSection';
+import { CreativeWorksSection } from './sections/CreativeWorksSection';
 import { EducationSection } from './sections/EducationSection';
 import { EuropassCvSection } from './sections/EuropassCvSection';
 import { ExperienceSection } from './sections/ExperienceSection';
 import { FooterSection } from './sections/FooterSection';
 import { GitHubLinkedInSection } from './sections/GitHubLinkedInSection';
 import { HeroSection } from './sections/HeroSection';
+import { LiveAppsSection } from './sections/LiveAppsSection';
 import { ProjectsSection } from './sections/ProjectsSection';
 import { SkillsSection } from './sections/SkillsSection';
 import { resolveAssetUrl } from './utils/assets';
@@ -30,11 +33,14 @@ import { resolveAssetUrl } from './utils/assets';
 const SECTION_IDS = [
   'top',
   'about',
-  'education',
   'skills',
-  'projects',
-  'certifications',
+  'education',
   'experience',
+  'projects',
+  'live-apps',
+  'certifications',
+  'posters',
+  'articles',
   'cv',
   'github',
   'contact',
@@ -59,14 +65,12 @@ export function App() {
     typeof window !== 'undefined' ? isUnknownHash(window.location.hash) : false
   );
 
-  // Sync unknown hash routes to custom 404 view
   useEffect(() => {
     const onHashChange = () => setIsNotFound(isUnknownHash(window.location.hash));
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
-  // Track active navigation section via IntersectionObserver
   useEffect(() => {
     if (isNotFound) return;
     const elements = SECTION_IDS.map((id) => document.getElementById(id)).filter(
@@ -119,18 +123,14 @@ export function App() {
       <div className="relative min-h-screen overflow-x-clip">
         <a
           href="#about"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-xl focus:bg-sky-500 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-xl focus:bg-violet-600 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
         >
           Skip to main content
         </a>
 
         <AmbientBackground theme={theme} />
         <ScrollProgress />
-        <Navbar
-          theme={theme}
-          onToggleTheme={toggleTheme}
-          activeSection={activeSection}
-        />
+        <Navbar theme={theme} onToggleTheme={toggleTheme} activeSection={activeSection} />
 
         {isNotFound ? (
           <NotFoundView onReturnHome={handleReturnHome} />
@@ -144,15 +144,21 @@ export function App() {
             <div className="section-divider" />
             <AboutSection />
             <div className="section-divider" />
+            <SkillsSection />
+            <div className="section-divider" />
             <EducationSection />
             <div className="section-divider" />
-            <SkillsSection />
+            <ExperienceSection />
             <div className="section-divider" />
             <ProjectsSection onSelectProject={setSelectedProject} />
             <div className="section-divider" />
+            <LiveAppsSection onSelectProject={setSelectedProject} />
+            <div className="section-divider" />
             <CertificationsSection onSelectCertificate={setSelectedCertificate} />
             <div className="section-divider" />
-            <ExperienceSection />
+            <CreativeWorksSection />
+            <div className="section-divider" />
+            <ArticlesSection />
             <EuropassCvSection
               cvStatus={cvStatus}
               onCvAction={handleCvAction}
@@ -174,19 +180,12 @@ export function App() {
         <FooterSection />
         <BackToTop />
 
-        <ProjectModal
-          project={selectedProject}
-          onClose={() => setSelectedProject(null)}
-        />
+        <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
         <CertificateModal
           certificate={selectedCertificate}
           onClose={() => setSelectedCertificate(null)}
         />
-        <CvModal
-          open={cvModalOpen}
-          cvStatus={cvStatus}
-          onClose={() => setCvModalOpen(false)}
-        />
+        <CvModal open={cvModalOpen} cvStatus={cvStatus} onClose={() => setCvModalOpen(false)} />
       </div>
     </MotionConfig>
   );

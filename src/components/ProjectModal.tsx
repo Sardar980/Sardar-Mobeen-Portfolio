@@ -3,13 +3,16 @@ import {
   AlertCircle,
   Calendar,
   CheckCircle2,
+  Download,
   ExternalLink,
   FileArchive,
+  Globe,
   Sparkles,
   X,
 } from 'lucide-react';
 import { useEffect } from 'react';
 import type { ProjectItem } from '../data/projects';
+import { resolveAssetUrl } from '../utils/assets';
 import { GitHubIcon } from './BrandIcons';
 import { ProjectArtwork } from './ProjectArtwork';
 
@@ -44,7 +47,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-md sm:p-6"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/78 p-4 backdrop-blur-md sm:p-6"
           onClick={onClose}
         >
           <motion.div
@@ -64,7 +67,14 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               <X className="h-4 w-4" />
             </button>
 
-            <ProjectArtwork variant={project.artwork} className="mb-5" />
+            <ProjectArtwork
+              variant={project.artwork}
+              thumbnailImage={
+                project.thumbnailImage ? resolveAssetUrl(project.thumbnailImage) : undefined
+              }
+              alt={project.title}
+              className="mb-5"
+            />
 
             <div className="flex flex-wrap items-center gap-2">
               <span className="font-mono text-xs text-[var(--accent-cyan)]">
@@ -75,9 +85,9 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               </span>
               <span
                 className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${
-                  project.status === 'Concept / Planned'
-                    ? 'border-indigo-400/35 bg-indigo-500/10 text-indigo-300'
-                    : 'border-sky-400/35 bg-sky-500/10 text-[var(--accent-cyan)]'
+                  project.status.startsWith('Live')
+                    ? 'border-emerald-400/35 bg-emerald-500/12 text-emerald-300'
+                    : 'border-violet-400/35 bg-violet-500/10 text-[var(--accent-cyan)]'
                 }`}
               >
                 {project.status}
@@ -155,37 +165,46 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             </div>
 
             <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-[var(--border-subtle)] pt-5">
+              {project.liveDemoUrl && (
+                <a
+                  href={project.liveDemoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-primary"
+                >
+                  <Globe className="h-4 w-4" />
+                  Open Live App
+                  <ExternalLink className="h-3.5 w-3.5 opacity-80" />
+                </a>
+              )}
+
               {project.githubUrl ? (
                 <a
                   href={project.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-primary"
+                  className={project.liveDemoUrl ? 'btn-secondary' : 'btn-primary'}
                 >
                   <GitHubIcon className="h-4 w-4" />
                   View Source on GitHub
                   <ExternalLink className="h-3.5 w-3.5 opacity-80" />
                 </a>
-              ) : (
+              ) : !project.liveDemoUrl ? (
                 <span className="inline-flex items-center gap-2 rounded-xl border border-dashed border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-4 py-2.5 text-xs font-medium text-[var(--text-muted)]">
                   GitHub repository link not published yet
                 </span>
-              )}
+              ) : null}
 
-              {project.liveDemoUrl ? (
+              {project.androidApkUrl && (
                 <a
-                  href={project.liveDemoUrl}
+                  href={project.androidApkUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-secondary"
                 >
-                  Live Demo
-                  <ExternalLink className="h-3.5 w-3.5" />
+                  <Download className="h-4 w-4 text-[var(--accent-cyan)]" />
+                  {project.androidApkLabel || 'Download Android APK'}
                 </a>
-              ) : (
-                <span className="text-xs text-[var(--text-muted)]">
-                  No live web deployment configured.
-                </span>
               )}
             </div>
           </motion.div>

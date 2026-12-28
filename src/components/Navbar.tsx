@@ -1,8 +1,8 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, Moon, Sun, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import type { ThemeMode } from '../hooks/useTheme';
 import { PROFILE } from '../data/profile';
+import type { ThemeMode } from '../hooks/useTheme';
 
 interface NavbarProps {
   theme: ThemeMode;
@@ -12,12 +12,12 @@ interface NavbarProps {
 
 const NAV_ITEMS = [
   { id: 'about', label: 'About' },
-  { id: 'education', label: 'Education' },
   { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
-  { id: 'certifications', label: 'Certifications' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'github', label: 'GitHub' },
+  { id: 'live-apps', label: 'Live Apps' },
+  { id: 'certifications', label: 'Certificates' },
+  { id: 'posters', label: 'Posters' },
+  { id: 'articles', label: 'Articles' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -56,7 +56,7 @@ export function Navbar({ theme, onToggleTheme, activeSection }: NavbarProps) {
         aria-label="Primary navigation"
         className={`mx-auto flex max-w-6xl items-center justify-between rounded-2xl px-4 py-2.5 transition-all duration-300 sm:px-5 ${
           scrolled
-            ? 'border border-[var(--border-subtle)] bg-[var(--nav-bg)] shadow-[0_18px_40px_-24px_rgba(0,0,0,0.65)] backdrop-blur-xl'
+            ? 'border border-[var(--border-subtle)] bg-[var(--nav-bg)] shadow-[0_18px_40px_-24px_rgba(0,0,0,0.75)] backdrop-blur-xl'
             : 'border border-transparent bg-transparent'
         }`}
       >
@@ -69,13 +69,12 @@ export function Navbar({ theme, onToggleTheme, activeSection }: NavbarProps) {
           }}
           className="group flex items-center gap-2.5 text-sm font-semibold tracking-tight text-[var(--text-primary)]"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-sky-400/35 bg-gradient-to-br from-sky-500/20 via-blue-600/20 to-indigo-500/25 font-display text-sm font-bold text-sky-400 transition-transform duration-200 group-hover:scale-105">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-violet-400/35 bg-gradient-to-br from-violet-500/20 to-indigo-500/25 font-display text-sm font-bold text-[var(--accent-cyan)] transition-transform duration-200 group-hover:scale-105">
             M
           </span>
           <span className="font-display text-[15px]">{PROFILE.fullName}</span>
         </a>
 
-        {/* Desktop links */}
         <ul className="hidden items-center gap-1 lg:flex">
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
@@ -87,7 +86,7 @@ export function Navbar({ theme, onToggleTheme, activeSection }: NavbarProps) {
                     e.preventDefault();
                     handleNavClick(item.id);
                   }}
-                  className={`relative rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors ${
+                  className={`relative rounded-lg px-2.5 py-1.5 text-[12.5px] font-medium transition-colors ${
                     isActive
                       ? 'text-[var(--accent-cyan)]'
                       : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
@@ -96,7 +95,7 @@ export function Navbar({ theme, onToggleTheme, activeSection }: NavbarProps) {
                   {isActive && (
                     <motion.span
                       layoutId="activeNavPill"
-                      className="absolute inset-0 -z-10 rounded-lg border border-[var(--border-strong)] bg-[rgba(56,189,248,0.09)]"
+                      className="absolute inset-0 -z-10 rounded-lg border border-[var(--border-strong)] bg-[rgba(139,92,246,0.12)]"
                       transition={{ type: 'spring', stiffness: 360, damping: 32 }}
                     />
                   )}
@@ -124,9 +123,9 @@ export function Navbar({ theme, onToggleTheme, activeSection }: NavbarProps) {
               e.preventDefault();
               handleNavClick('cv');
             }}
-            className="hidden rounded-xl border border-sky-400/35 bg-sky-500/10 px-3.5 py-2 text-xs font-semibold text-[var(--accent-cyan)] transition-colors hover:bg-sky-500/20 sm:inline-flex"
+            className="hidden rounded-xl border border-violet-400/35 bg-violet-500/12 px-3.5 py-2 text-xs font-semibold text-[var(--accent-cyan)] transition-colors hover:bg-violet-500/22 sm:inline-flex"
           >
-            Europass CV
+            CV
           </a>
 
           <button
@@ -141,7 +140,6 @@ export function Navbar({ theme, onToggleTheme, activeSection }: NavbarProps) {
         </div>
       </nav>
 
-      {/* Mobile navigation drawer */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -164,7 +162,7 @@ export function Navbar({ theme, onToggleTheme, activeSection }: NavbarProps) {
                       }}
                       className={`block rounded-xl px-3 py-2.5 text-center text-sm font-medium transition-colors ${
                         isActive
-                          ? 'border border-[var(--border-strong)] bg-sky-500/10 text-[var(--accent-cyan)]'
+                          ? 'border border-[var(--border-strong)] bg-violet-500/14 text-[var(--accent-cyan)]'
                           : 'text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]'
                       }`}
                     >

@@ -1,4 +1,7 @@
 export type ProjectCategory =
+  | 'Full-Stack & SaaS'
+  | '3D & Games'
+  | 'Web Apps & Tools'
   | 'Machine Learning'
   | 'Data Analytics'
   | 'AI & NLP'
@@ -6,12 +9,28 @@ export type ProjectCategory =
   | 'Concept';
 
 export type ProjectStatus =
+  | 'Live Web App'
+  | 'Live + Android APK'
   | 'Completed Repo'
   | 'Capstone Report'
   | 'ML Demo'
   | 'Concept / Planned';
 
 export type ArtworkVariant =
+  | 'lms'
+  | 'clientflow'
+  | 'drive'
+  | 'strikear'
+  | 'dailypro'
+  | 'arcade'
+  | 'orbitverse'
+  | 'weather'
+  | 'snapqr'
+  | 'mobeenverse'
+  | 'launchpad'
+  | 'clientora'
+  | 'airquality'
+  | 'attrition'
   | 'student'
   | 'house'
   | 'churn'
@@ -39,216 +58,312 @@ export interface ProjectItem {
   status: ProjectStatus;
   featured: boolean;
   artwork: ArtworkVariant;
+  thumbnailImage?: string;
   technologies: string[];
   githubRepoName?: string;
   githubUrl?: string;
   artifactName?: string;
   liveDemoUrl?: string;
+  androidApkUrl?: string;
+  androidApkLabel?: string;
   updatedDate?: string;
   highlights: string[];
   disclaimer?: string;
 }
 
-/**
- * Verified projects mapped directly to real public repositories on https://github.com/Sardar980
- * alongside planned AI application concepts clearly labeled as concepts (not deployed apps).
- */
 export const PROJECTS: ProjectItem[] = [
+  // === FLAGSHIP LIVE APPLICATIONS ===
   {
-    id: 'student-performance-prediction',
+    id: 'pak-wattan-lms',
     slotNumber: '01',
-    title: 'Student Performance Prediction',
+    title: 'Pak Wattan School Management System',
     shortDescription:
-      'Machine learning workflow exploring factors linked to academic performance and predicting student outcomes.',
+      'Production School ERP & LMS web application serving academic administration, student portals, and institutional workflows.',
     fullDescription:
-      'A supervised machine learning repository analyzing academic and study-related indicators to predict student performance. The source bundle is archived inside the public GitHub repository for review.',
-    category: 'Machine Learning',
-    status: 'Completed Repo',
+      'Full-featured School ERP and Learning Management System deployed on Vercel for Pak Wattan School & College of Sciences. Source repository is private / not listed publicly under Sardar980.',
+    category: 'Full-Stack & SaaS',
+    status: 'Live Web App',
     featured: true,
-    artwork: 'student',
-    technologies: ['Python', 'Scikit-learn', 'Pandas', 'Regression / Classification'],
-    githubRepoName: 'student-performance-prediction',
-    githubUrl: 'https://github.com/Sardar980/student-performance-prediction',
-    artifactName: '01-student-performance-prediction.zip',
-    updatedDate: 'December 17, 2026',
+    artwork: 'lms',
+    technologies: ['Web App', 'ERP / LMS', 'Vercel', 'Production'],
+    liveDemoUrl: 'https://pak-wattan-school-management-system.vercel.app',
+    updatedDate: 'Verified Live',
     highlights: [
-      'Public repository published on GitHub under Sardar980',
-      'Contains packaged source archive (01-student-performance-prediction.zip)',
-      'Structured predictive modeling approach for educational datasets',
+      'Verified HTTP 200 production deployment on Vercel',
+      'Designed for school ERP administration and student LMS workflows',
+      'Private institutional source code (no public GitHub link exposed)',
     ],
-    disclaimer:
-      'Note: The GitHub repository description currently contains placeholder text from another repo; the archive file itself is 01-student-performance-prediction.zip.',
   },
   {
-    id: 'house-price-prediction',
+    id: 'mobeen-clientflow',
     slotNumber: '02',
-    title: 'House Price Prediction',
+    title: 'Mobeen ClientFlow',
     shortDescription:
-      'Predicts residential property prices from features such as location, size, and bedroom count using Python and Scikit-learn.',
+      'Modern TypeScript client workflow & project management web application built with React, Vite, and deployed live on Vercel.',
     fullDescription:
-      'Regression-based machine learning project focused on estimating house prices from structured real-estate attributes including location, floor area, number of bedrooms, and supporting property characteristics.',
-    category: 'Machine Learning',
-    status: 'Completed Repo',
+      'A sleek web application built with React, TypeScript, and Vite for streamlining client relationships, workflow tracking, and operational visibility under Mobeen Digital Solutions.',
+    category: 'Full-Stack & SaaS',
+    status: 'Live Web App',
     featured: true,
-    artwork: 'house',
-    technologies: ['Python', 'Scikit-learn', 'Pandas', 'Regression'],
-    githubRepoName: 'house-price-prediction',
-    githubUrl: 'https://github.com/Sardar980/house-price-prediction',
-    artifactName: '02-house-price-prediction.zip',
-    updatedDate: 'December 17, 2026',
+    artwork: 'clientflow',
+    technologies: ['React', 'TypeScript', 'Vite', 'Vercel'],
+    githubRepoName: 'mobeen-clientflow',
+    githubUrl: 'https://github.com/Sardar980/mobeen-clientflow',
+    liveDemoUrl: 'https://mobeen-clientflow.vercel.app',
+    updatedDate: 'December 28, 2026',
     highlights: [
-      'Feature-driven property valuation workflow',
-      'Regression modeling using Python and Scikit-learn',
-      'Source archive published at Sardar980/house-price-prediction',
+      'Verified HTTP 200 live deployment on Vercel',
+      'Clean React + TypeScript + Vite architecture',
+      'Public repository available under Sardar980/mobeen-clientflow',
     ],
   },
   {
-    id: 'customer-churn-prediction',
+    id: 'mobeen-strike-ar',
     slotNumber: '03',
-    title: 'Customer Churn Prediction',
+    title: 'Mobeen Strike AR',
     shortDescription:
-      'Predicts customer churn by analyzing behavioral signals and service usage patterns with Python and Scikit-learn.',
+      'Tactical 3D FPS & Multiplayer Augmented Reality Android Game built with ARCore, CameraX, TypeScript, and Supabase.',
     fullDescription:
-      'Classification project designed to identify customers at risk of churning from behavioral and usage metrics so teams can examine retention drivers before attrition occurs.',
-    category: 'Machine Learning',
-    status: 'Completed Repo',
+      'Flagship tactical multiplayer AR & 3D shooter supporting LAN Wi-Fi and online services via an isolated Supabase project, shipped as both a verified live web portal and a signed Android APK (v8.1.3, 253.3 MiB, 425 bundled assets).',
+    category: '3D & Games',
+    status: 'Live + Android APK',
     featured: true,
-    artwork: 'churn',
-    technologies: ['Python', 'Scikit-learn', 'Pandas', 'Classification'],
-    githubRepoName: 'customer-churn-prediction',
-    githubUrl: 'https://github.com/Sardar980/customer-churn-prediction',
-    artifactName: '03-customer-churn-prediction.zip',
-    updatedDate: 'December 17, 2026',
+    artwork: 'strikear',
+    thumbnailImage: 'assets/posters/v7_startup_soldier_bg.jpg',
+    technologies: ['TypeScript', 'ARCore', 'CameraX', 'Supabase', 'Android APK'],
+    githubRepoName: 'mobeen-strike-ar',
+    githubUrl: 'https://github.com/Sardar980/mobeen-strike-ar',
+    liveDemoUrl: 'https://mobeen-strike-ar.vercel.app',
+    androidApkUrl:
+      'https://drive.google.com/file/d/1tJQxNMMzMy2ZjEqvtSGAepQQDHxKkuwR/view?usp=sharing',
+    androidApkLabel: 'Download Signed APK (v8.1.3)',
+    updatedDate: 'December 26, 2026',
     highlights: [
-      'Customer behavior and usage-pattern analysis',
-      'Binary classification pipeline for churn identification',
-      'Source archive published at Sardar980/customer-churn-prediction',
+      'Verified live web portal at mobeen-strike-ar.vercel.app',
+      'Signed Android APK v8.1.3 (com.sardarmobeen.mobeenstrikear, minSdk 28, targetSdk 35)',
+      'Dedicated Supabase backend and 10+ original tactical posters & maps',
     ],
   },
   {
-    id: 'diabetes-risk-classification-demo',
+    id: 'mobeen-drive-open-world',
     slotNumber: '04',
-    title: 'Diabetes Risk Classification Demo',
+    title: 'Mobeen Drive: Open World',
     shortDescription:
-      'Educational classification demo exploring diabetes risk prediction on synthetic data with Python and Scikit-learn.',
+      'Realistic 3D open-world driving & racing game featuring cannon-es physics, 16 biomes, 16 vehicles, and online multiplayer.',
     fullDescription:
-      'A machine learning classification demonstration built strictly on synthetic data to study preprocessing, model training, and risk classification workflows. Intended purely for learning and portfolio demonstration.',
-    category: 'Machine Learning',
-    status: 'ML Demo',
+      'An ambitious 3D open-world driving simulator built with TypeScript, Vite, cannon-es 4-wheel suspension physics, Draco-decoded GLB vehicles, 120 career missions, a 3D garage, WebSocket multiplayer backend, and Android 12–16 Capacitor build.',
+    category: '3D & Games',
+    status: 'Live Web App',
     featured: true,
-    artwork: 'diabetes',
-    technologies: ['Python', 'Scikit-learn', 'Classification', 'Synthetic Data'],
-    githubRepoName: 'diabetes-risk-classification-demo',
-    githubUrl: 'https://github.com/Sardar980/diabetes-risk-classification-demo',
-    artifactName: '04-diabetes-risk-classification-demo.zip',
-    updatedDate: 'December 17, 2026',
+    artwork: 'drive',
+    technologies: ['TypeScript', 'Three.js', 'cannon-es', 'WebSockets', 'Capacitor'],
+    githubRepoName: 'mobeen-drive-open-world',
+    githubUrl: 'https://github.com/Sardar980/mobeen-drive-open-world',
+    liveDemoUrl: 'https://mobeen-drive-open-world.vercel.app',
+    updatedDate: 'December 27, 2026',
     highlights: [
-      'Uses synthetic dataset for safe educational exploration',
-      'Demonstrates classification modeling with Scikit-learn',
-      'Archived cleanly in public GitHub repository',
+      '16-biome streamed open world (16 km²) with dynamic weather & time',
+      '16 distinct vehicles, 7-category tuning, and 120 playable career missions',
+      'Verified live HTTP 200 deployment on Vercel',
     ],
-    disclaimer:
-      'Educational demo using synthetic data only — strictly not intended for medical diagnosis or clinical decision-making.',
   },
   {
-    id: 'netflix-content-exploratory-analysis',
+    id: 'orbitverse-3d',
     slotNumber: '05',
-    title: 'Netflix Content Exploratory Analysis',
+    title: 'OrbitVerse 3D',
     shortDescription:
-      'Exploratory data analysis of Netflix-style catalog data using Python, Pandas, and Matplotlib to uncover visual trends.',
+      'Interactive 3D space exploration observatory with Solar System, 46,000-star Milky Way, nebula shaders, and Kerr black hole.',
     fullDescription:
-      'A data science EDA project examining content categories, release timelines, and catalog patterns to produce clear statistical summaries and visual insights with Matplotlib and Pandas.',
-    category: 'Data Analytics',
-    status: 'Completed Repo',
+      'Real-time 3D astronomy platform built with React, TypeScript, Three.js / React Three Fiber, and custom GLSL shaders featuring Hubble/JWST/Chandra nebula bands, Doppler-beamed black hole physics presets, and guided Cosmic Tour autopilot.',
+    category: '3D & Games',
+    status: 'Live Web App',
     featured: true,
-    artwork: 'netflix',
-    technologies: ['Python', 'Pandas', 'Matplotlib', 'EDA'],
-    githubRepoName: 'netflix-content-exploratory-analysis',
-    githubUrl: 'https://github.com/Sardar980/netflix-content-exploratory-analysis',
-    artifactName: '05-netflix-content-exploratory-analysis.zip',
-    updatedDate: 'December 17, 2026',
+    artwork: 'orbitverse',
+    technologies: ['React', 'TypeScript', 'Three.js', 'GLSL', 'Tailwind CSS'],
+    githubRepoName: 'orbitverse-3d',
+    githubUrl: 'https://github.com/Sardar980/orbitverse-3d',
+    liveDemoUrl: 'https://orbitverse-3d.vercel.app',
+    updatedDate: 'December 26, 2026',
     highlights: [
-      'Structured exploratory analysis on entertainment catalog data',
-      'Trend identification and visual storytelling with Matplotlib',
-      'Source archive published on GitHub',
+      '46,000-star barred spiral Milky Way and interactive planetary telemetry',
+      'Relativistic Kerr black hole with real-time mass, spin, and accretion controls',
+      'Verified live deployment at orbitverse-3d.vercel.app',
     ],
   },
   {
-    id: 'retail-sales-forecasting',
+    id: 'weatherwise360',
     slotNumber: '06',
-    title: 'Retail Sales Forecasting',
+    title: 'WeatherWise 360',
     shortDescription:
-      'Analyzes retail sales history and compares forecasting models to project future sales trends using Python.',
+      'Global weather intelligence platform with live forecasts, GPS search, interactive maps, air quality, and UV monitoring.',
     fullDescription:
-      'Time-oriented analytics and machine learning project comparing forecasting approaches on historical retail sales records to examine seasonal dynamics and forward demand trends.',
-    category: 'Data Analytics',
-    status: 'Completed Repo',
+      'Cross-platform weather intelligence web and Android app built with Next.js, TypeScript, and Capacitor featuring global city search, hourly/extended forecasts, air quality & UV monitoring, and historical weather insights.',
+    category: 'Web Apps & Tools',
+    status: 'Live Web App',
     featured: true,
-    artwork: 'retail',
-    technologies: ['Python', 'Pandas', 'Scikit-learn', 'Forecasting'],
-    githubRepoName: 'retail-sales-forecasting',
-    githubUrl: 'https://github.com/Sardar980/retail-sales-forecasting',
-    artifactName: '06-retail-sales-forecasting.zip',
-    updatedDate: 'December 17, 2026',
+    artwork: 'weather',
+    technologies: ['Next.js', 'TypeScript', 'Capacitor', 'Weather APIs'],
+    githubRepoName: 'weatherwise360',
+    githubUrl: 'https://github.com/Sardar980/weatherwise360',
+    liveDemoUrl: 'https://weatherwise360.vercel.app',
+    updatedDate: 'December 26, 2026',
     highlights: [
-      'Comparative evaluation across forecasting approaches',
-      'Historical retail trend analysis and visualization',
-      'Source archive available on GitHub',
+      'Verified live deployment at weatherwise360.vercel.app',
+      'Global weather maps, GPS detection, air quality & UV insights',
+      'Includes Capacitor Android packaging configuration',
     ],
   },
   {
-    id: 'smart-cv-resume-analyzer',
+    id: 'mobeen-daily-pro',
     slotNumber: '07',
-    title: 'Smart CV Resume Analyzer',
+    title: 'Mobeen Daily Pro',
     shortDescription:
-      'Planned AI/NLP tool concept for parsing resumes, matching key skills, and highlighting structured feedback for job seekers.',
+      'Personal productivity, habit tracker, strict Asia/Karachi daily streaks, goals, and Pomodoro focus studio PWA.',
     fullDescription:
-      'An in-progress project concept focused on extracting text and structured attributes from candidate CVs, comparing skill coverage against role descriptions, and presenting concise improvement suggestions. No public repository or live deployment is published yet.',
-    category: 'Concept',
-    status: 'Concept / Planned',
+      'Production-ready offline-first Progressive Web App built with React, TypeScript, Vite, Tailwind CSS, and Recharts for managing tasks, habits, goals, Pomodoro sessions, and analytics entirely with local persistence.',
+    category: 'Full-Stack & SaaS',
+    status: 'Live Web App',
     featured: true,
-    artwork: 'resume',
-    technologies: ['Python', 'NLP', 'Text Parsing', 'Concept Design'],
+    artwork: 'dailypro',
+    technologies: ['React', 'TypeScript', 'Recharts', 'PWA', 'Tailwind CSS'],
+    githubRepoName: 'mobeen-daily-pro',
+    githubUrl: 'https://github.com/Sardar980/mobeen-daily-pro',
+    liveDemoUrl: 'https://mobeen-daily-pro.vercel.app',
+    updatedDate: 'December 27, 2026',
     highlights: [
-      'Designed around structured resume text extraction and skill matching',
-      'Clearly categorized as a concept until source code is published',
-      'Future integration target for GitHub repository & interactive demo',
+      'Strict Asia/Karachi streak engine & 7-day Recharts analytics',
+      'Customizable Pomodoro focus studio with Web Audio completion chime',
+      'Verified live deployment at mobeen-daily-pro.vercel.app',
     ],
-    disclaimer:
-      'Project concept — not yet published to GitHub and no live deployment exists yet.',
   },
   {
-    id: 'stylelens-virtual-try-on',
+    id: 'mobeen-pocket-arcade',
     slotNumber: '08',
-    title: 'StyleLens — AI Virtual Try-On & Smart Wardrobe Stylist',
+    title: 'Mobeen Pocket Arcade',
     shortDescription:
-      'Vision and AI concept exploring smart wardrobe organization and virtual try-on outfit recommendations.',
+      'Retro gaming hub featuring 8 playable arcade games, 800 progressive levels, 112 missions, cosmetics, and offline PWA.',
     fullDescription:
-      'A creative AI product concept envisioning a smart wardrobe assistant that pairs user-curated garments with outfit pairing guidance and virtual try-on workflows. Currently documented as a planned project concept.',
-    category: 'Concept',
-    status: 'Concept / Planned',
+      'High-performance browser-based retro & neon arcade platform created with React, TypeScript, and Vite featuring 8 complete arcade games, boss gauntlets, progression systems, procedural Web Audio SFX, and offline-first PWA support.',
+    category: '3D & Games',
+    status: 'Live Web App',
     featured: true,
-    artwork: 'stylelens',
-    technologies: ['AI Vision', 'Python', 'UX Concept', 'Smart Styling'],
+    artwork: 'arcade',
+    technologies: ['React', 'TypeScript', 'HTML5 Canvas', 'PWA', 'Web Audio'],
+    githubRepoName: 'mobeen-pocket-arcade',
+    githubUrl: 'https://github.com/Sardar980/mobeen-pocket-arcade',
+    liveDemoUrl: 'https://mobeen-pocket-arcade.vercel.app',
+    updatedDate: 'December 27, 2026',
     highlights: [
-      'Explores outfit compatibility and wardrobe discovery',
-      'Product concept preserved transparently without false deployment claims',
-      'Planned for phased prototyping and repository release',
+      '800 playable progressive levels across 8 arcade games',
+      '112 global missions, 34 cosmetics, and 18 achievements',
+      'Verified live deployment at mobeen-pocket-arcade.vercel.app',
     ],
-    disclaimer:
-      'Project concept — not yet published to GitHub and no live deployment exists yet.',
   },
+  {
+    id: 'mobeenverse',
+    slotNumber: '09',
+    title: 'MobeenVerse',
+    shortDescription:
+      'Futuristic browser-native creative studio (MemeCraft) and 5-game arcade built with Next.js, TypeScript, and Canvas.',
+    fullDescription:
+      'Creative suite and gaming portal combining MemeCraft poster/meme design tools with 5 interactive arcade games (Snake, Tic Tac Toe, Memory Match, Reaction Speed, Neon 2048) persisted cleanly in LocalStorage.',
+    category: '3D & Games',
+    status: 'Live Web App',
+    featured: true,
+    artwork: 'mobeenverse',
+    technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'HTML5 Canvas'],
+    githubRepoName: 'mobeenverse',
+    githubUrl: 'https://github.com/Sardar980/mobeenverse',
+    liveDemoUrl: 'https://mobeenverse.vercel.app',
+    updatedDate: 'December 24, 2026',
+    highlights: [
+      'MemeCraft studio for posters, memes & thumbnails',
+      '5 built-in interactive arcade games with live stat tracking',
+      'Verified live deployment at mobeenverse.vercel.app',
+    ],
+  },
+  {
+    id: 'snapqr',
+    slotNumber: '10',
+    title: 'SnapQR — Smart QR Code Studio',
+    shortDescription:
+      'Fast, 100% client-side QR code studio supporting URL, Text, Email, Phone, and Wi-Fi encoders with customization.',
+    fullDescription:
+      'Lightweight React + TypeScript + Vite studio for generating, customizing, previewing, and exporting scannable QR codes with live validation, UTF-8 byte counters, and persistent local history.',
+    category: 'Web Apps & Tools',
+    status: 'Live Web App',
+    featured: false,
+    artwork: 'snapqr',
+    technologies: ['React', 'TypeScript', 'Vite', 'QR Encoding'],
+    githubRepoName: 'snapqr',
+    githubUrl: 'https://github.com/Sardar980/snapqr',
+    liveDemoUrl: 'https://snapqr-chi.vercel.app',
+    updatedDate: 'December 25, 2026',
+    highlights: [
+      '5 live-validated encoders: URL, Plain Text, Email, Phone, Wi-Fi',
+      'Zero external backend — runs 100% client-side',
+      'Verified live deployment at snapqr-chi.vercel.app',
+    ],
+  },
+  {
+    id: 'clientora',
+    slotNumber: '11',
+    title: 'Clientora — Smart Client & Business Manager',
+    shortDescription:
+      'Polished browser-local CRM web app with executive dashboard, KPIs, client directory, and follow-up tracking.',
+    fullDescription:
+      'Next.js + TypeScript + Tailwind CSS CRM application running locally in the browser with full CRUD client management, lead pipeline metrics, follow-up checklists, and executive SaaS landing page.',
+    category: 'Full-Stack & SaaS',
+    status: 'Live Web App',
+    featured: false,
+    artwork: 'clientora',
+    technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'CRM'],
+    githubRepoName: 'clientora',
+    githubUrl: 'https://github.com/Sardar980/clientora',
+    liveDemoUrl: 'https://clientora-gamma.vercel.app',
+    updatedDate: 'December 22, 2026',
+    highlights: [
+      'Dashboard KPIs, pipeline tracking & CRUD client directory',
+      'Zero external credentials or paid APIs required',
+      'Verified live deployment at clientora-gamma.vercel.app',
+    ],
+  },
+  {
+    id: 'launchpad-interactive-projects',
+    slotNumber: '12',
+    title: 'Launchpad Interactive Projects',
+    shortDescription:
+      'Collection of 3 interactive web apps: Analytics Studio dashboard, Northstar Market store, and task manager.',
+    fullDescription:
+      'Frontend showcase combining an interactive business analytics dashboard, e-commerce storefront mockup, and task management workspace built with HTML, CSS, and JavaScript.',
+    category: 'Web Apps & Tools',
+    status: 'Live Web App',
+    featured: false,
+    artwork: 'launchpad',
+    technologies: ['HTML', 'CSS', 'JavaScript', 'Vercel'],
+    githubRepoName: 'launchpad-interactive-projects',
+    githubUrl: 'https://github.com/Sardar980/launchpad-interactive-projects',
+    liveDemoUrl: 'https://launchpad-interactive-projects.vercel.app',
+    updatedDate: 'December 22, 2026',
+    highlights: [
+      'Includes Analytics Studio, Northstar Market & Task Manager',
+      'Verified live deployment at launchpad-interactive-projects.vercel.app',
+      'Responsive vanilla JS multi-project hub',
+    ],
+  },
+
+  // === DATA SCIENCE & MACHINE LEARNING REPOSITORIES ===
   {
     id: 'spacex-falcon-9-landing-prediction',
-    slotNumber: '09',
+    slotNumber: '13',
     title: 'SpaceX Falcon 9 Landing Prediction',
     shortDescription:
-      'Capstone machine learning project predicting SpaceX Falcon 9 first-stage booster landing outcomes.',
+      'IBM Data Science capstone predicting SpaceX Falcon 9 first-stage booster landing outcomes with ML classifiers.',
     fullDescription:
-      'Completed as part of the IBM Data Science capstone track, this repository contains the improved capstone report PDF investigating launch characteristics and machine learning classifiers for first-stage landing prediction.',
+      'Completed as part of the IBM Data Science capstone track, containing the full improved capstone report PDF investigating launch features and machine learning classifiers for first-stage landing prediction.',
     category: 'Capstone',
     status: 'Capstone Report',
-    featured: true,
+    featured: false,
     artwork: 'spacex',
     technologies: ['Python', 'Machine Learning', 'Data Science', 'Capstone PDF'],
     githubRepoName: 'SpaceX-Falcon-9-Landing-Prediction',
@@ -256,109 +371,82 @@ export const PROJECTS: ProjectItem[] = [
     artifactName: 'Mobeen_Ul_Islam_SpaceX_Capstone_Improved.pdf',
     updatedDate: 'November 27, 2026',
     highlights: [
-      'Includes full capstone report PDF (Mobeen_Ul_Islam_SpaceX_Capstone_Improved.pdf)',
-      'Applies data collection, analysis, visualization, and classification',
-      'Connected directly to the IBM Data Science learning journey',
+      'Includes full capstone report PDF',
+      'Applies data exploration, visualization, and classification',
+      'Direct companion to Applied Data Science Capstone certificate',
     ],
   },
   {
-    id: 'credit-card-fraud-detection',
-    slotNumber: '10',
-    title: 'Credit Card Fraud Detection',
+    id: 'air-quality-analysis-prediction',
+    slotNumber: '14',
+    title: 'Air Quality Analysis & PM2.5 Prediction',
     shortDescription:
-      'Detects potentially fraudulent transactions using Random Forest, imbalanced data analysis, precision-recall evaluation, and threshold tuning.',
+      'Air quality analytics and PM2.5 regression prediction using Random Forest and environmental indicators.',
     fullDescription:
-      'An advanced machine learning classification project addressing class imbalance in transaction data using Random Forest, precision-recall metrics, and decision threshold optimization.',
+      'Environmental data science project modeling PM2.5 pollution levels from meteorological and air-quality features using Random Forest regression in Python.',
     category: 'Machine Learning',
     status: 'Completed Repo',
     featured: false,
-    artwork: 'fraud',
-    technologies: ['Python', 'Random Forest', 'Scikit-learn', 'Imbalanced Data'],
-    githubRepoName: 'credit-card-fraud-detection',
-    githubUrl: 'https://github.com/Sardar980/credit-card-fraud-detection',
-    artifactName: '10-credit-card-fraud-detection.zip',
-    updatedDate: 'December 20, 2026',
+    artwork: 'airquality',
+    technologies: ['Python', 'Random Forest', 'Regression', 'Data Analysis'],
+    githubRepoName: 'air-quality-analysis-prediction',
+    githubUrl: 'https://github.com/Sardar980/air-quality-analysis-prediction',
+    updatedDate: 'December 21, 2026',
     highlights: [
-      'Random Forest classification tailored to imbalanced classes',
-      'Evaluated using precision-recall curves rather than accuracy alone',
-      'Decision threshold optimization explored in source archive',
+      'Environmental feature analysis and PM2.5 regression modeling',
+      'Public repository published under Sardar980',
+      'Live Vercel deployment URL returned 404 on Dec 28 check — listed honestly as repo only',
     ],
   },
   {
-    id: 'predictive-maintenance-ml',
-    slotNumber: '11',
-    title: 'Predictive Maintenance ML',
+    id: 'customer-segmentation-rfm',
+    slotNumber: '15',
+    title: 'Customer Segmentation (RFM & Silhouette)',
     shortDescription:
-      'End-to-end ML project predicting industrial equipment failures using sensor data, Random Forest, and feature importance.',
+      'Customer clustering using RFM analysis, K-Means segmentation, and silhouette score evaluation.',
     fullDescription:
-      'Machine learning workflow modeling industrial sensor telemetry to anticipate equipment failure events, complete with feature importance inspection and model evaluation.',
-    category: 'Machine Learning',
-    status: 'Completed Repo',
-    featured: false,
-    artwork: 'maintenance',
-    technologies: ['Python', 'Random Forest', 'Feature Importance', 'Sensor Data'],
-    githubRepoName: 'predictive-maintenance-ml',
-    githubUrl: 'https://github.com/Sardar980/predictive-maintenance-ml',
-    artifactName: '08-predictive-maintenance-ml.zip',
-    updatedDate: 'December 18, 2026',
-    highlights: [
-      'Sensor-driven failure risk modeling',
-      'Feature importance ranking for interpretability',
-      'Public repository archive on GitHub',
-    ],
-  },
-  {
-    id: 'ecommerce-customer-segmentation',
-    slotNumber: '12',
-    title: 'E-Commerce Customer Segmentation',
-    shortDescription:
-      'Segments e-commerce customers using RFM analysis and K-Means clustering to surface actionable behavioral groups.',
-    fullDescription:
-      'Unsupervised data science project applying Recency-Frequency-Monetary (RFM) scoring paired with K-Means clustering to uncover distinct customer cohorts for marketing strategy.',
+      'Unsupervised analytics repository combining Recency-Frequency-Monetary scoring with K-Means clustering and silhouette score validation to uncover high-value segments.',
     category: 'Data Analytics',
     status: 'Completed Repo',
     featured: false,
     artwork: 'segmentation',
-    technologies: ['Python', 'K-Means', 'RFM Analysis', 'Clustering'],
-    githubRepoName: 'ecommerce-customer-segmentation',
-    githubUrl: 'https://github.com/Sardar980/ecommerce-customer-segmentation',
-    artifactName: '07-ecommerce-customer-segmentation.zip',
-    updatedDate: 'December 18, 2026',
+    technologies: ['Python', 'K-Means', 'RFM Analysis', 'Silhouette Score'],
+    githubRepoName: 'customer-segmentation-rfm',
+    githubUrl: 'https://github.com/Sardar980/customer-segmentation-rfm',
+    updatedDate: 'December 21, 2026',
     highlights: [
-      'RFM behavioral scoring combined with K-Means clustering',
-      'Customer cohort profiling for marketing insights',
-      'Public repository archive on GitHub',
+      'Silhouette score evaluation for cluster quality',
+      'RFM customer value profiling',
+      'Listed as repo only (homepage returned 404 on Dec 28 verification)',
     ],
   },
   {
-    id: 'customer-review-sentiment-analysis',
-    slotNumber: '13',
-    title: 'Customer Review Sentiment Analysis',
+    id: 'employee-attrition-prediction',
+    slotNumber: '16',
+    title: 'Employee Attrition Prediction',
     shortDescription:
-      'NLP project classifying customer review sentiment as positive or negative using TF-IDF vectorization and Logistic Regression.',
+      'ML-based employee attrition analysis using satisfaction, salary, overtime, and tenure features.',
     fullDescription:
-      'Text analytics and natural language processing pipeline converting customer reviews into TF-IDF feature representations and classifying sentiment polarity using Logistic Regression.',
-    category: 'AI & NLP',
+      'People-analytics machine learning project studying workforce retention factors including job satisfaction, compensation, overtime workload, and tenure.',
+    category: 'Machine Learning',
     status: 'Completed Repo',
     featured: false,
-    artwork: 'sentiment',
-    technologies: ['Python', 'NLP', 'TF-IDF', 'Logistic Regression'],
-    githubRepoName: 'customer-review-sentiment-analysis',
-    githubUrl: 'https://github.com/Sardar980/customer-review-sentiment-analysis',
-    artifactName: '09-customer-review-sentiment-analysis.zip',
-    updatedDate: 'December 18, 2026',
+    artwork: 'attrition',
+    technologies: ['Python', 'Scikit-learn', 'Classification', 'HR Analytics'],
+    githubRepoName: 'employee-attrition-prediction',
+    githubUrl: 'https://github.com/Sardar980/employee-attrition-prediction',
+    updatedDate: 'December 21, 2026',
     highlights: [
-      'TF-IDF text vectorization pipeline',
-      'Binary sentiment classification with Logistic Regression',
-      'Public repository archive on GitHub',
+      'Analyzes satisfaction, salary, overtime & tenure drivers',
+      'Public repository under Sardar980',
     ],
   },
   {
     id: 'ab-testing-analysis',
-    slotNumber: '14',
+    slotNumber: '17',
     title: 'A/B Testing Analysis',
     shortDescription:
-      'Evaluates A/B experiments using conversion rates, relative lift, and chi-square statistical significance testing with Python.',
+      'Evaluates A/B experiments using conversion rates, relative lift, and chi-square significance testing in Python.',
     fullDescription:
       'Data analytics and statistics project measuring experimental outcomes through conversion-rate comparisons, relative lift calculations, and chi-square hypothesis testing.',
     category: 'Data Analytics',
@@ -371,42 +459,40 @@ export const PROJECTS: ProjectItem[] = [
     artifactName: '13-ab-testing-analysis.zip',
     updatedDate: 'December 20, 2026',
     highlights: [
-      'Conversion rate and relative lift measurement',
-      'Chi-square statistical significance evaluation',
-      'Directly aligned with Advanced Statistics coursework',
+      'Conversion rate & relative lift analysis',
+      'Chi-square statistical significance testing',
     ],
   },
   {
-    id: 'social-media-trend-analysis',
-    slotNumber: '15',
-    title: 'Social Media Trend Analysis',
+    id: 'credit-card-fraud-detection',
+    slotNumber: '18',
+    title: 'Credit Card Fraud Detection',
     shortDescription:
-      'Explores social engagement patterns, content performance, hashtag popularity, and posting-time trends in Python.',
+      'Fraud detection with Random Forest, imbalanced class analysis, precision-recall evaluation & threshold tuning.',
     fullDescription:
-      'Exploratory analytics project examining social media metrics across engagement, content format, hashtags, and timing using Python, Pandas, NumPy, and Matplotlib.',
-    category: 'Data Analytics',
+      'Classification project addressing severe class imbalance using Random Forest, precision-recall evaluation, and decision threshold optimization.',
+    category: 'Machine Learning',
     status: 'Completed Repo',
     featured: false,
-    artwork: 'social',
-    technologies: ['Python', 'Pandas', 'NumPy', 'Matplotlib'],
-    githubRepoName: 'social-media-trend-analysis',
-    githubUrl: 'https://github.com/Sardar980/social-media-trend-analysis',
-    artifactName: '11-social-media-trend-analysis.zip',
+    artwork: 'fraud',
+    technologies: ['Python', 'Random Forest', 'Scikit-learn', 'Imbalanced Data'],
+    githubRepoName: 'credit-card-fraud-detection',
+    githubUrl: 'https://github.com/Sardar980/credit-card-fraud-detection',
+    artifactName: '10-credit-card-fraud-detection.zip',
     updatedDate: 'December 20, 2026',
     highlights: [
-      'Engagement and posting-time trend analysis',
-      'Hashtag and content-format visual exploration',
-      'Public repository archive on GitHub',
+      'Precision-recall curves over naive accuracy',
+      'Threshold optimization for imbalanced datasets',
     ],
   },
   {
     id: 'personal-finance-expense-analytics',
-    slotNumber: '16',
+    slotNumber: '19',
     title: 'Personal Finance Expense Analytics',
     shortDescription:
-      'Analyzes personal expenses, monthly cash flow, savings rates, spending categories, and budget variations in Python.',
+      'Python analytics tracking personal expenses, monthly cash flow, savings rates, and budget variance.',
     fullDescription:
-      'Python-based analytics project summarizing personal cash flow, category spending breakdowns, savings rate patterns, and budget variance with clear visual reporting.',
+      'Financial analytics project summarizing monthly cash flow, spending categories, savings rates, and budget variations with visual reports.',
     category: 'Data Analytics',
     status: 'Completed Repo',
     featured: false,
@@ -417,18 +503,287 @@ export const PROJECTS: ProjectItem[] = [
     artifactName: '12-personal-finance-expense-analytics.zip',
     updatedDate: 'December 20, 2026',
     highlights: [
-      'Cash flow, savings rate, and budget-variance analysis',
-      'Visual report generation for spending categories',
-      'Public repository archive on GitHub',
+      'Monthly cash flow & savings rate breakdown',
+      'Category spending and budget-variance visuals',
     ],
+  },
+  {
+    id: 'social-media-trend-analysis',
+    slotNumber: '20',
+    title: 'Social Media Trend Analysis',
+    shortDescription:
+      'Explores engagement patterns, content performance, hashtag popularity, and posting-time trends in Python.',
+    fullDescription:
+      'Exploratory analytics project examining social metrics across engagement, content format, hashtags, and timing with Pandas, NumPy, and Matplotlib.',
+    category: 'Data Analytics',
+    status: 'Completed Repo',
+    featured: false,
+    artwork: 'social',
+    technologies: ['Python', 'Pandas', 'NumPy', 'Matplotlib'],
+    githubRepoName: 'social-media-trend-analysis',
+    githubUrl: 'https://github.com/Sardar980/social-media-trend-analysis',
+    artifactName: '11-social-media-trend-analysis.zip',
+    updatedDate: 'December 20, 2026',
+    highlights: [
+      'Engagement & optimal posting-time analysis',
+      'Hashtag popularity visual summaries',
+    ],
+  },
+  {
+    id: 'customer-review-sentiment-analysis',
+    slotNumber: '21',
+    title: 'Customer Review Sentiment Analysis',
+    shortDescription:
+      'NLP sentiment classifier using TF-IDF vectorization and Logistic Regression on customer reviews.',
+    fullDescription:
+      'Natural language processing pipeline transforming text reviews into TF-IDF representations to classify positive vs negative sentiment.',
+    category: 'AI & NLP',
+    status: 'Completed Repo',
+    featured: false,
+    artwork: 'sentiment',
+    technologies: ['Python', 'NLP', 'TF-IDF', 'Logistic Regression'],
+    githubRepoName: 'customer-review-sentiment-analysis',
+    githubUrl: 'https://github.com/Sardar980/customer-review-sentiment-analysis',
+    artifactName: '09-customer-review-sentiment-analysis.zip',
+    updatedDate: 'December 18, 2026',
+    highlights: [
+      'TF-IDF vectorization pipeline',
+      'Binary sentiment polarity modeling',
+    ],
+  },
+  {
+    id: 'predictive-maintenance-ml',
+    slotNumber: '22',
+    title: 'Predictive Maintenance ML',
+    shortDescription:
+      'Predicts industrial equipment failures using sensor data, Random Forest classification, and feature importance.',
+    fullDescription:
+      'End-to-end machine learning project using sensor telemetry to anticipate equipment failure risk with interpretable feature importance analysis.',
+    category: 'Machine Learning',
+    status: 'Completed Repo',
+    featured: false,
+    artwork: 'maintenance',
+    technologies: ['Python', 'Random Forest', 'Feature Importance', 'Sensor Data'],
+    githubRepoName: 'predictive-maintenance-ml',
+    githubUrl: 'https://github.com/Sardar980/predictive-maintenance-ml',
+    artifactName: '08-predictive-maintenance-ml.zip',
+    updatedDate: 'December 18, 2026',
+    highlights: [
+      'Sensor-based failure prediction',
+      'Feature importance ranking for interpretability',
+    ],
+  },
+  {
+    id: 'ecommerce-customer-segmentation',
+    slotNumber: '23',
+    title: 'E-Commerce Customer Segmentation',
+    shortDescription:
+      'Segments e-commerce buyers via RFM analysis and K-Means clustering for marketing insights.',
+    fullDescription:
+      'Unsupervised customer clustering repository identifying behavioral cohorts using Recency, Frequency, and Monetary features.',
+    category: 'Data Analytics',
+    status: 'Completed Repo',
+    featured: false,
+    artwork: 'segmentation',
+    technologies: ['Python', 'K-Means', 'RFM Analysis', 'Clustering'],
+    githubRepoName: 'ecommerce-customer-segmentation',
+    githubUrl: 'https://github.com/Sardar980/ecommerce-customer-segmentation',
+    artifactName: '07-ecommerce-customer-segmentation.zip',
+    updatedDate: 'December 18, 2026',
+    highlights: [
+      'RFM behavioral scoring + K-Means',
+      'Actionable customer segment profiling',
+    ],
+  },
+  {
+    id: 'retail-sales-forecasting',
+    slotNumber: '24',
+    title: 'Retail Sales Forecasting',
+    shortDescription:
+      'Compares machine learning forecasting models on historical retail sales data using Python.',
+    fullDescription:
+      'Time-oriented analytics and forecasting project exploring seasonal sales dynamics and comparing forward trend models.',
+    category: 'Data Analytics',
+    status: 'Completed Repo',
+    featured: false,
+    artwork: 'retail',
+    technologies: ['Python', 'Pandas', 'Scikit-learn', 'Forecasting'],
+    githubRepoName: 'retail-sales-forecasting',
+    githubUrl: 'https://github.com/Sardar980/retail-sales-forecasting',
+    artifactName: '06-retail-sales-forecasting.zip',
+    updatedDate: 'December 17, 2026',
+    highlights: [
+      'Forecasting model comparison',
+      'Historical retail demand trend visuals',
+    ],
+  },
+  {
+    id: 'netflix-content-exploratory-analysis',
+    slotNumber: '25',
+    title: 'Netflix Content Exploratory Analysis',
+    shortDescription:
+      'EDA of Netflix-style content catalogs with Python, Pandas, and Matplotlib.',
+    fullDescription:
+      'Exploratory data analysis examining catalog composition, release timelines, and content trends through visual summaries.',
+    category: 'Data Analytics',
+    status: 'Completed Repo',
+    featured: false,
+    artwork: 'netflix',
+    technologies: ['Python', 'Pandas', 'Matplotlib', 'EDA'],
+    githubRepoName: 'netflix-content-exploratory-analysis',
+    githubUrl: 'https://github.com/Sardar980/netflix-content-exploratory-analysis',
+    artifactName: '05-netflix-content-exploratory-analysis.zip',
+    updatedDate: 'December 17, 2026',
+    highlights: [
+      'Catalog genre and timeline analysis',
+      'Visual insights with Matplotlib',
+    ],
+  },
+  {
+    id: 'diabetes-risk-classification-demo',
+    slotNumber: '26',
+    title: 'Diabetes Risk Classification Demo',
+    shortDescription:
+      'Educational ML classification demo on synthetic data using Python and Scikit-learn.',
+    fullDescription:
+      'Machine learning demonstration built strictly on synthetic data to study preprocessing and binary classification workflows. Not for medical diagnosis.',
+    category: 'Machine Learning',
+    status: 'ML Demo',
+    featured: false,
+    artwork: 'diabetes',
+    technologies: ['Python', 'Scikit-learn', 'Classification', 'Synthetic Data'],
+    githubRepoName: 'diabetes-risk-classification-demo',
+    githubUrl: 'https://github.com/Sardar980/diabetes-risk-classification-demo',
+    artifactName: '04-diabetes-risk-classification-demo.zip',
+    updatedDate: 'December 17, 2026',
+    highlights: [
+      'Synthetic data educational classification demo',
+      'Clear non-medical disclaimer included',
+    ],
+    disclaimer:
+      'Educational demo using synthetic data only — strictly not intended for medical diagnosis.',
+  },
+  {
+    id: 'customer-churn-prediction',
+    slotNumber: '27',
+    title: 'Customer Churn Prediction',
+    shortDescription:
+      'Predicts customer churn from behavioral and usage patterns using Python and Scikit-learn.',
+    fullDescription:
+      'Supervised classification pipeline identifying churn-prone customers to examine key retention indicators.',
+    category: 'Machine Learning',
+    status: 'Completed Repo',
+    featured: false,
+    artwork: 'churn',
+    technologies: ['Python', 'Scikit-learn', 'Pandas', 'Classification'],
+    githubRepoName: 'customer-churn-prediction',
+    githubUrl: 'https://github.com/Sardar980/customer-churn-prediction',
+    artifactName: '03-customer-churn-prediction.zip',
+    updatedDate: 'December 17, 2026',
+    highlights: [
+      'Behavioral feature classification',
+      'Retention driver exploration',
+    ],
+  },
+  {
+    id: 'house-price-prediction',
+    slotNumber: '28',
+    title: 'House Price Prediction',
+    shortDescription:
+      'Predicts residential property prices from location, size, and bedroom features using Scikit-learn.',
+    fullDescription:
+      'Regression project estimating property prices from structured real-estate attributes in Python.',
+    category: 'Machine Learning',
+    status: 'Completed Repo',
+    featured: false,
+    artwork: 'house',
+    technologies: ['Python', 'Scikit-learn', 'Pandas', 'Regression'],
+    githubRepoName: 'house-price-prediction',
+    githubUrl: 'https://github.com/Sardar980/house-price-prediction',
+    artifactName: '02-house-price-prediction.zip',
+    updatedDate: 'December 17, 2026',
+    highlights: [
+      'Property valuation regression pipeline',
+      'Feature-driven pricing analysis',
+    ],
+  },
+  {
+    id: 'student-performance-prediction',
+    slotNumber: '29',
+    title: 'Student Performance Prediction',
+    shortDescription:
+      'Supervised ML workflow analyzing study indicators to predict student academic performance.',
+    fullDescription:
+      'Academic outcome modeling repository packaged as 01-student-performance-prediction.zip under Sardar980.',
+    category: 'Machine Learning',
+    status: 'Completed Repo',
+    featured: false,
+    artwork: 'student',
+    technologies: ['Python', 'Scikit-learn', 'Pandas', 'Regression / Classification'],
+    githubRepoName: 'student-performance-prediction',
+    githubUrl: 'https://github.com/Sardar980/student-performance-prediction',
+    artifactName: '01-student-performance-prediction.zip',
+    updatedDate: 'December 17, 2026',
+    highlights: [
+      'Packaged source archive on GitHub',
+      'Educational predictive modeling workflow',
+    ],
+    disclaimer:
+      'Note: The GitHub repository description currently shows SpaceX placeholder text while containing 01-student-performance-prediction.zip.',
+  },
+  {
+    id: 'smart-cv-resume-analyzer',
+    slotNumber: '30',
+    title: 'Smart CV Resume Analyzer',
+    shortDescription:
+      'Planned AI/NLP concept for parsing resumes, matching job skills, and surfacing structured feedback.',
+    fullDescription:
+      'Documented CV project concept designed around extracting candidate profile text and comparing skill coverage against job descriptions. No public repo or deployment exists yet.',
+    category: 'Concept',
+    status: 'Concept / Planned',
+    featured: false,
+    artwork: 'resume',
+    technologies: ['Python', 'NLP', 'Text Parsing', 'Concept Design'],
+    highlights: [
+      'Listed on Europass CV as an AI concept',
+      'Clearly labeled without false live deployment claims',
+    ],
+    disclaimer: 'Project concept — no public GitHub repo or live deployment yet.',
+  },
+  {
+    id: 'stylelens-virtual-try-on',
+    slotNumber: '31',
+    title: 'StyleLens — AI Virtual Try-On & Smart Wardrobe',
+    shortDescription:
+      'Planned AI vision concept exploring virtual try-on outfits and smart wardrobe styling.',
+    fullDescription:
+      'Creative AI product concept pairing wardrobe items with personalized outfit recommendations and virtual try-on workflows.',
+    category: 'Concept',
+    status: 'Concept / Planned',
+    featured: false,
+    artwork: 'stylelens',
+    technologies: ['AI Vision', 'Python', 'UX Concept', 'Smart Styling'],
+    highlights: [
+      'Listed on Europass CV as an AI concept',
+      'Transparently marked as concept / planned',
+    ],
+    disclaimer: 'Project concept — no public GitHub repo or live deployment yet.',
   },
 ];
 
 export const PROJECT_CATEGORIES: Array<'All' | ProjectCategory> = [
   'All',
+  'Full-Stack & SaaS',
+  '3D & Games',
+  'Web Apps & Tools',
   'Machine Learning',
   'Data Analytics',
   'AI & NLP',
   'Capstone',
   'Concept',
 ];
+
+/** Verified live web applications (HTTP 200 confirmed Dec 28, 2026) */
+export const LIVE_APPLICATIONS = PROJECTS.filter(
+  (p) => Boolean(p.liveDemoUrl) && (p.status === 'Live Web App' || p.status === 'Live + Android APK')
+);

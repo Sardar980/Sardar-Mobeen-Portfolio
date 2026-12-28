@@ -1,8 +1,10 @@
 import { motion } from 'framer-motion';
-import { ArrowDownRight, Download, Mail, MapPin, GraduationCap } from 'lucide-react';
+import { ArrowDownRight, Download, GraduationCap, Mail, MapPin } from 'lucide-react';
 import { useState } from 'react';
 import { GitHubIcon, LinkedInIcon } from '../components/BrandIcons';
+import { CERTIFICATES } from '../data/certificates';
 import { PROFILE } from '../data/profile';
+import { LIVE_APPLICATIONS } from '../data/projects';
 import type { AssetStatus } from '../hooks/useAssetAvailability';
 import { resolveAssetUrl } from '../utils/assets';
 
@@ -30,28 +32,22 @@ export function HeroSection({ cvStatus, onCvAction, publicRepoCount }: HeroSecti
       className="relative mx-auto flex min-h-[92vh] max-w-6xl items-center px-5 pt-28 pb-16 sm:px-6 md:pt-32 md:pb-24"
     >
       <div className="grid w-full items-center gap-12 lg:grid-cols-12 lg:gap-10">
-        {/* Left copy */}
         <div className="order-2 lg:order-1 lg:col-span-7">
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
-            className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] backdrop-blur-md"
+            className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3.5 py-1.5 font-mono text-[10px] tracking-[0.12em] uppercase text-[var(--text-secondary)] backdrop-blur-md"
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-sky-400" />
-            <span>Hello, I&apos;m</span>
-            <span className="text-[var(--text-muted)]">·</span>
-            <span className="inline-flex items-center gap-1 text-[var(--text-muted)]">
-              <MapPin className="h-3 w-3 text-[var(--accent-cyan)]" />
-              {PROFILE.location}
-            </span>
+            <span className="h-1.5 w-1.5 rounded-full bg-violet-400" />
+            <span>{PROFILE.brandMark}</span>
           </motion.div>
 
           <motion.h1
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.56, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-5 font-display text-4xl leading-[1.05] font-bold tracking-tight text-[var(--text-primary)] sm:text-5xl md:text-6xl lg:text-[64px]"
+            className="mt-5 font-display text-4xl leading-[1.04] font-bold tracking-tight text-[var(--text-primary)] sm:text-5xl md:text-6xl lg:text-[64px]"
           >
             {PROFILE.fullName}
           </motion.h1>
@@ -74,19 +70,28 @@ export function HeroSection({ cvStatus, onCvAction, publicRepoCount }: HeroSecti
             {PROFILE.shortBio}
           </motion.p>
 
-          {/* Primary CTAs */}
+          <motion.p
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.21 }}
+            className="mt-3 inline-flex items-center gap-1.5 text-xs text-[var(--text-muted)]"
+          >
+            <MapPin className="h-3.5 w-3.5 text-[var(--accent-cyan)]" />
+            {PROFILE.location}
+          </motion.p>
+
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.56, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-8 flex flex-wrap items-center gap-3"
+            transition={{ duration: 0.56, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-7 flex flex-wrap items-center gap-3"
           >
             <button
               type="button"
-              onClick={() => scrollTo('projects')}
+              onClick={() => scrollTo('live-apps')}
               className="btn-primary"
             >
-              View My Projects
+              Explore Live Apps
               <ArrowDownRight className="h-4 w-4" />
             </button>
 
@@ -104,7 +109,6 @@ export function HeroSection({ cvStatus, onCvAction, publicRepoCount }: HeroSecti
                 type="button"
                 onClick={() => onCvAction('download')}
                 className="btn-secondary"
-                title="Europass CV PDF status & setup"
               >
                 <Download className="h-4 w-4 text-[var(--accent-cyan)]" />
                 Download CV
@@ -121,11 +125,10 @@ export function HeroSection({ cvStatus, onCvAction, publicRepoCount }: HeroSecti
             </button>
           </motion.div>
 
-          {/* Social links row */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.56, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.56, delay: 0.3 }}
             className="mt-6 flex flex-wrap items-center gap-3"
           >
             <a
@@ -143,40 +146,44 @@ export function HeroSection({ cvStatus, onCvAction, publicRepoCount }: HeroSecti
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3.5 py-2 text-xs font-medium text-[var(--text-secondary)] transition-all hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
             >
-              <LinkedInIcon className="h-4 w-4 text-sky-400" />
+              <LinkedInIcon className="h-4 w-4 text-[var(--accent-cyan)]" />
               LinkedIn Profile
             </a>
           </motion.div>
 
-          {/* Subtle real-facts strip */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.56, delay: 0.36, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-10 grid max-w-xl grid-cols-3 gap-4 border-t border-[var(--border-subtle)] pt-6"
+            transition={{ duration: 0.56, delay: 0.36 }}
+            className="mt-10 grid max-w-xl grid-cols-2 gap-4 border-t border-[var(--border-subtle)] pt-6 sm:grid-cols-4"
           >
+            <div>
+              <p className="font-display text-2xl font-semibold text-[var(--text-primary)] sm:text-3xl">
+                {LIVE_APPLICATIONS.length}
+              </p>
+              <p className="mt-0.5 text-xs text-[var(--text-muted)]">Live Apps</p>
+            </div>
+            <div>
+              <p className="font-display text-2xl font-semibold text-[var(--text-primary)] sm:text-3xl">
+                {publicRepoCount}
+              </p>
+              <p className="mt-0.5 text-xs text-[var(--text-muted)]">GitHub Repos</p>
+            </div>
+            <div>
+              <p className="font-display text-2xl font-semibold text-[var(--text-primary)] sm:text-3xl">
+                {CERTIFICATES.length}
+              </p>
+              <p className="mt-0.5 text-xs text-[var(--text-muted)]">Certificates</p>
+            </div>
             <div>
               <p className="font-display text-2xl font-semibold text-[var(--text-primary)] sm:text-3xl">
                 3.40
               </p>
               <p className="mt-0.5 text-xs text-[var(--text-muted)]">CGPA / 4.00</p>
             </div>
-            <div>
-              <p className="font-display text-2xl font-semibold text-[var(--text-primary)] sm:text-3xl">
-                {publicRepoCount}
-              </p>
-              <p className="mt-0.5 text-xs text-[var(--text-muted)]">Public GitHub Repos</p>
-            </div>
-            <div>
-              <p className="font-display text-2xl font-semibold text-[var(--text-primary)] sm:text-3xl">
-                5
-              </p>
-              <p className="mt-0.5 text-xs text-[var(--text-muted)]">Verified Certificates</p>
-            </div>
           </motion.div>
         </div>
 
-        {/* Right portrait frame */}
         <motion.div
           initial={{ opacity: 0, scale: 0.94, y: 16 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -184,25 +191,20 @@ export function HeroSection({ cvStatus, onCvAction, publicRepoCount }: HeroSecti
           className="order-1 flex justify-center lg:order-2 lg:col-span-5 lg:justify-end"
         >
           <div className="relative flex items-center justify-center">
-            {/* Soft blue ambient glow behind frame */}
             <div
               aria-hidden="true"
               className="absolute -inset-6 rounded-full blur-3xl"
               style={{
                 background:
-                  'radial-gradient(circle, rgba(56,189,248,0.28) 0%, rgba(99,102,241,0.16) 52%, transparent 74%)',
+                  'radial-gradient(circle, rgba(124,58,237,0.28) 0%, rgba(79,70,229,0.14) 55%, transparent 76%)',
               }}
             />
-
-            {/* Subtle rotating hairline ring */}
             <div
               aria-hidden="true"
-              className="portrait-ring-spin absolute -inset-3 rounded-[2.6rem] border border-dashed border-sky-400/25 sm:-inset-4 sm:rounded-full"
+              className="portrait-ring-spin absolute -inset-3 rounded-[2.6rem] border border-dashed border-violet-400/28 sm:-inset-4 sm:rounded-full"
             />
-
-            {/* Portrait frame */}
-            <div className="relative h-64 w-64 overflow-hidden rounded-[2rem] border border-sky-400/35 bg-[#090F1B] p-1.5 shadow-[0_30px_70px_-24px_rgba(37,99,235,0.45)] sm:h-80 sm:w-80 sm:rounded-full">
-              <div className="relative h-full w-full overflow-hidden rounded-[1.65rem] bg-[#0B1220] sm:rounded-full">
+            <div className="relative h-64 w-64 overflow-hidden rounded-[2rem] border border-violet-400/35 bg-[#0c0c14] p-1.5 shadow-[0_30px_70px_-24px_rgba(109,40,217,0.45)] sm:h-80 sm:w-80 sm:rounded-full">
+              <div className="relative h-full w-full overflow-hidden rounded-[1.65rem] bg-[#0e0e18] sm:rounded-full">
                 {!imgError ? (
                   <img
                     src={resolveAssetUrl(PROFILE.profileImage)}
@@ -213,19 +215,15 @@ export function HeroSection({ cvStatus, onCvAction, publicRepoCount }: HeroSecti
                     className="h-full w-full object-cover object-top transition-transform duration-500 hover:scale-[1.03]"
                   />
                 ) : (
-                  <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-slate-900 via-blue-950/60 to-slate-950 p-6 text-center">
-                    <span className="font-display text-5xl font-bold text-sky-400">MI</span>
-                    <p className="mt-2 font-mono text-[11px] text-slate-400">
-                      public/assets/profile.jpg
-                    </p>
+                  <div className="flex h-full w-full items-center justify-center bg-[#12121f]">
+                    <span className="font-display text-5xl font-bold text-violet-400">MI</span>
                   </div>
                 )}
               </div>
             </div>
 
-            {/* Grounded academic caption card */}
             <div className="surface-glass absolute -bottom-5 left-1/2 flex w-[92%] -translate-x-1/2 items-center gap-3 rounded-2xl px-4 py-2.5 sm:left-0 sm:w-auto sm:translate-x-0">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-sky-400/30 bg-sky-500/12 text-[var(--accent-cyan)]">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-violet-400/30 bg-violet-500/12 text-[var(--accent-cyan)]">
                 <GraduationCap className="h-4 w-4" />
               </div>
               <div className="min-w-0">
