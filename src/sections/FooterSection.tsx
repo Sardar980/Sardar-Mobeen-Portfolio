@@ -33,7 +33,7 @@ export function FooterSection() {
         <div className="grid gap-9 md:grid-cols-[1fr_auto] md:items-center">
           <div className="text-center md:text-left">
             <p className="font-mono text-[9px] font-semibold tracking-[0.28em] text-[var(--accent-cyan)] uppercase">
-              Designed &amp; Developed By
+              CREATED BY
             </p>
             <p className="mt-3 font-display text-2xl font-bold tracking-[0.08em] text-[var(--text-primary)] sm:text-3xl">
               SARDAR MOBEEN
