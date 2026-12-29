@@ -872,6 +872,26 @@ export const PROJECTS: ProjectItem[] = [
     ],
     disclaimer: 'Project concept — no public GitHub repo or live deployment yet.',
   },
+
+  {
+    id: 'deepvault-lost-frontier',
+    slotNumber: '33',
+    title: 'DeepVault: Lost Frontier',
+    shortDescription: '3D underground mining adventure prototype built with Three.js, featuring tunnel exploration, ore collection, mining tools, and missions.',
+    fullDescription: 'A browser-based 3D mining game prototype built with Three.js, Vite, and Capacitor, featuring procedural tunnel sectors, mining interactions, explosives, synthesized audio, and local mission progress.',
+    category: '3D & Games',
+    status: 'Live Web App',
+    featured: false,
+    artwork: 'arcade',
+    coverTagline: '3D UNDERGROUND MINING',
+    technologies: ['Three.js', 'JavaScript', 'Vite', 'Capacitor'],
+    githubRepoName: 'deepvault-lost-frontier',
+    githubUrl: 'https://github.com/Sardar980/deepvault-lost-frontier',
+    liveDemoUrl: 'https://deepvault-lost-frontier.vercel.app',
+    updatedDate: 'December 29, 2026',
+    highlights: ['3D underground tunnel exploration', 'Mining and ore collection prototype', 'Explosive interactions and mission progress'],
+    disclaimer: 'Prototype. Android debug APK is not yet published as a public release.',
+  },
 ];
 
 export const PROJECT_CATEGORIES: Array<'All' | ProjectCategory> = [
