@@ -38,6 +38,7 @@ const SECTION_IDS = [
   'experience',
   'projects',
   'live-apps',
+  'android-apks',
   'certifications',
   'posters',
   'articles',

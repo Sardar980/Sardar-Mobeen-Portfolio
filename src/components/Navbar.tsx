@@ -13,8 +13,11 @@ interface NavbarProps {
 const NAV_ITEMS = [
   { id: 'about', label: 'About' },
   { id: 'skills', label: 'Skills' },
+  { id: 'education', label: 'Education' },
+  { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Projects' },
   { id: 'live-apps', label: 'Live Apps' },
+  { id: 'android-apks', label: 'Android APKs' },
   { id: 'certifications', label: 'Certificates' },
   { id: 'posters', label: 'Posters' },
   { id: 'articles', label: 'Articles' },

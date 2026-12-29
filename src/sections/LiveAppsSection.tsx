@@ -13,6 +13,7 @@ export function LiveAppsSection({ onSelectProject }: LiveAppsSectionProps) {
   const androidApps = LIVE_APPLICATIONS.filter((app) => Boolean(app.androidApkUrl));
 
   return (
+    <>
     <section
       id="live-apps"
       aria-labelledby="live-apps-heading"
@@ -136,9 +137,16 @@ export function LiveAppsSection({ onSelectProject }: LiveAppsSectionProps) {
         ))}
       </div>
 
-      {/* Separate Android APK downloads */}
-      {androidApps.length > 0 && (
-        <Reveal delay={0.1} className="mt-8">
+    </section>
+
+    {/* Dedicated Android APK section */}
+    {androidApps.length > 0 && (
+      <section
+        id="android-apks"
+        aria-labelledby="android-apks-heading"
+        className="mx-auto max-w-6xl scroll-mt-24 px-5 py-16 sm:px-6 md:py-20"
+      >
+        <Reveal delay={0.1}>
           <div className="surface-glass rounded-2xl p-5 sm:p-6">
             <div className="flex items-center gap-3.5">
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-violet-400/30 bg-violet-500/12 text-[var(--accent-cyan)]">
@@ -148,9 +156,11 @@ export function LiveAppsSection({ onSelectProject }: LiveAppsSectionProps) {
                 <p className="font-mono text-[10px] tracking-[0.14em] uppercase text-[var(--accent-cyan)]">
                   Android APK Releases
                 </p>
-                <h3 className="mt-0.5 font-display text-lg font-semibold text-[var(--text-primary)]">
-                  Available Android Downloads
-                </h3>
+                <div>
+                  <h2 id="android-apks-heading" className="mt-0.5 font-display text-xl font-semibold text-[var(--text-primary)] sm:text-2xl">
+                    Android APK Downloads
+                  </h2>
+                </div>
                 <p className="mt-1 text-xs text-[var(--text-muted)]">
                   Only APK links with a verified public download are listed here.
                 </p>
@@ -182,7 +192,8 @@ export function LiveAppsSection({ onSelectProject }: LiveAppsSectionProps) {
             </div>
           </div>
         </Reveal>
-      )}
-    </section>
+      </section>
+    )}
+    </>
   );
 }
