@@ -146,7 +146,7 @@ export const PROJECTS: ProjectItem[] = [
     fullDescription:
       'Flagship tactical multiplayer AR & 3D shooter with a live web portal and an isolated Supabase backend.',
     category: '3D & Games',
-    status: 'Live Web App',
+    status: 'Live + Android APK',
     featured: true,
     artwork: 'strikear',
     coverImage: 'assets/posters/v7_startup_soldier_bg.jpg',
@@ -157,6 +157,8 @@ export const PROJECTS: ProjectItem[] = [
     technologies: ['TypeScript', 'ARCore', 'CameraX', 'Supabase'],
     githubRepoName: 'mobeen-strike-ar',
     githubUrl: 'https://github.com/Sardar980/mobeen-strike-ar',
+    androidApkLabel: 'Download Mobeen Strike AR APK',
+    androidApkUrl: 'https://drive.google.com/file/d/1tJQxNMMzMy2ZjEqvtSGAepQQDHxKkuwR/view?usp=sharing',
     liveDemoUrl: 'https://mobeen-strike-ar.vercel.app',
     updatedDate: 'December 26, 2026',
     highlights: [
@@ -173,7 +175,7 @@ export const PROJECTS: ProjectItem[] = [
     fullDescription:
       'Mobeen War is an independently branded tactical multiplayer shooter. Its live web application is deployed at mobeen-war.vercel.app and its public source repository is available under Sardar980.',
     category: '3D & Games',
-    status: 'Live Web App',
+    status: 'Live + Android APK',
     featured: true,
     artwork: 'war',
     coverImage: 'assets/brands/mobeen-war-logo.svg',
@@ -184,6 +186,8 @@ export const PROJECTS: ProjectItem[] = [
     technologies: ['Web App', 'Multiplayer FPS', 'Vercel'],
     githubRepoName: 'mobeen-war',
     githubUrl: 'https://github.com/Sardar980/mobeen-war',
+    androidApkLabel: 'Download Mobeen War 10.2.1 APK',
+    androidApkUrl: 'https://drive.google.com/file/d/1ZgvjPMyy4zOjjxvWDmmzMwVrIKampAig/view?usp=sharing',
     liveDemoUrl: 'https://mobeen-war.vercel.app',
     updatedDate: 'December 28, 2026',
     highlights: [
@@ -201,7 +205,7 @@ export const PROJECTS: ProjectItem[] = [
     fullDescription:
       'An ambitious 3D open-world driving simulator built with TypeScript, Vite, cannon-es 4-wheel suspension physics, Draco-decoded GLB vehicles, 120 career missions, a 3D garage, WebSocket multiplayer backend, and Android 12–16 Capacitor build.',
     category: '3D & Games',
-    status: 'Live Web App',
+    status: 'Live + Android APK',
     featured: true,
     artwork: 'drive',
     coverImage: 'assets/brands/mobeen-drive-logo.jpg',
@@ -212,6 +216,8 @@ export const PROJECTS: ProjectItem[] = [
     technologies: ['TypeScript', 'Three.js', 'cannon-es', 'WebSockets', 'Capacitor'],
     githubRepoName: 'mobeen-drive-open-world',
     githubUrl: 'https://github.com/Sardar980/mobeen-drive-open-world',
+    androidApkLabel: 'Download Mobeen Drive Open World APK',
+    androidApkUrl: 'https://drive.google.com/file/d/1CwFVl2LQJumJNTB7HqzIkLZ-NST8sNnk/view?usp=sharing',
     liveDemoUrl: 'https://mobeen-drive-open-world.vercel.app',
     updatedDate: 'December 27, 2026',
     highlights: [
@@ -257,7 +263,7 @@ export const PROJECTS: ProjectItem[] = [
     fullDescription:
       'Cross-platform weather intelligence web and Android app built with Next.js, TypeScript, and Capacitor featuring global city search, hourly/extended forecasts, air quality & UV monitoring, and historical weather insights.',
     category: 'Web Apps & Tools',
-    status: 'Live Web App',
+    status: 'Live + Android APK',
     featured: true,
     artwork: 'weather',
     coverImage: 'assets/brands/weatherwise360-logo.svg',
@@ -268,6 +274,8 @@ export const PROJECTS: ProjectItem[] = [
     technologies: ['Next.js', 'TypeScript', 'Capacitor', 'Weather APIs'],
     githubRepoName: 'weatherwise360',
     githubUrl: 'https://github.com/Sardar980/weatherwise360',
+    androidApkLabel: 'Download WeatherWise 360 APK',
+    androidApkUrl: 'https://drive.usercontent.google.com/download?id=1Th3NxV3vca5XiRTIX6JsWjcrk0KUnmUO&export=download&confirm=t',
     liveDemoUrl: 'https://weatherwise360.vercel.app',
     updatedDate: 'December 26, 2026',
     highlights: [
@@ -313,7 +321,7 @@ export const PROJECTS: ProjectItem[] = [
     fullDescription:
       'High-performance browser-based retro & neon arcade platform created with React, TypeScript, and Vite featuring 8 complete arcade games, boss gauntlets, progression systems, procedural Web Audio SFX, and offline-first PWA support.',
     category: '3D & Games',
-    status: 'Live Web App',
+    status: 'Live + Android APK',
     featured: true,
     artwork: 'arcade',
     coverImage: 'assets/brands/mobeen-pocket-arcade-icon.jpg',
@@ -324,6 +332,8 @@ export const PROJECTS: ProjectItem[] = [
     technologies: ['React', 'TypeScript', 'HTML5 Canvas', 'PWA', 'Web Audio'],
     githubRepoName: 'mobeen-pocket-arcade',
     githubUrl: 'https://github.com/Sardar980/mobeen-pocket-arcade',
+    androidApkLabel: 'Download Mobeen Pocket Arcade APK (v1.0.0)',
+    androidApkUrl: 'https://github.com/Sardar980/mobeen-pocket-arcade/releases/download/v1.0.0/app-debug.apk',
     liveDemoUrl: 'https://mobeen-pocket-arcade.vercel.app',
     updatedDate: 'December 27, 2026',
     highlights: [

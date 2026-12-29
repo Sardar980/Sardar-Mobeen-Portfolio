@@ -31,18 +31,7 @@ export function FooterSection() {
     <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)]/75 backdrop-blur-xl">
       <div className="mx-auto max-w-6xl px-5 py-12 sm:px-6 md:py-14">
         <div className="grid gap-9 md:grid-cols-[1fr_auto] md:items-center">
-          <div className="text-center md:text-left">
-            <p className="font-mono text-[9px] font-semibold tracking-[0.28em] text-[var(--accent-cyan)] uppercase">
-              CREATED BY
-            </p>
-            <p className="mt-3 font-display text-2xl font-bold tracking-[0.08em] text-[var(--text-primary)] sm:text-3xl">
-              SARDAR MOBEEN
-            </p>
-            <div className="mx-auto mt-3 h-px w-16 bg-gradient-to-r from-transparent via-[var(--accent-cyan)] to-transparent md:mx-0" />
-            <p className="mt-3 font-mono text-[10px] font-medium tracking-[0.2em] text-[var(--text-muted)] uppercase">
-              MOBEEN DIGITAL SOLUTIONS
-            </p>
-          </div>
+<div aria-hidden="true" />
 
           <div className="flex justify-center gap-2 md:justify-end">
             <a href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"
@@ -72,6 +61,13 @@ export function FooterSection() {
             </button>
           ))}
         </nav>
+      </div>
+
+      <div className="creator-plaque-wrap px-5 py-10 text-center">
+        <p className="creator-kicker">DESIGNED &amp; CREATED BY</p>
+        <p className="creator-name">SARDAR MOBEEN</p>
+        <div className="creator-rule" />
+        <p className="creator-company">MOBEEN DIGITAL SOLUTIONS</p>
       </div>
 
       <div className="border-t border-[var(--border-subtle)] px-5 py-4 text-center text-[10px] tracking-wide text-[var(--text-muted)]">

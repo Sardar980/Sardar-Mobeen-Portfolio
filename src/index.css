@@ -230,3 +230,47 @@
   outline: 2px solid var(--accent-cyan);
   outline-offset: 2px;
 }
+
+
+/* Premium dimensional gold creator signature — existing theme untouched */
+.creator-plaque-wrap {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid rgba(190,153,82,.16);
+  background: linear-gradient(180deg, rgba(190,153,82,.035), transparent);
+}
+.creator-kicker {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .34em;
+  color: var(--accent-cyan);
+}
+.creator-name {
+  margin-top: 12px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(27px, 5vw, 44px);
+  line-height: 1.15;
+  font-weight: 900;
+  letter-spacing: .12em;
+  background: linear-gradient(180deg, #fff1c9 0%, #d9b66e 27%, #9b7130 58%, #f0d99e 76%, #75501d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 0 rgba(70,45,12,.8)) drop-shadow(0 7px 9px rgba(0,0,0,.38));
+  text-shadow: 0 1px 0 rgba(255,235,190,.18);
+}
+.creator-rule {
+  width: min(230px, 48vw);
+  height: 1px;
+  margin: 17px auto 13px;
+  background: linear-gradient(90deg, transparent, #c5a467, #f5e1b3, #c5a467, transparent);
+  box-shadow: 0 0 12px rgba(197,164,103,.35);
+}
+.creator-company {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .24em;
+  color: var(--text-secondary);
+}
