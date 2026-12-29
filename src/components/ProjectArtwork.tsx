@@ -17,6 +17,7 @@ const VARIANT_PALETTES: Record<ArtworkVariant, { bg: string; a: string; b: strin
   lms: { bg: '#071a12', a: '#22c55e', b: '#eab308', glow: 'rgba(34,197,94,0.28)' },
   clientflow: { bg: '#071321', a: '#38bdf8', b: '#2563eb', glow: 'rgba(56,189,248,0.28)' },
   strikear: { bg: '#0b0906', a: '#facc15', b: '#f97316', glow: 'rgba(250,204,21,0.24)' },
+  war: { bg: '#11140c', a: '#a3a86a', b: '#d6b65d', glow: 'rgba(163,168,106,0.28)' },
   drive: { bg: '#0d0c09', a: '#eab308', b: '#e2e8f0', glow: 'rgba(212,168,79,0.26)' },
   orbitverse: { bg: '#060812', a: '#e5a94c', b: '#6366f1', glow: 'rgba(229,169,76,0.26)' },
   weather: { bg: '#08142b', a: '#60a5fa', b: '#38bdf8', glow: 'rgba(59,130,246,0.3)' },

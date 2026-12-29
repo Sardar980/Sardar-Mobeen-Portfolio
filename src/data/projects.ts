@@ -21,6 +21,7 @@ export type ArtworkVariant =
   | 'clientflow'
   | 'drive'
   | 'strikear'
+  | 'war'
   | 'dailypro'
   | 'arcade'
   | 'orbitverse'
@@ -88,7 +89,7 @@ export const PROJECTS: ProjectItem[] = [
     fullDescription:
       'Full-featured School ERP and Learning Management System deployed on Vercel for Pak Wattan School & College of Sciences. Source repository is private / not listed publicly under Sardar980.',
     category: 'Full-Stack & SaaS',
-    status: 'Live Web App',
+    status: 'Live + Android APK',
     featured: true,
     artwork: 'lms',
     coverImage: 'assets/brands/pak-wattan-banner.jpeg',
@@ -98,9 +99,12 @@ export const PROJECTS: ProjectItem[] = [
     coverTagline: 'School ERP & LMS',
     technologies: ['Web App', 'ERP / LMS', 'Vercel', 'Production'],
     liveDemoUrl: 'https://pak-wattan-school-management-system.vercel.app',
+    androidApkUrl: 'https://pak-wattan-school-management-system.vercel.app/downloads/Pak-Wattan-School-ERP.apk',
+    androidApkLabel: 'Download Pak Wattan ERP APK',
     updatedDate: 'Verified Live',
     highlights: [
       'Verified HTTP 200 production deployment on Vercel',
+      'Public Android APK download verified (780,388 bytes; Android package MIME type)',
       'Designed for school ERP administration and student LMS workflows',
       'Private institutional source code (no public GitHub link exposed)',
     ],
@@ -140,9 +144,9 @@ export const PROJECTS: ProjectItem[] = [
     shortDescription:
       'Tactical 3D FPS & Multiplayer Augmented Reality Android Game built with ARCore, CameraX, TypeScript, and Supabase.',
     fullDescription:
-      'Flagship tactical multiplayer AR & 3D shooter supporting LAN Wi-Fi and online services via an isolated Supabase project, shipped as both a verified live web portal and a signed Android APK (v8.1.3, 253.3 MiB, 425 bundled assets).',
+      'Flagship tactical multiplayer AR & 3D shooter with a live web portal and an isolated Supabase backend.',
     category: '3D & Games',
-    status: 'Live + Android APK',
+    status: 'Live Web App',
     featured: true,
     artwork: 'strikear',
     coverImage: 'assets/posters/v7_startup_soldier_bg.jpg',
@@ -150,23 +154,47 @@ export const PROJECTS: ProjectItem[] = [
     brandIcon: 'assets/brands/strike-ar-icon.svg',
     brandAccent: '#facc15',
     coverTagline: 'Tactical 3D & AR Game',
-    technologies: ['TypeScript', 'ARCore', 'CameraX', 'Supabase', 'Android APK'],
+    technologies: ['TypeScript', 'ARCore', 'CameraX', 'Supabase'],
     githubRepoName: 'mobeen-strike-ar',
     githubUrl: 'https://github.com/Sardar980/mobeen-strike-ar',
     liveDemoUrl: 'https://mobeen-strike-ar.vercel.app',
-    androidApkUrl:
-      'https://drive.google.com/file/d/1tJQxNMMzMy2ZjEqvtSGAepQQDHxKkuwR/view?usp=sharing',
-    androidApkLabel: 'Download Signed APK (v8.1.3)',
     updatedDate: 'December 26, 2026',
     highlights: [
       'Verified live web portal at mobeen-strike-ar.vercel.app',
-      'Signed Android APK v8.1.3 (com.sardarmobeen.mobeenstrikear, minSdk 28, targetSdk 35)',
       'Dedicated Supabase backend and original tactical posters & maps',
     ],
   },
   {
-    id: 'mobeen-drive-open-world',
+    id: 'mobeen-war',
     slotNumber: '04',
+    title: 'Mobeen War',
+    shortDescription:
+      'Multiplayer tactical FPS game with a dedicated identity and live web deployment.',
+    fullDescription:
+      'Mobeen War is an independently branded tactical multiplayer shooter. Its live web application is deployed at mobeen-war.vercel.app and its public source repository is available under Sardar980.',
+    category: '3D & Games',
+    status: 'Live Web App',
+    featured: true,
+    artwork: 'war',
+    coverImage: 'assets/brands/mobeen-war-logo.svg',
+    coverMode: 'logo-showcase',
+    brandIcon: 'assets/brands/mobeen-war-logo.svg',
+    brandAccent: '#a3a86a',
+    coverTagline: 'TACTICAL MULTIPLAYER FPS',
+    technologies: ['Web App', 'Multiplayer FPS', 'Vercel'],
+    githubRepoName: 'mobeen-war',
+    githubUrl: 'https://github.com/Sardar980/mobeen-war',
+    liveDemoUrl: 'https://mobeen-war.vercel.app',
+    updatedDate: 'December 28, 2026',
+    highlights: [
+      'Live web deployment at mobeen-war.vercel.app',
+      'Dedicated Mobeen War project and repository',
+      'Latest live version recorded as v10.3.0',
+    ],
+  },
+  {
+    id: 'mobeen-drive-open-world',
+    slotNumber: '05',
     title: 'Mobeen Drive: Open World',
     shortDescription:
       'Realistic 3D open-world driving & racing game featuring cannon-es physics, 16 biomes, 16 vehicles, and online multiplayer.',
@@ -194,7 +222,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'orbitverse-3d',
-    slotNumber: '05',
+    slotNumber: '06',
     title: 'OrbitVerse 3D',
     shortDescription:
       'Interactive 3D space exploration observatory with Solar System, 46,000-star Milky Way, nebula shaders, and Kerr black hole.',
@@ -222,7 +250,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'weatherwise360',
-    slotNumber: '06',
+    slotNumber: '07',
     title: 'WeatherWise 360',
     shortDescription:
       'Global weather intelligence platform with live forecasts, GPS search, interactive maps, air quality, and UV monitoring.',
@@ -250,7 +278,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'mobeen-daily-pro',
-    slotNumber: '07',
+    slotNumber: '08',
     title: 'Mobeen Daily Pro',
     shortDescription:
       'Personal productivity, habit tracker, strict Asia/Karachi daily streaks, goals, and Pomodoro focus studio PWA.',
@@ -278,7 +306,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'mobeen-pocket-arcade',
-    slotNumber: '08',
+    slotNumber: '09',
     title: 'Mobeen Pocket Arcade',
     shortDescription:
       'Retro gaming hub featuring 8 playable arcade games, 800 progressive levels, 112 missions, cosmetics, and offline PWA.',
@@ -306,7 +334,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'mobeenverse',
-    slotNumber: '09',
+    slotNumber: '10',
     title: 'MobeenVerse',
     shortDescription:
       'Futuristic browser-native creative studio (MemeCraft) and 5-game arcade built with Next.js, TypeScript, and Canvas.',
@@ -334,7 +362,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'snapqr',
-    slotNumber: '10',
+    slotNumber: '11',
     title: 'SnapQR — Smart QR Code Studio',
     shortDescription:
       'Fast, 100% client-side QR code studio supporting URL, Text, Email, Phone, and Wi-Fi encoders with customization.',
@@ -362,7 +390,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'clientora',
-    slotNumber: '11',
+    slotNumber: '12',
     title: 'Clientora — Smart Client & Business Manager',
     shortDescription:
       'Polished browser-local CRM web app with executive dashboard, KPIs, client directory, and follow-up tracking.',
@@ -390,7 +418,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'launchpad-interactive-projects',
-    slotNumber: '12',
+    slotNumber: '13',
     title: 'Launchpad Interactive Projects',
     shortDescription:
       'Collection of 3 interactive web apps: Analytics Studio dashboard, Northstar Market store, and task manager.',
@@ -420,7 +448,7 @@ export const PROJECTS: ProjectItem[] = [
   // === DATA SCIENCE & MACHINE LEARNING REPOSITORIES ===
   {
     id: 'spacex-falcon-9-landing-prediction',
-    slotNumber: '13',
+    slotNumber: '14',
     title: 'SpaceX Falcon 9 Landing Prediction',
     shortDescription:
       'IBM Data Science capstone predicting SpaceX Falcon 9 first-stage booster landing outcomes with ML classifiers.',
@@ -443,7 +471,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'air-quality-analysis-prediction',
-    slotNumber: '14',
+    slotNumber: '15',
     title: 'Air Quality Analysis & PM2.5 Prediction',
     shortDescription:
       'Air quality analytics and PM2.5 regression prediction using Random Forest and environmental indicators.',
@@ -465,7 +493,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'customer-segmentation-rfm',
-    slotNumber: '15',
+    slotNumber: '16',
     title: 'Customer Segmentation (RFM & Silhouette)',
     shortDescription:
       'Customer clustering using RFM analysis, K-Means segmentation, and silhouette score evaluation.',
@@ -487,7 +515,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'employee-attrition-prediction',
-    slotNumber: '16',
+    slotNumber: '17',
     title: 'Employee Attrition Prediction',
     shortDescription:
       'ML-based employee attrition analysis using satisfaction, salary, overtime, and tenure features.',
@@ -508,7 +536,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'ab-testing-analysis',
-    slotNumber: '17',
+    slotNumber: '18',
     title: 'A/B Testing Analysis',
     shortDescription:
       'Evaluates A/B experiments using conversion rates, relative lift, and chi-square significance testing in Python.',
@@ -530,7 +558,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'credit-card-fraud-detection',
-    slotNumber: '18',
+    slotNumber: '19',
     title: 'Credit Card Fraud Detection',
     shortDescription:
       'Fraud detection with Random Forest, imbalanced class analysis, precision-recall evaluation & threshold tuning.',
@@ -552,7 +580,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'personal-finance-expense-analytics',
-    slotNumber: '19',
+    slotNumber: '20',
     title: 'Personal Finance Expense Analytics',
     shortDescription:
       'Python analytics tracking personal expenses, monthly cash flow, savings rates, and budget variance.',
@@ -574,7 +602,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'social-media-trend-analysis',
-    slotNumber: '20',
+    slotNumber: '21',
     title: 'Social Media Trend Analysis',
     shortDescription:
       'Explores engagement patterns, content performance, hashtag popularity, and posting-time trends in Python.',
@@ -596,7 +624,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'customer-review-sentiment-analysis',
-    slotNumber: '21',
+    slotNumber: '22',
     title: 'Customer Review Sentiment Analysis',
     shortDescription:
       'NLP sentiment classifier using TF-IDF vectorization and Logistic Regression on customer reviews.',
@@ -618,7 +646,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'predictive-maintenance-ml',
-    slotNumber: '22',
+    slotNumber: '23',
     title: 'Predictive Maintenance ML',
     shortDescription:
       'Predicts industrial equipment failures using sensor data, Random Forest classification, and feature importance.',
@@ -640,7 +668,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'ecommerce-customer-segmentation',
-    slotNumber: '23',
+    slotNumber: '24',
     title: 'E-Commerce Customer Segmentation',
     shortDescription:
       'Segments e-commerce buyers via RFM analysis and K-Means clustering for marketing insights.',
@@ -662,7 +690,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'retail-sales-forecasting',
-    slotNumber: '24',
+    slotNumber: '25',
     title: 'Retail Sales Forecasting',
     shortDescription:
       'Compares machine learning forecasting models on historical retail sales data using Python.',
@@ -684,7 +712,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'netflix-content-exploratory-analysis',
-    slotNumber: '25',
+    slotNumber: '26',
     title: 'Netflix Content Exploratory Analysis',
     shortDescription:
       'EDA of Netflix-style content catalogs with Python, Pandas, and Matplotlib.',
@@ -706,7 +734,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'diabetes-risk-classification-demo',
-    slotNumber: '26',
+    slotNumber: '27',
     title: 'Diabetes Risk Classification Demo',
     shortDescription:
       'Educational ML classification demo on synthetic data using Python and Scikit-learn.',
@@ -730,7 +758,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'customer-churn-prediction',
-    slotNumber: '27',
+    slotNumber: '28',
     title: 'Customer Churn Prediction',
     shortDescription:
       'Predicts customer churn from behavioral and usage patterns using Python and Scikit-learn.',
@@ -752,7 +780,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'house-price-prediction',
-    slotNumber: '28',
+    slotNumber: '29',
     title: 'House Price Prediction',
     shortDescription:
       'Predicts residential property prices from location, size, and bedroom features using Scikit-learn.',
@@ -774,7 +802,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'student-performance-prediction',
-    slotNumber: '29',
+    slotNumber: '30',
     title: 'Student Performance Prediction',
     shortDescription:
       'Supervised ML workflow analyzing study indicators to predict student academic performance.',
@@ -798,7 +826,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'smart-cv-resume-analyzer',
-    slotNumber: '30',
+    slotNumber: '31',
     title: 'Smart CV Resume Analyzer',
     shortDescription:
       'Planned AI/NLP concept for parsing resumes, matching job skills, and surfacing structured feedback.',
@@ -817,7 +845,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'stylelens-virtual-try-on',
-    slotNumber: '31',
+    slotNumber: '32',
     title: 'StyleLens — AI Virtual Try-On & Smart Wardrobe',
     shortDescription:
       'Planned AI vision concept exploring virtual try-on outfits and smart wardrobe styling.',

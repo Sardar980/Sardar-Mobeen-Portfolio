@@ -136,37 +136,49 @@ export function LiveAppsSection({ onSelectProject }: LiveAppsSectionProps) {
         ))}
       </div>
 
-      {/* Separate Android APK section */}
+      {/* Separate Android APK downloads */}
       {androidApps.length > 0 && (
         <Reveal delay={0.1} className="mt-8">
           <div className="surface-glass rounded-2xl p-5 sm:p-6">
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex items-start gap-3.5">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-violet-400/30 bg-violet-500/12 text-[var(--accent-cyan)]">
-                  <Smartphone className="h-5 w-5" />
-                </div>
-                <div>
-                  <p className="font-mono text-[10px] tracking-[0.14em] uppercase text-[var(--accent-cyan)]">
-                    Android APK Release
-                  </p>
-                  <h3 className="mt-0.5 font-display text-lg font-semibold text-[var(--text-primary)]">
-                    Mobeen Strike AR — Signed Android Build (v8.1.3)
-                  </h3>
-                  <p className="mt-1 text-xs text-[var(--text-muted)]">
-                    Separate from web deployments · <code className="font-mono">com.sardarmobeen.mobeenstrikear</code> · Android 9–15 (minSdk 28, targetSdk 35).
-                  </p>
-                </div>
+            <div className="flex items-center gap-3.5">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-violet-400/30 bg-violet-500/12 text-[var(--accent-cyan)]">
+                <Smartphone className="h-5 w-5" />
               </div>
-              <a
-                href={androidApps[0].androidApkUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary shrink-0 whitespace-nowrap"
-              >
-                <Download className="h-4 w-4" />
-                {androidApps[0].androidApkLabel || 'Download APK'}
-                <ExternalLink className="h-3.5 w-3.5 opacity-80" />
-              </a>
+              <div>
+                <p className="font-mono text-[10px] tracking-[0.14em] uppercase text-[var(--accent-cyan)]">
+                  Android APK Releases
+                </p>
+                <h3 className="mt-0.5 font-display text-lg font-semibold text-[var(--text-primary)]">
+                  Available Android Downloads
+                </h3>
+                <p className="mt-1 text-xs text-[var(--text-muted)]">
+                  Only APK links with a verified public download are listed here.
+                </p>
+              </div>
+            </div>
+            <div className="mt-5 grid gap-3 sm:grid-cols-2">
+              {androidApps.map((app) => (
+                <div key={app.id} className="flex flex-col gap-3 rounded-xl border border-[var(--border-subtle)] bg-black/10 p-4 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="min-w-0">
+                    <h4 className="font-display text-sm font-semibold text-[var(--text-primary)]">
+                      {app.title}
+                    </h4>
+                    <p className="mt-1 text-xs text-[var(--text-muted)]">
+                      {app.androidApkLabel || 'Android APK download'}
+                    </p>
+                  </div>
+                  <a
+                    href={app.androidApkUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-primary shrink-0 whitespace-nowrap !px-3 !py-2 !text-xs"
+                  >
+                    <Download className="h-4 w-4" />
+                    Download APK
+                    <ExternalLink className="h-3.5 w-3.5 opacity-80" />
+                  </a>
+                </div>
+              ))}
             </div>
           </div>
         </Reveal>
