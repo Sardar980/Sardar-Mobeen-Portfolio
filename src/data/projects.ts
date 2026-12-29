@@ -48,6 +48,8 @@ export type ArtworkVariant =
   | 'social'
   | 'finance';
 
+import type { CoverMode } from '../components/ProjectArtwork';
+
 export interface ProjectItem {
   id: string;
   slotNumber: string;
@@ -58,7 +60,11 @@ export interface ProjectItem {
   status: ProjectStatus;
   featured: boolean;
   artwork: ArtworkVariant;
-  thumbnailImage?: string;
+  coverImage?: string;
+  coverMode?: CoverMode;
+  brandIcon?: string;
+  brandAccent?: string;
+  coverTagline?: string;
   technologies: string[];
   githubRepoName?: string;
   githubUrl?: string;
@@ -85,6 +91,11 @@ export const PROJECTS: ProjectItem[] = [
     status: 'Live Web App',
     featured: true,
     artwork: 'lms',
+    coverImage: 'assets/brands/pak-wattan-banner.jpeg',
+    coverMode: 'photo',
+    brandIcon: 'assets/brands/pak-wattan-logo.jpeg',
+    brandAccent: '#22c55e',
+    coverTagline: 'School ERP & LMS',
     technologies: ['Web App', 'ERP / LMS', 'Vercel', 'Production'],
     liveDemoUrl: 'https://pak-wattan-school-management-system.vercel.app',
     updatedDate: 'Verified Live',
@@ -106,6 +117,11 @@ export const PROJECTS: ProjectItem[] = [
     status: 'Live Web App',
     featured: true,
     artwork: 'clientflow',
+    coverImage: 'assets/brands/clientflow-logo.svg',
+    coverMode: 'logo-showcase',
+    brandIcon: 'assets/brands/clientflow-logo.svg',
+    brandAccent: '#38bdf8',
+    coverTagline: 'Client Workflow Studio',
     technologies: ['React', 'TypeScript', 'Vite', 'Vercel'],
     githubRepoName: 'mobeen-clientflow',
     githubUrl: 'https://github.com/Sardar980/mobeen-clientflow',
@@ -129,7 +145,11 @@ export const PROJECTS: ProjectItem[] = [
     status: 'Live + Android APK',
     featured: true,
     artwork: 'strikear',
-    thumbnailImage: 'assets/posters/v7_startup_soldier_bg.jpg',
+    coverImage: 'assets/posters/v7_startup_soldier_bg.jpg',
+    coverMode: 'photo',
+    brandIcon: 'assets/brands/strike-ar-icon.svg',
+    brandAccent: '#facc15',
+    coverTagline: 'Tactical 3D & AR Game',
     technologies: ['TypeScript', 'ARCore', 'CameraX', 'Supabase', 'Android APK'],
     githubRepoName: 'mobeen-strike-ar',
     githubUrl: 'https://github.com/Sardar980/mobeen-strike-ar',
@@ -141,7 +161,7 @@ export const PROJECTS: ProjectItem[] = [
     highlights: [
       'Verified live web portal at mobeen-strike-ar.vercel.app',
       'Signed Android APK v8.1.3 (com.sardarmobeen.mobeenstrikear, minSdk 28, targetSdk 35)',
-      'Dedicated Supabase backend and 10+ original tactical posters & maps',
+      'Dedicated Supabase backend and original tactical posters & maps',
     ],
   },
   {
@@ -156,6 +176,11 @@ export const PROJECTS: ProjectItem[] = [
     status: 'Live Web App',
     featured: true,
     artwork: 'drive',
+    coverImage: 'assets/brands/mobeen-drive-logo.jpg',
+    coverMode: 'logo-showcase',
+    brandIcon: 'assets/brands/mobeen-drive-logo.jpg',
+    brandAccent: '#eab308',
+    coverTagline: '3D Open-World Racing',
     technologies: ['TypeScript', 'Three.js', 'cannon-es', 'WebSockets', 'Capacitor'],
     githubRepoName: 'mobeen-drive-open-world',
     githubUrl: 'https://github.com/Sardar980/mobeen-drive-open-world',
@@ -179,6 +204,11 @@ export const PROJECTS: ProjectItem[] = [
     status: 'Live Web App',
     featured: true,
     artwork: 'orbitverse',
+    coverImage: 'assets/brands/orbitverse-icon.svg',
+    coverMode: 'logo-showcase',
+    brandIcon: 'assets/brands/orbitverse-icon.svg',
+    brandAccent: '#e5a94c',
+    coverTagline: '3D Space Observatory',
     technologies: ['React', 'TypeScript', 'Three.js', 'GLSL', 'Tailwind CSS'],
     githubRepoName: 'orbitverse-3d',
     githubUrl: 'https://github.com/Sardar980/orbitverse-3d',
@@ -202,6 +232,11 @@ export const PROJECTS: ProjectItem[] = [
     status: 'Live Web App',
     featured: true,
     artwork: 'weather',
+    coverImage: 'assets/brands/weatherwise360-logo.svg',
+    coverMode: 'logo-showcase',
+    brandIcon: 'assets/brands/weatherwise360-logo.svg',
+    brandAccent: '#60a5fa',
+    coverTagline: 'Global Weather Intelligence',
     technologies: ['Next.js', 'TypeScript', 'Capacitor', 'Weather APIs'],
     githubRepoName: 'weatherwise360',
     githubUrl: 'https://github.com/Sardar980/weatherwise360',
@@ -225,6 +260,11 @@ export const PROJECTS: ProjectItem[] = [
     status: 'Live Web App',
     featured: true,
     artwork: 'dailypro',
+    coverImage: 'assets/brands/mobeen-daily-pro-icon.png',
+    coverMode: 'logo-showcase',
+    brandIcon: 'assets/brands/mobeen-daily-pro-icon.png',
+    brandAccent: '#10b981',
+    coverTagline: 'Productivity & Habit PWA',
     technologies: ['React', 'TypeScript', 'Recharts', 'PWA', 'Tailwind CSS'],
     githubRepoName: 'mobeen-daily-pro',
     githubUrl: 'https://github.com/Sardar980/mobeen-daily-pro',
@@ -248,6 +288,11 @@ export const PROJECTS: ProjectItem[] = [
     status: 'Live Web App',
     featured: true,
     artwork: 'arcade',
+    coverImage: 'assets/brands/mobeen-pocket-arcade-icon.jpg',
+    coverMode: 'logo-showcase',
+    brandIcon: 'assets/brands/mobeen-pocket-arcade-icon.jpg',
+    brandAccent: '#06b6d4',
+    coverTagline: '8-Game Retro Arcade Hub',
     technologies: ['React', 'TypeScript', 'HTML5 Canvas', 'PWA', 'Web Audio'],
     githubRepoName: 'mobeen-pocket-arcade',
     githubUrl: 'https://github.com/Sardar980/mobeen-pocket-arcade',
@@ -271,6 +316,11 @@ export const PROJECTS: ProjectItem[] = [
     status: 'Live Web App',
     featured: true,
     artwork: 'mobeenverse',
+    coverImage: 'assets/brands/mobeenverse-icon.svg',
+    coverMode: 'logo-showcase',
+    brandIcon: 'assets/brands/mobeenverse-icon.svg',
+    brandAccent: '#818cf8',
+    coverTagline: 'MemeCraft & Arcade Hub',
     technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'HTML5 Canvas'],
     githubRepoName: 'mobeenverse',
     githubUrl: 'https://github.com/Sardar980/mobeenverse',
@@ -294,6 +344,11 @@ export const PROJECTS: ProjectItem[] = [
     status: 'Live Web App',
     featured: false,
     artwork: 'snapqr',
+    coverImage: 'assets/brands/snapqr-icon.svg',
+    coverMode: 'logo-showcase',
+    brandIcon: 'assets/brands/snapqr-icon.svg',
+    brandAccent: '#14b8a6',
+    coverTagline: 'Smart QR Code Studio',
     technologies: ['React', 'TypeScript', 'Vite', 'QR Encoding'],
     githubRepoName: 'snapqr',
     githubUrl: 'https://github.com/Sardar980/snapqr',
@@ -317,6 +372,11 @@ export const PROJECTS: ProjectItem[] = [
     status: 'Live Web App',
     featured: false,
     artwork: 'clientora',
+    coverImage: 'assets/brands/clientora-hero.svg',
+    coverMode: 'illustration',
+    brandIcon: 'assets/brands/clientora-icon.svg',
+    brandAccent: '#60a5fa',
+    coverTagline: 'Smart Business CRM',
     technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'CRM'],
     githubRepoName: 'clientora',
     githubUrl: 'https://github.com/Sardar980/clientora',
@@ -340,6 +400,11 @@ export const PROJECTS: ProjectItem[] = [
     status: 'Live Web App',
     featured: false,
     artwork: 'launchpad',
+    coverImage: 'assets/brands/launchpad-logo.svg',
+    coverMode: 'logo-showcase',
+    brandIcon: 'assets/brands/launchpad-logo.svg',
+    brandAccent: '#a78bfa',
+    coverTagline: '3-App Web Suite',
     technologies: ['HTML', 'CSS', 'JavaScript', 'Vercel'],
     githubRepoName: 'launchpad-interactive-projects',
     githubUrl: 'https://github.com/Sardar980/launchpad-interactive-projects',

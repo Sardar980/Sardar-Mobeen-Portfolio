@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="mvBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#090d24" />
+      <stop offset="50%" stop-color="#1e1b4b" />
+      <stop offset="100%" stop-color="#0c1e3e" />
+    </linearGradient>
+    <linearGradient id="mvGlow" x1="10" y1="10" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="50%" stop-color="#8b5cf6" />
+      <stop offset="100%" stop-color="#22d3ee" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#mvBg)" />
+  <rect x="2" y="2" width="60" height="60" rx="14" stroke="url(#mvGlow)" stroke-width="2" stroke-opacity="0.7" />
+  <path d="M14 45V19L25 34L32 23L39 34L50 19V45" stroke="url(#mvGlow)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="32" cy="14" r="3" fill="#38bdf8" />
+</svg>

@@ -69,14 +69,23 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
             <ProjectArtwork
               variant={project.artwork}
-              thumbnailImage={
-                project.thumbnailImage ? resolveAssetUrl(project.thumbnailImage) : undefined
-              }
-              alt={project.title}
+              coverImage={project.coverImage ? resolveAssetUrl(project.coverImage) : undefined}
+              coverMode={project.coverMode}
+              brandAccent={project.brandAccent}
+              brandLabel={project.title}
+              brandTagline={project.coverTagline || project.category}
+              alt={`${project.title} cover artwork`}
               className="mb-5"
             />
 
             <div className="flex flex-wrap items-center gap-2">
+              {project.brandIcon && (
+                <img
+                  src={resolveAssetUrl(project.brandIcon)}
+                  alt=""
+                  className="h-7 w-7 rounded-lg border border-[var(--border-subtle)] bg-black/40 object-contain p-0.5"
+                />
+              )}
               <span className="font-mono text-xs text-[var(--accent-cyan)]">
                 #{project.slotNumber}
               </span>

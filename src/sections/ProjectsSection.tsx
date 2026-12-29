@@ -193,10 +193,14 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                   <div className="relative overflow-hidden rounded-xl">
                     <ProjectArtwork
                       variant={project.artwork}
-                      thumbnailImage={
-                        project.thumbnailImage ? resolveAssetUrl(project.thumbnailImage) : undefined
+                      coverImage={
+                        project.coverImage ? resolveAssetUrl(project.coverImage) : undefined
                       }
-                      alt={project.title}
+                      coverMode={project.coverMode}
+                      brandAccent={project.brandAccent}
+                      brandLabel={project.title}
+                      brandTagline={project.coverTagline || project.category}
+                      alt={`${project.title} logo and cover artwork`}
                       className="transition-transform duration-500 group-hover:scale-[1.03]"
                     />
                     <span className="absolute top-2.5 left-2.5 rounded-md border border-white/15 bg-black/70 px-2 py-0.5 font-mono text-[10px] font-medium text-violet-200 backdrop-blur-md">
@@ -217,17 +221,32 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                 </button>
 
                 <div className="mt-4 flex flex-1 flex-col">
-                  <p className="font-mono text-[10px] tracking-[0.14em] uppercase text-[var(--accent-cyan)]">
-                    {project.category}
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => onSelectProject(project)}
-                    className="mt-1 cursor-pointer text-left font-display text-lg leading-snug font-semibold text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-cyan)]"
-                  >
-                    {project.title}
-                  </button>
-                  <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-[var(--text-muted)]">
+                  <div className="flex items-center gap-2.5">
+                    {project.brandIcon && (
+                      <img
+                        src={resolveAssetUrl(project.brandIcon)}
+                        alt=""
+                        loading="lazy"
+                        className="h-8 w-8 shrink-0 rounded-lg border border-[var(--border-subtle)] bg-black/40 object-contain p-0.5"
+                      />
+                    )}
+                    <div className="min-w-0">
+                      <p
+                        className="font-mono text-[10px] tracking-[0.12em] uppercase"
+                        style={{ color: project.brandAccent || 'var(--accent-cyan)' }}
+                      >
+                        {project.category}
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => onSelectProject(project)}
+                        className="block w-full cursor-pointer truncate text-left font-display text-[17px] leading-snug font-semibold text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-cyan)]"
+                      >
+                        {project.title}
+                      </button>
+                    </div>
+                  </div>
+                  <p className="mt-2.5 line-clamp-3 text-xs leading-relaxed text-[var(--text-muted)]">
                     {project.shortDescription}
                   </p>
 

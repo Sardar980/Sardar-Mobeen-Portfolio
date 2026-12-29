@@ -1,29 +1,81 @@
 import type { ArtworkVariant } from '../data/projects';
 
+export type CoverMode = 'photo' | 'illustration' | 'logo-showcase' | 'vector';
+
 interface ProjectArtworkProps {
   variant: ArtworkVariant;
-  thumbnailImage?: string;
+  coverImage?: string;
+  coverMode?: CoverMode;
+  brandAccent?: string;
+  brandLabel?: string;
+  brandTagline?: string;
   alt?: string;
   className?: string;
 }
 
+const VARIANT_PALETTES: Record<ArtworkVariant, { bg: string; a: string; b: string; glow: string }> = {
+  lms: { bg: '#071a12', a: '#22c55e', b: '#eab308', glow: 'rgba(34,197,94,0.28)' },
+  clientflow: { bg: '#071321', a: '#38bdf8', b: '#2563eb', glow: 'rgba(56,189,248,0.28)' },
+  strikear: { bg: '#0b0906', a: '#facc15', b: '#f97316', glow: 'rgba(250,204,21,0.24)' },
+  drive: { bg: '#0d0c09', a: '#eab308', b: '#e2e8f0', glow: 'rgba(212,168,79,0.26)' },
+  orbitverse: { bg: '#060812', a: '#e5a94c', b: '#6366f1', glow: 'rgba(229,169,76,0.26)' },
+  weather: { bg: '#08142b', a: '#60a5fa', b: '#38bdf8', glow: 'rgba(59,130,246,0.3)' },
+  dailypro: { bg: '#07161a', a: '#22d3ee', b: '#10b981', glow: 'rgba(16,185,129,0.26)' },
+  arcade: { bg: '#080e1a', a: '#06b6d4', b: '#facc15', glow: 'rgba(6,182,212,0.28)' },
+  mobeenverse: { bg: '#090b1d', a: '#818cf8', b: '#38bdf8', glow: 'rgba(129,140,248,0.28)' },
+  snapqr: { bg: '#061918', a: '#2dd4bf', b: '#14b8a6', glow: 'rgba(20,184,166,0.28)' },
+  clientora: { bg: '#091124', a: '#60a5fa', b: '#818cf8', glow: 'rgba(59,130,246,0.26)' },
+  launchpad: { bg: '#110d21', a: '#a78bfa', b: '#38bdf8', glow: 'rgba(139,92,246,0.28)' },
+  spacex: { bg: '#060a14', a: '#38bdf8', b: '#94a3b8', glow: 'rgba(56,189,248,0.24)' },
+  airquality: { bg: '#06181a', a: '#34d399', b: '#38bdf8', glow: 'rgba(52,211,153,0.24)' },
+  segmentation: { bg: '#130b1f', a: '#c084fc', b: '#60a5fa', glow: 'rgba(192,132,252,0.24)' },
+  attrition: { bg: '#1a0c16', a: '#fb7185', b: '#a78bfa', glow: 'rgba(251,113,133,0.22)' },
+  abtest: { bg: '#071422', a: '#38bdf8', b: '#818cf8', glow: 'rgba(56,189,248,0.24)' },
+  fraud: { bg: '#1a0c10', a: '#f43f5e', b: '#fb923c', glow: 'rgba(244,63,94,0.22)' },
+  finance: { bg: '#071912', a: '#10b981', b: '#2dd4bf', glow: 'rgba(16,185,129,0.24)' },
+  social: { bg: '#120a24', a: '#a78bfa', b: '#f472b6', glow: 'rgba(167,139,250,0.24)' },
+  sentiment: { bg: '#150d20', a: '#e879f9', b: '#818cf8', glow: 'rgba(232,121,249,0.22)' },
+  maintenance: { bg: '#171108', a: '#f59e0b', b: '#38bdf8', glow: 'rgba(245,158,11,0.24)' },
+  retail: { bg: '#081524', a: '#3b82f6', b: '#22d3ee', glow: 'rgba(59,130,246,0.24)' },
+  netflix: { bg: '#19080b', a: '#ef4444', b: '#f97316', glow: 'rgba(239,68,68,0.24)' },
+  diabetes: { bg: '#07171f', a: '#22d3ee', b: '#818cf8', glow: 'rgba(34,211,238,0.22)' },
+  churn: { bg: '#140c21', a: '#a855f7', b: '#fb7185', glow: 'rgba(168,85,247,0.22)' },
+  house: { bg: '#0c151f', a: '#38bdf8', b: '#34d399', glow: 'rgba(56,189,248,0.22)' },
+  student: { bg: '#0d1424', a: '#60a5fa', b: '#facc15', glow: 'rgba(96,165,250,0.24)' },
+  resume: { bg: '#0d1024', a: '#818cf8', b: '#2dd4bf', glow: 'rgba(129,140,248,0.24)' },
+  stylelens: { bg: '#1a0d1d', a: '#f472b6', b: '#a78bfa', glow: 'rgba(244,114,182,0.24)' },
+};
+
 /**
- * Displays a genuine project poster thumbnail when available, otherwise renders
- * crisp vector editorial artwork tailored to each project's domain.
+ * Renders every project's OWN distinct visual identity:
+ * - 'photo': genuine full-bleed project artwork / campus banner
+ * - 'illustration': genuine vector product illustration
+ * - 'logo-showcase': genuine project logo / app icon centered on a bespoke dark studio plate
+ * - 'vector': color-coded, domain-specific analytical visual unique to each ML/Data Science project
+ *
+ * Strictly zero fallback to Mobeen Strike AR artwork for any other project.
  */
 export function ProjectArtwork({
   variant,
-  thumbnailImage,
+  coverImage,
+  coverMode = 'vector',
+  brandAccent,
+  brandLabel,
+  brandTagline,
   alt = '',
   className = '',
 }: ProjectArtworkProps) {
-  if (thumbnailImage) {
+  const pal = VARIANT_PALETTES[variant];
+  const accent = brandAccent || pal.a;
+
+  if (coverImage && coverMode === 'photo') {
     return (
       <div
-        className={`relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[#08070d] ${className}`}
+        className={`relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-[var(--border-subtle)] ${className}`}
+        style={{ backgroundColor: pal.bg }}
       >
         <img
-          src={thumbnailImage}
+          src={coverImage}
           alt={alt}
           loading="lazy"
           decoding="async"
@@ -33,181 +85,188 @@ export function ProjectArtwork({
     );
   }
 
+  if (coverImage && coverMode === 'illustration') {
+    return (
+      <div
+        className={`relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-[var(--border-subtle)] p-3 ${className}`}
+        style={{
+          background: `radial-gradient(ellipse 90% 80% at 50% 15%, ${pal.glow}, transparent 72%), ${pal.bg}`,
+        }}
+      >
+        <img
+          src={coverImage}
+          alt={alt}
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-contain drop-shadow-[0_12px_28px_rgba(0,0,0,0.45)]"
+        />
+      </div>
+    );
+  }
+
+  if (coverImage && coverMode === 'logo-showcase') {
+    return (
+      <div
+        className={`relative flex aspect-[16/9] w-full items-center justify-center overflow-hidden rounded-xl border border-[var(--border-subtle)] ${className}`}
+        style={{
+          background: `radial-gradient(ellipse 75% 75% at 50% 42%, ${pal.glow}, transparent 70%), linear-gradient(145deg, ${pal.bg} 0%, #06060b 100%)`,
+        }}
+      >
+        {/* Subtle studio hairline pattern */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-25"
+          style={{
+            backgroundImage: `linear-gradient(to right, ${accent}18 1px, transparent 1px), linear-gradient(to bottom, ${accent}18 1px, transparent 1px)`,
+            backgroundSize: '28px 28px',
+            maskImage: 'radial-gradient(ellipse 75% 75% at 50% 50%, black 20%, transparent 90%)',
+            WebkitMaskImage:
+              'radial-gradient(ellipse 75% 75% at 50% 50%, black 20%, transparent 90%)',
+          }}
+        />
+
+        <div className="relative flex flex-col items-center gap-2.5 px-4 text-center">
+          <div
+            className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-2xl border bg-black/35 p-1.5 shadow-[0_18px_42px_-12px_rgba(0,0,0,0.85)] backdrop-blur-sm sm:h-[88px] sm:w-[88px]"
+            style={{ borderColor: `${accent}55` }}
+          >
+            <img
+              src={coverImage}
+              alt={alt}
+              loading="lazy"
+              decoding="async"
+              className="h-full w-full rounded-xl object-contain"
+            />
+          </div>
+          {brandLabel && (
+            <div className="space-y-0.5">
+              <p className="font-display text-sm font-semibold tracking-tight text-white/95">
+                {brandLabel}
+              </p>
+              {brandTagline && (
+                <p className="font-mono text-[9.5px] tracking-[0.14em] uppercase" style={{ color: accent }}>
+                  {brandTagline}
+                </p>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  // Color-coded domain-specific vector identity for ML, Data Science, Capstone & Concept items
   return (
     <div
-      className={`relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[#07080f] ${className}`}
+      className={`relative flex aspect-[16/9] w-full flex-col justify-between overflow-hidden rounded-xl border border-[var(--border-subtle)] ${className}`}
+      style={{
+        background: `radial-gradient(ellipse 80% 75% at 80% 18%, ${pal.glow}, transparent 68%), linear-gradient(155deg, ${pal.bg} 0%, #07070d 100%)`,
+      }}
     >
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            'radial-gradient(ellipse 80% 70% at 75% 20%, rgba(139,92,246,0.2), transparent 62%), radial-gradient(ellipse 65% 65% at 15% 88%, rgba(99,102,241,0.18), transparent 65%)',
-        }}
-      />
-
       <svg
         viewBox="0 0 400 225"
-        className="relative h-full w-full"
+        className="absolute inset-0 h-full w-full"
         fill="none"
         aria-hidden="true"
         preserveAspectRatio="xMidYMid slice"
       >
         <defs>
-          <linearGradient id={`pgrad-${variant}`} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#C4B5FD" />
-            <stop offset="50%" stopColor="#8B5CF6" />
-            <stop offset="100%" stopColor="#6366F1" />
+          <linearGradient id={`vp-${variant}`} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor={pal.a} />
+            <stop offset="100%" stopColor={pal.b} />
           </linearGradient>
-          <linearGradient id={`pfill-${variant}`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#8B5CF6" stopOpacity="0.34" />
-            <stop offset="100%" stopColor="#8B5CF6" stopOpacity="0" />
+          <linearGradient id={`vf-${variant}`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor={pal.a} stopOpacity="0.34" />
+            <stop offset="100%" stopColor={pal.a} stopOpacity="0" />
           </linearGradient>
-          <pattern id={`pgrid-${variant}`} width="28" height="28" patternUnits="userSpaceOnUse">
-            <path d="M28 0H0V28" stroke="rgba(167,139,250,0.08)" strokeWidth="0.7" />
+          <pattern id={`vg-${variant}`} width="30" height="30" patternUnits="userSpaceOnUse">
+            <path d="M30 0H0V30" stroke="rgba(255,255,255,0.05)" strokeWidth="0.7" />
           </pattern>
         </defs>
 
-        <rect width="400" height="225" fill={`url(#pgrid-${variant})`} />
-
-        {(variant === 'lms' || variant === 'clientflow' || variant === 'clientora' || variant === 'dailypro') && (
-          <g>
-            <rect x="46" y="34" width="308" height="158" rx="14" fill="rgba(15,17,29,0.88)" stroke="rgba(167,139,250,0.34)" />
-            <rect x="46" y="34" width="68" height="158" rx="14" fill="rgba(139,92,246,0.1)" />
-            <rect x="60" y="54" width="40" height="6" rx="3" fill="#A78BFA" fillOpacity="0.8" />
-            <rect x="60" y="72" width="34" height="4" rx="2" fill="rgba(148,163,184,0.4)" />
-            <rect x="60" y="84" width="38" height="4" rx="2" fill="rgba(148,163,184,0.3)" />
-            <rect x="60" y="96" width="30" height="4" rx="2" fill="rgba(148,163,184,0.3)" />
-            <rect x="132" y="54" width="62" height="36" rx="8" fill="rgba(139,92,246,0.16)" stroke="rgba(167,139,250,0.35)" />
-            <rect x="204" y="54" width="62" height="36" rx="8" fill="rgba(99,102,241,0.15)" stroke="rgba(129,140,248,0.3)" />
-            <rect x="276" y="54" width="60" height="36" rx="8" fill="rgba(56,189,248,0.12)" stroke="rgba(56,189,248,0.3)" />
-            <path d="M132 162 Q 178 118, 224 134 T 334 102 L334 172 L132 172 Z" fill={`url(#pfill-${variant})`} />
-            <path d="M132 162 Q 178 118, 224 134 T 334 102" stroke={`url(#pgrad-${variant})`} strokeWidth="2.3" />
-          </g>
-        )}
-
-        {(variant === 'drive' || variant === 'strikear') && (
-          <g>
-            <path d="M0 198 L168 92 L232 92 L400 198" stroke="rgba(167,139,250,0.35)" strokeWidth="1.5" fill="rgba(139,92,246,0.06)" />
-            <line x1="200" y1="92" x2="200" y2="210" stroke="#A78BFA" strokeWidth="2" strokeDasharray="8 8" />
-            <circle cx="200" cy="72" r="28" fill="rgba(139,92,246,0.16)" stroke="#C4B5FD" strokeOpacity="0.55" />
-            <path d="M40 120 Q 120 76, 200 72 T 360 120" stroke={`url(#pgrad-${variant})`} strokeWidth="2" />
-            <ellipse cx="200" cy="146" rx="110" ry="18" stroke="rgba(148,163,184,0.18)" />
-          </g>
-        )}
-
-        {variant === 'orbitverse' && (
-          <g>
-            <circle cx="200" cy="112" r="20" fill={`url(#pgrad-${variant})`} />
-            <circle cx="200" cy="112" r="34" stroke="rgba(196,181,253,0.45)" strokeWidth="1.1" />
-            <ellipse cx="200" cy="112" rx="92" ry="30" transform="rotate(-14 200 112)" stroke="rgba(167,139,250,0.5)" strokeWidth="1.3" />
-            <ellipse cx="200" cy="112" rx="142" ry="48" transform="rotate(-14 200 112)" stroke="rgba(129,140,248,0.32)" strokeWidth="1.1" strokeDasharray="5 5" />
-            <circle cx="118" cy="134" r="6" fill="#C4B5FD" />
-            <circle cx="312" cy="86" r="8" fill="#818CF8" />
-            <circle cx="268" cy="148" r="3.5" fill="#38BDF8" />
-          </g>
-        )}
-
-        {variant === 'weather' && (
-          <g>
-            <circle cx="256" cy="82" r="28" fill="rgba(167,139,250,0.22)" stroke="#C4B5FD" strokeOpacity="0.6" />
-            <path d="M108 134 C108 112 128 96 150 98 C160 80 186 76 204 88 C222 86 240 100 240 120 C254 122 262 134 258 146 H112 C104 146 102 138 108 134 Z" fill="rgba(139,92,246,0.18)" stroke={`url(#pgrad-${variant})`} strokeWidth="2" />
-            {[128, 158, 188, 218].map((x, i) => (
-              <line key={x} x1={x} y1="158" x2={x - 10} y2={176 + (i % 2) * 8} stroke="#A78BFA" strokeWidth="2" strokeLinecap="round" />
-            ))}
-          </g>
-        )}
-
-        {variant === 'snapqr' && (
-          <g transform="translate(136 48)">
-            <rect width="128" height="128" rx="14" fill="rgba(15,17,29,0.9)" stroke="#A78BFA" strokeOpacity="0.55" strokeWidth="1.5" />
-            <rect x="18" y="18" width="32" height="32" rx="4" stroke="#C4B5FD" strokeWidth="4" />
-            <rect x="28" y="28" width="12" height="12" rx="2" fill="#8B5CF6" />
-            <rect x="78" y="18" width="32" height="32" rx="4" stroke="#C4B5FD" strokeWidth="4" />
-            <rect x="88" y="28" width="12" height="12" rx="2" fill="#6366F1" />
-            <rect x="18" y="78" width="32" height="32" rx="4" stroke="#C4B5FD" strokeWidth="4" />
-            <rect x="28" y="88" width="12" height="12" rx="2" fill="#A78BFA" />
-            <rect x="62" y="62" width="12" height="12" rx="2" fill="#8B5CF6" />
-            <rect x="82" y="62" width="12" height="12" rx="2" fill="#C4B5FD" />
-            <rect x="98" y="82" width="12" height="28" rx="2" fill="#6366F1" />
-            <rect x="62" y="92" width="26" height="12" rx="2" fill="#A78BFA" />
-          </g>
-        )}
-
-        {(variant === 'arcade' || variant === 'mobeenverse' || variant === 'launchpad') && (
-          <g>
-            <rect x="72" y="42" width="114" height="140" rx="18" fill="rgba(139,92,246,0.12)" stroke="rgba(167,139,250,0.45)" />
-            <rect x="208" y="42" width="120" height="64" rx="14" fill="rgba(99,102,241,0.14)" stroke="rgba(129,140,248,0.4)" />
-            <rect x="208" y="118" width="120" height="64" rx="14" fill="rgba(56,189,248,0.12)" stroke="rgba(56,189,248,0.35)" />
-            <path d="M108 112 H150 M129 91 V133" stroke="#C4B5FD" strokeWidth="4" strokeLinecap="round" />
-            <circle cx="250" cy="74" r="9" fill="#8B5CF6" />
-            <circle cx="282" cy="74" r="9" fill="#C4B5FD" />
-            <path d="M228 158 L254 140 L278 152 L308 134" stroke="#A78BFA" strokeWidth="2.4" strokeLinecap="round" />
-          </g>
-        )}
+        <rect width="400" height="225" fill={`url(#vg-${variant})`} />
 
         {variant === 'spacex' && (
           <g>
-            <ellipse cx="200" cy="235" rx="220" ry="62" stroke="rgba(167,139,250,0.28)" strokeWidth="1" />
-            <circle cx="290" cy="176" r="24" stroke="#A78BFA" strokeOpacity="0.4" strokeDasharray="3 4" />
-            <circle cx="290" cy="176" r="8" stroke="#C4B5FD" strokeWidth="1.4" />
-            <path d="M52 170 C 102 42, 224 30, 290 176" stroke={`url(#pgrad-${variant})`} strokeWidth="2.4" />
-            <g transform="translate(274 114) rotate(16)">
-              <rect x="-3" y="0" width="6" height="22" rx="2.5" fill="#EDE9FE" />
-            </g>
+            <ellipse cx="200" cy="236" rx="220" ry="60" stroke={pal.b} strokeOpacity="0.28" />
+            <circle cx="294" cy="176" r="22" stroke={pal.a} strokeOpacity="0.45" strokeDasharray="3 4" />
+            <path d="M54 176 C 110 42, 224 28, 294 176" stroke={`url(#vp-${variant})`} strokeWidth="2.6" />
+            <circle cx="294" cy="176" r="5" fill={pal.a} />
           </g>
         )}
 
-        {(variant === 'airquality' || variant === 'attrition' || variant === 'student' || variant === 'house' || variant === 'churn' || variant === 'diabetes' || variant === 'retail') && (
+        {(variant === 'airquality' || variant === 'retail' || variant === 'finance' || variant === 'house') && (
           <g>
-            <path d="M40 172 Q 120 132, 200 104 T 360 54 L360 190 L40 190 Z" fill={`url(#pfill-${variant})`} />
-            <path d="M40 172 Q 120 132, 200 104 T 360 54" stroke={`url(#pgrad-${variant})`} strokeWidth="2.4" />
-            <path d="M40 182 Q 140 156, 230 128 T 360 96" stroke="#818CF8" strokeOpacity="0.55" strokeDasharray="5 4" strokeWidth="1.7" />
-            {[74, 134, 198, 266, 326].map((x, i) => (
-              <circle key={x} cx={x} cy={[156, 128, 104, 84, 62][i]} r="3.8" fill="#C4B5FD" />
+            <path d="M36 174 Q 112 124, 198 106 T 364 56 L364 205 L36 205 Z" fill={`url(#vf-${variant})`} />
+            <path d="M36 174 Q 112 124, 198 106 T 364 56" stroke={`url(#vp-${variant})`} strokeWidth="2.6" />
+            {[74, 146, 222, 296, 352].map((x, i) => (
+              <circle key={x} cx={x} cy={[154, 120, 96, 78, 60][i]} r="3.6" fill={pal.a} />
             ))}
           </g>
         )}
 
-        {(variant === 'netflix' || variant === 'finance' || variant === 'abtest' || variant === 'social') && (
+        {(variant === 'netflix' || variant === 'student' || variant === 'abtest') && (
           <g>
-            {[42, 74, 58, 96, 84, 128, 102, 146, 118, 162, 124, 92].map((h, i) => (
+            {[46, 78, 62, 108, 86, 134, 114, 156, 130, 168].map((h, i) => (
               <rect
                 key={i}
-                x={52 + i * 25}
-                y={192 - h * 0.78}
-                width="14"
-                height={h * 0.78}
+                x={64 + i * 28}
+                y={192 - h * 0.72}
+                width="17"
+                height={h * 0.72}
                 rx="4"
-                fill={i === 9 ? '#C4B5FD' : i % 2 === 0 ? '#8B5CF6' : '#6366F1'}
-                fillOpacity={i === 9 ? 0.92 : 0.48 + (i % 3) * 0.14}
+                fill={i % 2 === 0 ? pal.a : pal.b}
+                fillOpacity={0.42 + (i % 4) * 0.14}
               />
             ))}
           </g>
         )}
 
-        {(variant === 'fraud' || variant === 'maintenance' || variant === 'segmentation' || variant === 'sentiment') && (
+        {(variant === 'segmentation' || variant === 'social' || variant === 'fraud') && (
           <g>
-            <circle cx="122" cy="126" r="40" fill="rgba(139,92,246,0.12)" stroke="rgba(167,139,250,0.4)" strokeDasharray="3 4" />
-            <circle cx="222" cy="84" r="38" fill="rgba(99,102,241,0.12)" stroke="rgba(129,140,248,0.4)" strokeDasharray="3 4" />
-            <circle cx="294" cy="142" r="34" fill="rgba(196,181,253,0.1)" stroke="rgba(196,181,253,0.4)" strokeDasharray="3 4" />
-            <line x1="122" y1="126" x2="222" y2="84" stroke="rgba(167,139,250,0.35)" />
-            <line x1="222" y1="84" x2="294" y2="142" stroke="rgba(167,139,250,0.35)" />
-            <circle cx="122" cy="126" r="5" fill="#A78BFA" />
-            <circle cx="222" cy="84" r="6" fill="#C4B5FD" />
-            <circle cx="294" cy="142" r="5" fill="#818CF8" />
+            <circle cx="122" cy="126" r="38" fill={`${pal.a}1a`} stroke={pal.a} strokeOpacity="0.4" strokeDasharray="3 4" />
+            <circle cx="222" cy="88" r="36" fill={`${pal.b}1a`} stroke={pal.b} strokeOpacity="0.4" strokeDasharray="3 4" />
+            <circle cx="298" cy="146" r="30" fill={`${pal.a}1a`} stroke={pal.a} strokeOpacity="0.4" strokeDasharray="3 4" />
+            <line x1="122" y1="126" x2="222" y2="88" stroke={pal.a} strokeOpacity="0.35" />
+            <line x1="222" y1="88" x2="298" y2="146" stroke={pal.b} strokeOpacity="0.35" />
+            <circle cx="122" cy="126" r="5" fill={pal.a} />
+            <circle cx="222" cy="88" r="6" fill={pal.b} />
+            <circle cx="298" cy="146" r="5" fill={pal.a} />
           </g>
         )}
 
-        {(variant === 'resume' || variant === 'stylelens') && (
+        {(variant === 'attrition' || variant === 'churn' || variant === 'diabetes' || variant === 'maintenance') && (
           <g>
-            <rect x="132" y="38" width="136" height="150" rx="14" fill="rgba(15,17,29,0.88)" stroke="#A78BFA" strokeOpacity="0.5" />
-            <rect x="156" y="64" width="58" height="8" rx="4" fill="#C4B5FD" />
-            <rect x="156" y="84" width="88" height="5" rx="2.5" fill="rgba(148,163,184,0.4)" />
-            <rect x="156" y="98" width="72" height="5" rx="2.5" fill="rgba(148,163,184,0.3)" />
-            <line x1="108" y1="120" x2="292" y2="120" stroke={`url(#pgrad-${variant})`} strokeWidth="2.4" />
+            <path
+              d="M36 124 H112 L134 124 L152 72 L172 162 L192 54 L214 148 L234 104 L254 124 H364"
+              stroke={`url(#vp-${variant})`}
+              strokeWidth="2.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <circle cx="192" cy="54" r="4.5" fill={pal.a} />
+          </g>
+        )}
+
+        {(variant === 'sentiment' || variant === 'resume' || variant === 'stylelens') && (
+          <g>
+            <rect x="130" y="40" width="140" height="145" rx="14" fill="rgba(10,10,18,0.75)" stroke={pal.a} strokeOpacity="0.45" />
+            <rect x="154" y="64" width="60" height="7" rx="3.5" fill={pal.a} />
+            <rect x="154" y="84" width="90" height="5" rx="2.5" fill="rgba(255,255,255,0.28)" />
+            <rect x="154" y="98" width="70" height="5" rx="2.5" fill="rgba(255,255,255,0.2)" />
+            <line x1="106" y1="122" x2="294" y2="122" stroke={`url(#vp-${variant})`} strokeWidth="2.5" />
           </g>
         )}
       </svg>
+
+      {brandLabel && (
+        <div className="relative mt-auto bg-gradient-to-t from-black/80 via-black/35 to-transparent px-4 pt-6 pb-3">
+          <p className="font-mono text-[10px] tracking-[0.14em] uppercase" style={{ color: accent }}>
+            {brandTagline || 'ML / Data Science'}
+          </p>
+          <p className="truncate font-display text-sm font-semibold text-white">{brandLabel}</p>
+        </div>
+      )}
     </div>
   );
 }

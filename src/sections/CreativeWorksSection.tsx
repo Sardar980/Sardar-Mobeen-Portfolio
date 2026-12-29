@@ -50,11 +50,11 @@ export function CreativeWorksSection() {
               id="posters-heading"
               className="font-display text-3xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-4xl"
             >
-              Posters &amp; Game Artwork
+              Brand Showcase &amp; Game Posters
             </h2>
             <p className="mt-2 max-w-2xl text-sm text-[var(--text-muted)]">
-              Original key art, showcase backdrops, and Northern Pakistan tactical map concepts
-              sourced directly from <span className="font-mono text-[var(--accent-cyan)]">mobeen-strike-ar</span>.
+              Original banners, app icons, product illustrations, and tactical environment artwork
+              from across my verified projects.
             </p>
           </div>
         </div>
@@ -109,7 +109,9 @@ export function CreativeWorksSection() {
                   alt={`${item.title} — ${item.project}`}
                   loading="lazy"
                   decoding="async"
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                  className={`h-full w-full transition-transform duration-500 group-hover:scale-[1.04] ${
+                    item.fit === 'contain' ? 'object-contain p-3' : 'object-cover'
+                  }`}
                 />
                 <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/0 transition-colors duration-300 group-hover:bg-black/35">
                   <span className="inline-flex translate-y-1.5 items-center gap-1.5 rounded-full border border-white/20 bg-black/75 px-3 py-1.5 text-xs font-semibold text-white opacity-0 backdrop-blur-md transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">

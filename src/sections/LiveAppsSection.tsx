@@ -52,10 +52,12 @@ export function LiveAppsSection({ onSelectProject }: LiveAppsSectionProps) {
               >
                 <ProjectArtwork
                   variant={app.artwork}
-                  thumbnailImage={
-                    app.thumbnailImage ? resolveAssetUrl(app.thumbnailImage) : undefined
-                  }
-                  alt={app.title}
+                  coverImage={app.coverImage ? resolveAssetUrl(app.coverImage) : undefined}
+                  coverMode={app.coverMode}
+                  brandAccent={app.brandAccent}
+                  brandLabel={app.title}
+                  brandTagline={app.coverTagline}
+                  alt={`${app.title} logo and cover artwork`}
                   className="transition-transform duration-500 group-hover:scale-[1.03]"
                 />
                 <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 rounded-full border border-emerald-400/35 bg-black/75 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-300 backdrop-blur-md">
@@ -65,17 +67,32 @@ export function LiveAppsSection({ onSelectProject }: LiveAppsSectionProps) {
               </button>
 
               <div className="mt-4 flex flex-1 flex-col">
-                <p className="font-mono text-[10px] tracking-[0.14em] uppercase text-[var(--accent-cyan)]">
-                  {app.category}
-                </p>
-                <button
-                  type="button"
-                  onClick={() => onSelectProject(app)}
-                  className="mt-1 cursor-pointer text-left font-display text-lg leading-snug font-semibold text-[var(--text-primary)] transition-colors hover:text-[var(--accent-cyan)]"
-                >
-                  {app.title}
-                </button>
-                <p className="mt-1.5 mb-4 line-clamp-2 text-xs leading-relaxed text-[var(--text-muted)]">
+                <div className="flex items-center gap-2.5">
+                  {app.brandIcon && (
+                    <img
+                      src={resolveAssetUrl(app.brandIcon)}
+                      alt=""
+                      loading="lazy"
+                      className="h-8 w-8 shrink-0 rounded-lg border border-[var(--border-subtle)] bg-black/40 object-contain p-0.5"
+                    />
+                  )}
+                  <div className="min-w-0">
+                    <p
+                      className="font-mono text-[10px] tracking-[0.12em] uppercase"
+                      style={{ color: app.brandAccent || 'var(--accent-cyan)' }}
+                    >
+                      {app.category}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => onSelectProject(app)}
+                      className="block w-full cursor-pointer truncate text-left font-display text-[17px] leading-snug font-semibold text-[var(--text-primary)] transition-colors hover:text-[var(--accent-cyan)]"
+                    >
+                      {app.title}
+                    </button>
+                  </div>
+                </div>
+                <p className="mt-2.5 mb-4 line-clamp-2 text-xs leading-relaxed text-[var(--text-muted)]">
                   {app.shortDescription}
                 </p>
 
