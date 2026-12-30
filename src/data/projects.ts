@@ -47,7 +47,9 @@ export type ArtworkVariant =
   | 'sentiment'
   | 'abtest'
   | 'social'
-  | 'finance';
+  | 'finance'
+  | 'wrestling'
+  | 'lostworld';
 
 import type { CoverMode } from '../components/ProjectArtwork';
 
@@ -71,6 +73,7 @@ export interface ProjectItem {
   githubUrl?: string;
   artifactName?: string;
   liveDemoUrl?: string;
+  releaseUrl?: string;
   androidApkUrl?: string;
   androidApkLabel?: string;
   updatedDate?: string;
@@ -877,20 +880,81 @@ export const PROJECTS: ProjectItem[] = [
     id: 'deepvault-lost-frontier',
     slotNumber: '33',
     title: 'DeepVault: Lost Frontier',
-    shortDescription: '3D underground mining adventure prototype built with Three.js, featuring tunnel exploration, ore collection, mining tools, and missions.',
-    fullDescription: 'A browser-based 3D mining game prototype built with Three.js, Vite, and Capacitor, featuring procedural tunnel sectors, mining interactions, explosives, synthesized audio, and local mission progress.',
+    shortDescription:
+      '3D underground exploration and mining adventure with tunnel sectors, resource collection, missions, and interactive environments.',
+    fullDescription:
+      'A browser-based 3D adventure built with Three.js, TypeScript, Vite, and Capacitor. Features underground exploration, mining interactions, mission progression, environmental audio, and a developing adventure world.',
     category: '3D & Games',
     status: 'Live Web App',
-    featured: false,
+    featured: true,
     artwork: 'arcade',
-    coverTagline: '3D UNDERGROUND MINING',
-    technologies: ['Three.js', 'JavaScript', 'Vite', 'Capacitor'],
+    coverTagline: 'EXPLORE THE UNKNOWN',
+    brandAccent: '#06b6d4',
+    technologies: ['Three.js', 'TypeScript', 'Vite', 'Capacitor', 'WebGL'],
     githubRepoName: 'deepvault-lost-frontier',
     githubUrl: 'https://github.com/Sardar980/deepvault-lost-frontier',
     liveDemoUrl: 'https://deepvault-lost-frontier.vercel.app',
-    updatedDate: 'December 29, 2026',
-    highlights: ['3D underground tunnel exploration', 'Mining and ore collection prototype', 'Explosive interactions and mission progress'],
-    disclaimer: 'Prototype. Android debug APK is not yet published as a public release.',
+    updatedDate: 'December 30, 2026',
+    highlights: [
+      'Interactive 3D underground exploration',
+      'Mining, resource collection, and mission progression',
+      'Live web application and public source repository',
+    ],
+    disclaimer: 'Game features and performance should be tested on a physical Android device.',
+  },
+  {
+    id: 'iron-crown-wrestling-revolution',
+    slotNumber: '34',
+    title: 'IRON CROWN: WRESTLING REVOLUTION',
+    shortDescription:
+      '3D wrestling game featuring playable wrestlers, championship arenas, match modes, and cinematic finishing moments.',
+    fullDescription:
+      'An Android-focused 3D wrestling game project with selectable wrestler characters, custom arenas, championship matches, tag-team modes, interactive combat, and a dedicated game identity.',
+    category: '3D & Games',
+    status: 'Completed Repo',
+    featured: true,
+    artwork: 'wrestling',
+    coverTagline: 'WRESTLING REVOLUTION',
+    brandAccent: '#f97316',
+    technologies: ['Three.js', 'TypeScript', 'WebGL', 'Capacitor', 'Android'],
+    githubRepoName: 'iron-crown-wrestling',
+    githubUrl: 'https://github.com/Sardar980/iron-crown-wrestling',
+    releaseUrl: 'https://github.com/Sardar980/iron-crown-wrestling/releases/tag/v1.1.0',
+    updatedDate: 'December 30, 2026',
+    highlights: [
+      'Version 1.1.0 public GitHub release',
+      '3D wrestler roster and championship arenas',
+      'Singles, tag-team, and multi-wrestler match modes',
+      'Android debug APK listed on the release page',
+    ],
+    disclaimer: 'Release page verified. Physical Android device testing is not yet confirmed.',
+  },
+  {
+    id: 'lost-world-forbidden-island',
+    slotNumber: '35',
+    title: 'LOST WORLD: THE FORBIDDEN ISLAND',
+    shortDescription:
+      '3D island survival and exploration adventure with a navigable world, boat rowing, missions, and environmental discoveries.',
+    fullDescription:
+      'A browser-based 3D exploration adventure built with Three.js and TypeScript. Explore a streamed island environment, navigate the water using a rowing boat system, complete missions, discover collectibles, and experience environmental audio.',
+    category: '3D & Games',
+    status: 'Live Web App',
+    featured: true,
+    artwork: 'lostworld',
+    coverTagline: 'SURVIVE THE FORBIDDEN ISLAND',
+    brandAccent: '#22c55e',
+    technologies: ['Three.js', 'TypeScript', 'WebGL', 'Vite', 'Capacitor'],
+    githubRepoName: 'lost-world-forbidden-island',
+    githubUrl: 'https://github.com/Sardar980/lost-world-forbidden-island',
+    liveDemoUrl: 'https://lost-world-forbidden-island.vercel.app',
+    updatedDate: 'December 30, 2026',
+    highlights: [
+      'Interactive 3D island exploration',
+      'Rowing boat movement with water physics and effects',
+      'Missions, recipes, and collectible discoveries',
+      'Live web application and public GitHub repository',
+    ],
+    disclaimer: 'Physical Android device and audio testing are not yet confirmed.',
   },
 ];
 

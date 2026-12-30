@@ -45,6 +45,8 @@ const VARIANT_PALETTES: Record<ArtworkVariant, { bg: string; a: string; b: strin
   student: { bg: '#0d1424', a: '#60a5fa', b: '#facc15', glow: 'rgba(96,165,250,0.24)' },
   resume: { bg: '#0d1024', a: '#818cf8', b: '#2dd4bf', glow: 'rgba(129,140,248,0.24)' },
   stylelens: { bg: '#1a0d1d', a: '#f472b6', b: '#a78bfa', glow: 'rgba(244,114,182,0.24)' },
+  wrestling: { bg: '#170907', a: '#f97316', b: '#facc15', glow: 'rgba(249,115,22,0.28)' },
+  lostworld: { bg: '#061711', a: '#22c55e', b: '#38bdf8', glow: 'rgba(34,197,94,0.26)' },
 };
 
 /**
