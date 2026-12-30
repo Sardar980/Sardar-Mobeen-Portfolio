@@ -2,7 +2,7 @@ import { ArrowUpRight, CheckCircle2, Download, ExternalLink, Globe, Smartphone }
 import { GitHubIcon } from '../components/BrandIcons';
 import { ProjectArtwork } from '../components/ProjectArtwork';
 import { Reveal } from '../components/Reveal';
-import { LIVE_APPLICATIONS, type ProjectItem } from '../data/projects';
+import { LIVE_APPLICATIONS, PROJECTS, type ProjectItem } from '../data/projects';
 import { resolveAssetUrl } from '../utils/assets';
 
 interface LiveAppsSectionProps {
@@ -11,6 +11,10 @@ interface LiveAppsSectionProps {
 
 export function LiveAppsSection({ onSelectProject }: LiveAppsSectionProps) {
   const androidApps = LIVE_APPLICATIONS.filter((app) => Boolean(app.androidApkUrl));
+  const ironCrown = PROJECTS.find(
+    (project) => project.id === 'iron-crown-wrestling-revolution'
+  );
+
 
   return (
     <>
@@ -138,6 +142,80 @@ export function LiveAppsSection({ onSelectProject }: LiveAppsSectionProps) {
       </div>
 
     </section>
+
+    {/* Featured Game & Android Release */}
+    {ironCrown && (
+      <section
+        aria-labelledby="featured-game-release-heading"
+        className="mx-auto max-w-6xl px-5 pb-12 sm:px-6"
+      >
+        <Reveal>
+          <div className="surface-glass-interactive overflow-hidden rounded-2xl border border-orange-500/25 p-5 sm:p-7">
+            <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
+              <button
+                type="button"
+                onClick={() => onSelectProject(ironCrown)}
+                className="w-full cursor-pointer overflow-hidden rounded-xl text-left sm:w-2/5"
+                aria-label="Open Iron Crown Wrestling Revolution details"
+              >
+                <ProjectArtwork
+                  variant={ironCrown.artwork}
+                  coverImage={ironCrown.coverImage ? resolveAssetUrl(ironCrown.coverImage) : undefined}
+                  coverMode={ironCrown.coverMode}
+                  brandAccent={ironCrown.brandAccent}
+                  brandLabel={ironCrown.title}
+                  brandTagline={ironCrown.coverTagline}
+                  alt="Iron Crown Wrestling Revolution game artwork"
+                />
+              </button>
+              <div className="min-w-0 flex-1">
+                <p className="font-mono text-[10px] tracking-[0.15em] uppercase text-orange-400">
+                  Featured Game & Android Release
+                </p>
+                <h2
+                  id="featured-game-release-heading"
+                  className="mt-2 font-display text-2xl font-bold text-[var(--text-primary)] sm:text-3xl"
+                >
+                  {ironCrown.title}
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
+                  {ironCrown.shortDescription}
+                </p>
+                <div className="mt-3 inline-flex rounded-full border border-violet-400/30 bg-violet-500/10 px-3 py-1 text-xs text-violet-300">
+                  {ironCrown.status} · Version 1.1.0
+                </div>
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {ironCrown.releaseUrl && (
+                    <a
+                      href={ironCrown.releaseUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-primary !px-3 !py-2 !text-xs"
+                    >
+                      <Download className="h-4 w-4" />
+                      Android Release v1.1.0
+                      <ExternalLink className="h-3 w-3" />
+                    </a>
+                  )}
+                  {ironCrown.githubUrl && (
+                    <a
+                      href={ironCrown.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-secondary !px-3 !py-2 !text-xs"
+                    >
+                      <GitHubIcon className="h-4 w-4" />
+                      GitHub Repository
+                    </a>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+      </section>
+    )}
+
 
     {/* Dedicated Android APK section */}
     {androidApps.length > 0 && (
