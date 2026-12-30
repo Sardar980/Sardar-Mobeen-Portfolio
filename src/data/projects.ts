@@ -49,7 +49,8 @@ export type ArtworkVariant =
   | 'social'
   | 'finance'
   | 'wrestling'
-  | 'lostworld';
+  | 'lostworld'
+  | 'careerpilot';
 
 import type { CoverMode } from '../components/ProjectArtwork';
 
@@ -956,6 +957,36 @@ export const PROJECTS: ProjectItem[] = [
     ],
     disclaimer: 'Physical Android device and audio testing are not yet confirmed.',
   },
+
+  {
+    id: 'careerpilot-ai',
+    slotNumber: '36',
+    title: 'CAREERPILOT AI',
+    shortDescription:
+      'AI-powered career intelligence platform for CV management, ATS scoring, live job discovery, career coaching, and application tracking.',
+    fullDescription:
+      'A full-stack AI career platform with private CV management, ATS scoring, multi-provider job discovery, compatibility matching, AI career coaching, recruiter outreach tools, and Kanban/Table application tracking. Built with React, TypeScript, Supabase, and Vercel.',
+    category: 'Full-Stack & SaaS',
+    status: 'Live Web App',
+    featured: true,
+    artwork: 'careerpilot',
+    coverTagline: 'YOUR CAREER. YOUR NEXT MOVE.',
+    brandAccent: '#8b5cf6',
+    technologies: ['React', 'TypeScript', 'Supabase', 'AI', 'Vercel'],
+    githubRepoName: 'careerpilot-ai',
+    githubUrl: 'https://github.com/Sardar980/careerpilot-ai',
+    liveDemoUrl: 'https://careerpilot.mobeendigitalsolutions.online',
+    updatedDate: 'December 30, 2026',
+    highlights: [
+      'Private CV management and ATS scoring',
+      'Live multi-provider job discovery and matching',
+      'AI career coaching and recruiter outreach tools',
+      'Kanban and table-based application tracker',
+      'Responsive web app with Android/PWA support',
+    ],
+    disclaimer: 'Live deployment and public repository are listed. External AI provider features may require API configuration.',
+  },
+
 ];
 
 export const PROJECT_CATEGORIES: Array<'All' | ProjectCategory> = [

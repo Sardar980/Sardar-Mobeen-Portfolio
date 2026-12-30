@@ -49,7 +49,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
 
   const displayed = useMemo(() => {
     if (activeCategory === 'All' && !normalizedQuery && !showAll) {
-      return matching.slice(0, 9);
+      return matching;
     }
     return matching;
   }, [activeCategory, matching, normalizedQuery, showAll]);
