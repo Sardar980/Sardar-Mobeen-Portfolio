@@ -33,14 +33,27 @@ export const GITHUB_USER_FALLBACK: GitHubUser = {
   html_url: 'https://github.com/Sardar980',
   bio: 'Graduate student in Software Engineering passionate about building software solutions and exploring new technologies.',
   blog: 'https://www.linkedin.com/in/sardar-mobeen-5428b1452',
-  public_repos: 30,
+  public_repos: 31,
   followers: 0,
   following: 0,
   created_at: '2023-03-01T09:50:57Z',
-  updated_at: '2026-12-27T16:05:34Z',
+  updated_at: '2026-12-31T08:42:36Z',
 };
 
 export const GITHUB_REPOS_FALLBACK: GitHubRepo[] = [
+  {
+    "id": 1519991210,
+    "name": "noor-e-tilawat",
+    "html_url": "https://github.com/Sardar980/noor-e-tilawat",
+    "description": "نورِ تلاوت | NOOR-E-TILAWAT — Complete Islamic Holy Quran (604-page 15-Line Madinah Mushaf), Rooh-e-Quran 25 Qaris, 7 Manzils, Adhan, Prayer Times, Qibla & Supabase Sync (Web + Android 12–16).",
+    "language": "TypeScript",
+    "stargazers_count": 0,
+    "forks_count": 0,
+    "created_at": "2026-12-31T06:40:00Z",
+    "pushed_at": "2026-12-31T08:42:36Z",
+    "updated_at": "2026-12-31T08:42:36Z",
+    "fork": false
+  },
   {
     "id": 1515211433,
     "name": "mobeen-clientflow",

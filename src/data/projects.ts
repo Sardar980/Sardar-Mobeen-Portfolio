@@ -50,7 +50,8 @@ export type ArtworkVariant =
   | 'finance'
   | 'wrestling'
   | 'lostworld'
-  | 'careerpilot';
+  | 'careerpilot'
+  | 'nooretilawat';
 
 import type { CoverMode } from '../components/ProjectArtwork';
 
@@ -76,7 +77,13 @@ export interface ProjectItem {
   liveDemoUrl?: string;
   releaseUrl?: string;
   androidApkUrl?: string;
+  androidApkPreviewUrl?: string;
   androidApkLabel?: string;
+  version?: string;
+  packageName?: string;
+  apkSize?: string;
+  apkSha256?: string;
+  galleryImages?: Array<{ src: string; caption: string }>;
   updatedDate?: string;
   highlights: string[];
   disclaimer?: string;
@@ -84,6 +91,64 @@ export interface ProjectItem {
 
 export const PROJECTS: ProjectItem[] = [
   // === FLAGSHIP LIVE APPLICATIONS ===
+  {
+    id: 'noor-e-tilawat',
+    slotNumber: '37',
+    title: 'Noor-e-Tilawat | نورِ تلاوت',
+    shortDescription:
+      'Complete premium Islamic Holy Quran & Prayer application featuring a verified 604-page 15-Line Madinah Mushaf, 7 Manzils, 25 verified Qaris (Makkah, Madinah, Pakistani & International), Urdu Tafseer, Adhan, Qibla, Hijri Calendar, and Supabase cloud sync.',
+    fullDescription:
+      'نورِ تلاوت | NOOR-E-TILAWAT (v1.2.1) is a full production Web & Android (12–16) Islamic application crafted by Sardar Mobeen / Mobeen Digital Solutions. It integrates the verified King Fahd Complex (KFGQPC) 15-line Madinah Mushaf (604 pages, 114 Surahs, 30 Paras, 7 Manzils, 6,236 Ayahs) offline, 4 authentic Urdu & English translations, Urdu Tafsir Ibn Kathir & Bayan ul Quran, Rooh-e-Quran categorized recitations (25 Qaris + 2 Urdu translation audio readers), Ajmal-ut-Tilawat special Surahs, an expandable full-screen audio player, location-aware Adhan & prayer timetables (Hanafi & Shafi’i Asr + optional community preferences), Qibla compass, Hijri & Ramadan calendar, Digital Tasbeeh, Asma-ul-Husna, Masnoon Duas, Zakat calculator, and optional Email/Password Supabase RLS cloud sync alongside local-first Guest Mode.',
+    category: 'Full-Stack & SaaS',
+    status: 'Live + Android APK',
+    featured: true,
+    artwork: 'nooretilawat',
+    coverImage: 'assets/brands/noor-e-tilawat-icon.png',
+    coverMode: 'logo-showcase',
+    brandIcon: 'assets/brands/noor-e-tilawat-icon.png',
+    brandAccent: '#e2c273',
+    coverTagline: '15-Line Madinah Mushaf • Audio • Prayer',
+    technologies: ['React', 'TypeScript', 'Capacitor', 'Supabase', 'Android 12–16', 'Vercel'],
+    githubRepoName: 'noor-e-tilawat',
+    githubUrl: 'https://github.com/Sardar980/noor-e-tilawat',
+    liveDemoUrl: 'https://noor-e-tilawat.vercel.app',
+    releaseUrl: 'https://github.com/Sardar980/noor-e-tilawat/releases/tag/v1.2.1',
+    androidApkUrl:
+      'https://drive.usercontent.google.com/download?id=13suDEHTFPlSTR0SnypzrVY_OfvUdVKvz&export=download&confirm=t',
+    androidApkPreviewUrl:
+      'https://drive.google.com/file/d/13suDEHTFPlSTR0SnypzrVY_OfvUdVKvz/view?usp=sharing',
+    androidApkLabel: 'Download Signed APK v1.2.1 (95.76 MB)',
+    version: 'v1.2.1',
+    packageName: 'com.sardarmobeen.nooretilawat',
+    apkSize: '95.76 MiB (100,409,074 bytes)',
+    apkSha256: '9ad3014f89511c5d4a1c9f8a730b3479a7cf54bc4150b352fdad77b45f9b10e6',
+    galleryImages: [
+      {
+        src: 'assets/noor-e-tilawat/mushaf-15line.webp',
+        caption: 'Authentic 604-Page 15-Line Madinah Mushaf (Surah Yaseen, Page 440)',
+      },
+      {
+        src: 'assets/noor-e-tilawat/rooh-e-quran.webp',
+        caption: 'Rooh-e-Quran — Makkah, Madinah, Pakistani & International Qaris',
+      },
+      {
+        src: 'assets/noor-e-tilawat/ajmal-tilawat.webp',
+        caption: 'Ajmal-ut-Tilawat — Special Heart-Touching Surah Recitations',
+      },
+      {
+        src: 'assets/noor-e-tilawat/splash-portrait.webp',
+        caption: 'v1.2.1 Native Android 12–16 Splash Screen & 3D Gold Quran Branding',
+      },
+    ],
+    updatedDate: 'December 31, 2026',
+    highlights: [
+      'Authentic offline 604-page KFGQPC 15-Line Madinah Mushaf (114 Surahs, 30 Paras, 7 Manzils, 6,236 Ayahs) with 3 reading modes (Arabic, Urdu, Urdu + Tafseer)',
+      'Rooh-e-Quran & Ajmal-ut-Tilawat libraries featuring 25 verified Qaris (Makkah, Madinah, Pakistani & International) + expandable full-screen audio player',
+      'Location-aware Prayer Times (Hanafi/Shafi’i Asr), bundled offline Makkah/Madinah/Aqsa/Alafasy Adhans, Qibla Compass, Hijri Calendar, Tasbeeh & Zakat calculator',
+      'Signed Android 12–16 Release APK v1.2.1 (com.sardarmobeen.nooretilawat, 95.76 MiB, SHA-256 verified) with 3D gold Quran adaptive icon & native splash screen',
+      'Local-first Guest Mode plus optional Email/Password Supabase PostgreSQL cloud sync protected by Row Level Security',
+    ],
+  },
   {
     id: 'pak-wattan-lms',
     slotNumber: '01',

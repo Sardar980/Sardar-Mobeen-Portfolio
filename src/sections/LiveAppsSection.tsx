@@ -11,10 +11,10 @@ interface LiveAppsSectionProps {
 
 export function LiveAppsSection({ onSelectProject }: LiveAppsSectionProps) {
   const androidApps = LIVE_APPLICATIONS.filter((app) => Boolean(app.androidApkUrl));
+  const noorETilawat = PROJECTS.find((project) => project.id === 'noor-e-tilawat');
   const ironCrown = PROJECTS.find(
     (project) => project.id === 'iron-crown-wrestling-revolution'
   );
-
 
   return (
     <>
@@ -34,8 +34,8 @@ export function LiveAppsSection({ onSelectProject }: LiveAppsSectionProps) {
               Verified Live Deployments
             </h2>
             <p className="mt-2 max-w-2xl text-sm text-[var(--text-muted)]">
-              Every web application listed below returned HTTP 200 OK during verification on
-              December 28, 2026. Android APK downloads are separated clearly below.
+              Every web application listed below returned HTTP 200 OK during verification through
+              December 31, 2026. Signed Android APK downloads are verified and listed below.
             </p>
           </div>
           <span className="inline-flex w-fit items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2 text-xs font-medium text-emerald-400">
@@ -44,6 +44,158 @@ export function LiveAppsSection({ onSelectProject }: LiveAppsSectionProps) {
           </span>
         </div>
       </Reveal>
+
+      {/* Flagship Islamic App Release Spotlight — Noor-e-Tilawat v1.2.1 */}
+      {noorETilawat && (
+        <Reveal delay={0.04}>
+          <div
+            id="noor-e-tilawat-spotlight"
+            className="mt-8 overflow-hidden rounded-3xl border border-amber-400/35 p-5 shadow-[0_24px_60px_-20px_rgba(4,36,29,0.75)] sm:p-7"
+            style={{
+              background:
+                'radial-gradient(ellipse 85% 75% at 15% 15%, rgba(226,194,115,0.16), transparent 65%), linear-gradient(145deg, #04241d 0%, #063128 55%, #031914 100%)',
+            }}
+          >
+            <div className="flex flex-col gap-6 lg:flex-row lg:items-center">
+              <div className="flex flex-col items-center gap-4 sm:flex-row lg:w-[44%] lg:flex-col lg:items-start">
+                <div className="flex items-center gap-4">
+                  <button
+                    type="button"
+                    onClick={() => onSelectProject(noorETilawat)}
+                    className="h-24 w-24 shrink-0 cursor-pointer overflow-hidden rounded-2xl border-2 border-amber-300/55 shadow-[0_14px_34px_rgba(0,0,0,0.48)] transition-transform duration-300 hover:scale-[1.03] sm:h-28 sm:w-28"
+                    aria-label="Open Noor-e-Tilawat v1.2.1 details"
+                  >
+                    <img
+                      src={resolveAssetUrl('assets/brands/noor-e-tilawat-icon.png')}
+                      alt="Noor-e-Tilawat v1.2.1 3D Gold Quran Launcher Icon"
+                      className="h-full w-full object-cover"
+                    />
+                  </button>
+                  <div>
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/40 bg-amber-400/12 px-3 py-0.5 font-mono text-[10px] font-semibold tracking-[0.14em] uppercase text-amber-200">
+                      Flagship Release · {noorETilawat.version}
+                    </span>
+                    <h3 className="mt-2 flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 font-display text-2xl font-bold text-white sm:text-3xl">
+                      <span>Noor-e-Tilawat</span>
+                      <span dir="rtl" className="whitespace-nowrap text-amber-300">
+                        نورِ تلاوت
+                      </span>
+                    </h3>
+                    <p className="mt-1 font-mono text-[11px] text-emerald-200/80">
+                      {noorETilawat.packageName} · {noorETilawat.apkSize}
+                    </p>
+                  </div>
+                </div>
+
+                {noorETilawat.galleryImages && (
+                  <div className="grid w-full grid-cols-3 gap-2">
+                    {noorETilawat.galleryImages.slice(0, 3).map((shot) => (
+                      <button
+                        key={shot.src}
+                        type="button"
+                        onClick={() => onSelectProject(noorETilawat)}
+                        className="group overflow-hidden rounded-xl border border-amber-200/20 bg-black/30 text-left cursor-pointer"
+                        title={shot.caption}
+                      >
+                        <img
+                          src={resolveAssetUrl(shot.src)}
+                          alt={shot.caption}
+                          loading="lazy"
+                          className="h-20 w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                        />
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <div className="min-w-0 flex-1">
+                <p className="text-sm leading-relaxed text-emerald-50/90">
+                  {noorETilawat.shortDescription}
+                </p>
+
+                <div className="mt-4 flex flex-wrap gap-1.5">
+                  {[
+                    '604-Page 15-Line Madinah Mushaf',
+                    '7 Manzils',
+                    '25 Verified Qaris',
+                    'Urdu Tafseer',
+                    'Adhan & Qibla',
+                    'Android 12–16 Signed APK',
+                  ].map((pill) => (
+                    <span
+                      key={pill}
+                      className="rounded-lg border border-amber-300/25 bg-black/25 px-2.5 py-1 text-[11px] font-medium text-amber-100/95"
+                    >
+                      {pill}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="mt-5 flex flex-wrap items-center gap-2.5">
+                  {noorETilawat.liveDemoUrl && (
+                    <a
+                      id="btn-noor-live-app"
+                      href={noorETilawat.liveDemoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-300 px-4 py-2 text-xs font-bold text-emerald-950 shadow-lg transition hover:brightness-105"
+                    >
+                      <Globe className="h-3.5 w-3.5" />
+                      Launch Live App
+                      <ExternalLink className="h-3 w-3" />
+                    </a>
+                  )}
+                  {noorETilawat.androidApkUrl && (
+                    <a
+                      id="btn-noor-apk-direct"
+                      href={noorETilawat.androidApkUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-300/45 bg-emerald-500/20 px-4 py-2 text-xs font-semibold text-emerald-100 transition hover:bg-emerald-500/30"
+                    >
+                      <Download className="h-3.5 w-3.5" />
+                      Direct Signed APK (v1.2.1)
+                    </a>
+                  )}
+                  {noorETilawat.androidApkPreviewUrl && (
+                    <a
+                      id="btn-noor-apk-preview"
+                      href={noorETilawat.androidApkPreviewUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-white/8 px-3 py-2 text-xs font-medium text-white/90 transition hover:bg-white/15"
+                    >
+                      APK Preview
+                      <ExternalLink className="h-3 w-3" />
+                    </a>
+                  )}
+                  {noorETilawat.githubUrl && (
+                    <a
+                      id="btn-noor-github"
+                      href={noorETilawat.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-white/8 px-3 py-2 text-xs font-medium text-white/90 transition hover:bg-white/15"
+                    >
+                      <GitHubIcon className="h-3.5 w-3.5" />
+                      GitHub
+                    </a>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => onSelectProject(noorETilawat)}
+                    className="inline-flex cursor-pointer items-center gap-1 rounded-xl border border-amber-300/30 px-3 py-2 text-xs font-medium text-amber-200 transition hover:bg-amber-300/10"
+                  >
+                    Full Details &amp; SHA-256
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+      )}
 
       <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {LIVE_APPLICATIONS.map((app, idx) => (
@@ -255,16 +407,29 @@ export function LiveAppsSection({ onSelectProject }: LiveAppsSectionProps) {
                       {app.androidApkLabel || 'Android APK download'}
                     </p>
                   </div>
-                  <a
-                    href={app.androidApkUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-primary shrink-0 whitespace-nowrap !px-3 !py-2 !text-xs"
-                  >
-                    <Download className="h-4 w-4" />
-                    Download APK
-                    <ExternalLink className="h-3.5 w-3.5 opacity-80" />
-                  </a>
+                  <div className="flex shrink-0 flex-wrap items-center gap-2">
+                    <a
+                      href={app.androidApkUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-primary shrink-0 whitespace-nowrap !px-3 !py-2 !text-xs"
+                    >
+                      <Download className="h-4 w-4" />
+                      Download APK
+                      <ExternalLink className="h-3.5 w-3.5 opacity-80" />
+                    </a>
+                    {app.androidApkPreviewUrl && (
+                      <a
+                        href={app.androidApkPreviewUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-secondary shrink-0 whitespace-nowrap !px-2.5 !py-2 !text-xs"
+                      >
+                        Preview
+                        <ExternalLink className="h-3 w-3 opacity-80" />
+                      </a>
+                    )}
+                  </div>
                 </div>
               ))}
             </div>

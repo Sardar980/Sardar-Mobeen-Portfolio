@@ -132,6 +132,65 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               </div>
             )}
 
+            {project.packageName && (
+              <div className="mt-4 grid gap-2 rounded-xl border border-emerald-400/25 bg-emerald-950/25 p-3.5 text-xs sm:grid-cols-2">
+                <div>
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
+                    Android Package &amp; Release
+                  </span>
+                  <p className="mt-0.5 font-mono text-[12px] text-[var(--text-primary)]">
+                    {project.packageName} {project.version ? `(${project.version})` : ''}
+                  </p>
+                </div>
+                {project.apkSize && (
+                  <div>
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
+                      Signed APK Size
+                    </span>
+                    <p className="mt-0.5 font-mono text-[12px] text-[var(--text-primary)]">
+                      {project.apkSize}
+                    </p>
+                  </div>
+                )}
+                {project.apkSha256 && (
+                  <div className="sm:col-span-2">
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
+                      Verified SHA-256 Checksum
+                    </span>
+                    <p className="mt-0.5 break-all font-mono text-[11px] text-emerald-300">
+                      {project.apkSha256}
+                    </p>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {project.galleryImages && project.galleryImages.length > 0 && (
+              <div className="mt-5">
+                <h3 className="font-mono text-[11px] tracking-[0.12em] uppercase text-[var(--text-muted)]">
+                  Application Screenshots
+                </h3>
+                <div className="mt-2.5 grid gap-2.5 sm:grid-cols-2">
+                  {project.galleryImages.map((img) => (
+                    <figure
+                      key={img.src}
+                      className="overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-black/25"
+                    >
+                      <img
+                        src={resolveAssetUrl(img.src)}
+                        alt={img.caption}
+                        loading="lazy"
+                        className="h-36 w-full object-cover object-top"
+                      />
+                      <figcaption className="px-2.5 py-1.5 text-[11px] text-[var(--text-muted)]">
+                        {img.caption}
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
+              </div>
+            )}
+
             {project.disclaimer && (
               <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-amber-400/30 bg-amber-500/8 px-3.5 py-3 text-xs leading-relaxed">
                 <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
@@ -187,6 +246,30 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 </a>
               )}
 
+              {project.androidApkUrl && (
+                <a
+                  href={project.androidApkUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-secondary"
+                >
+                  <Download className="h-4 w-4 text-[var(--accent-cyan)]" />
+                  {project.androidApkLabel || 'Download Android APK'}
+                </a>
+              )}
+
+              {project.androidApkPreviewUrl && (
+                <a
+                  href={project.androidApkPreviewUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-secondary"
+                >
+                  <ExternalLink className="h-4 w-4 text-emerald-400" />
+                  Preview APK on Drive
+                </a>
+              )}
+
               {project.releaseUrl && (
                 <a
                   href={project.releaseUrl}
@@ -216,18 +299,6 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                   GitHub repository link not published yet
                 </span>
               ) : null}
-
-              {project.androidApkUrl && (
-                <a
-                  href={project.androidApkUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-secondary"
-                >
-                  <Download className="h-4 w-4 text-[var(--accent-cyan)]" />
-                  {project.androidApkLabel || 'Download Android APK'}
-                </a>
-              )}
             </div>
           </motion.div>
         </motion.div>
