@@ -11,6 +11,7 @@ interface LiveAppsSectionProps {
 
 export function LiveAppsSection({ onSelectProject }: LiveAppsSectionProps) {
   const androidApps = LIVE_APPLICATIONS.filter((app) => Boolean(app.androidApkUrl));
+  const mirevaAi = PROJECTS.find((project) => project.id === 'mireva-ai');
   const noorETilawat = PROJECTS.find((project) => project.id === 'noor-e-tilawat');
   const ironCrown = PROJECTS.find(
     (project) => project.id === 'iron-crown-wrestling-revolution'
@@ -44,6 +45,146 @@ export function LiveAppsSection({ onSelectProject }: LiveAppsSectionProps) {
           </span>
         </div>
       </Reveal>
+
+      {/* Flagship Luxury AI Fashion Platform Spotlight — MIRÉVA AI v1.0.0 */}
+      {mirevaAi && (
+        <Reveal delay={0.03}>
+          <div
+            id="mireva-ai-spotlight"
+            className="mt-8 overflow-hidden rounded-3xl border border-[#d4ae60]/40 p-5 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.85)] sm:p-7"
+            style={{
+              background:
+                'radial-gradient(ellipse 85% 75% at 15% 12%, rgba(212,174,96,0.18), transparent 65%), linear-gradient(145deg, #0b0b0d 0%, #151419 55%, #09090b 100%)',
+            }}
+          >
+            <div className="flex flex-col gap-6 lg:flex-row lg:items-center">
+              <div className="flex flex-col items-center gap-4 sm:flex-row lg:w-[44%] lg:flex-col lg:items-start">
+                <div className="flex items-center gap-4">
+                  <button
+                    type="button"
+                    onClick={() => onSelectProject(mirevaAi)}
+                    className="h-24 w-24 shrink-0 cursor-pointer overflow-hidden rounded-2xl border-2 border-[#d4ae60]/60 shadow-[0_14px_34px_rgba(0,0,0,0.55)] transition-transform duration-300 hover:scale-[1.03] sm:h-28 sm:w-28"
+                    aria-label="Open MIRÉVA AI v1.0.0 details"
+                  >
+                    <img
+                      src={resolveAssetUrl('assets/brands/mireva-ai-icon.png')}
+                      alt="MIRÉVA AI Luxury Monogram Emblem"
+                      className="h-full w-full object-cover"
+                    />
+                  </button>
+                  <div>
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#d4ae60]/45 bg-[#d4ae60]/12 px-3 py-0.5 font-mono text-[10px] font-semibold tracking-[0.14em] uppercase text-[#f0d9a7]">
+                      Flagship AI Fashion · {mirevaAi.version}
+                    </span>
+                    <h3 className="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">
+                      MIRÉVA AI
+                    </h3>
+                    <p className="text-xs text-[#e2c37e]">
+                      Your Personal Fashion Universe · Created by Sardar Mobeen • Mobeen Digital Solutions
+                    </p>
+                    <p className="mt-1 font-mono text-[11px] text-[#c8b9a3]/85">
+                      {mirevaAi.packageName} · {mirevaAi.apkSize}
+                    </p>
+                  </div>
+                </div>
+
+                {mirevaAi.galleryImages && (
+                  <div className="grid w-full grid-cols-3 gap-2">
+                    {mirevaAi.galleryImages.slice(0, 3).map((shot) => (
+                      <button
+                        key={shot.src}
+                        type="button"
+                        onClick={() => onSelectProject(mirevaAi)}
+                        className="group overflow-hidden rounded-xl border border-[#d4ae60]/25 bg-black/40 text-left cursor-pointer"
+                        title={shot.caption}
+                      >
+                        <img
+                          src={resolveAssetUrl(shot.src)}
+                          alt={shot.caption}
+                          loading="lazy"
+                          className="h-20 w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                        />
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <div className="min-w-0 flex-1">
+                <p className="text-sm leading-relaxed text-[#efe7da]/90">
+                  {mirevaAi.shortDescription}
+                </p>
+
+                <div className="mt-4 flex flex-wrap gap-1.5">
+                  {[
+                    'AI Virtual Try-On Studio',
+                    'Pakistani Unstitched Tailoring',
+                    'Private Digital Wardrobe',
+                    'English & اردو RTL',
+                    '22 Supabase RLS Tables',
+                    'Signed Android APK v1.0.0',
+                  ].map((pill) => (
+                    <span
+                      key={pill}
+                      className="rounded-lg border border-[#d4ae60]/30 bg-black/35 px-2.5 py-1 text-[11px] font-medium text-[#f0d9a7]"
+                    >
+                      {pill}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="mt-5 flex flex-wrap items-center gap-2.5">
+                  {mirevaAi.liveDemoUrl && (
+                    <a
+                      id="btn-mireva-live-app"
+                      href={mirevaAi.liveDemoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#e2c37e] to-[#c89e4f] px-4 py-2 text-xs font-bold text-[#0b0b0d] shadow-lg transition hover:brightness-105"
+                    >
+                      <Globe className="h-3.5 w-3.5" />
+                      Launch Live App
+                      <ExternalLink className="h-3 w-3" />
+                    </a>
+                  )}
+                  {mirevaAi.androidApkUrl && (
+                    <a
+                      id="btn-mireva-apk-direct"
+                      href={mirevaAi.androidApkUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-[#d4ae60]/50 bg-[#d4ae60]/15 px-4 py-2 text-xs font-semibold text-[#f0d9a7] transition hover:bg-[#d4ae60]/25"
+                    >
+                      <Download className="h-3.5 w-3.5" />
+                      Direct Signed APK (v1.0.0)
+                    </a>
+                  )}
+                  {mirevaAi.githubUrl && (
+                    <a
+                      id="btn-mireva-github"
+                      href={mirevaAi.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-white/8 px-3 py-2 text-xs font-medium text-white/90 transition hover:bg-white/15"
+                    >
+                      <GitHubIcon className="h-3.5 w-3.5" />
+                      GitHub
+                    </a>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => onSelectProject(mirevaAi)}
+                    className="inline-flex cursor-pointer items-center gap-1 rounded-xl border border-[#d4ae60]/35 px-3 py-2 text-xs font-medium text-[#f0d9a7] transition hover:bg-[#d4ae60]/12"
+                  >
+                    Full Details &amp; SHA-256
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+      )}
 
       {/* Flagship Islamic App Release Spotlight — Noor-e-Tilawat v1.2.1 */}
       {noorETilawat && (

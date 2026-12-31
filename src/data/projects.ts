@@ -51,7 +51,8 @@ export type ArtworkVariant =
   | 'wrestling'
   | 'lostworld'
   | 'careerpilot'
-  | 'nooretilawat';
+  | 'nooretilawat'
+  | 'mireva';
 
 import type { CoverMode } from '../components/ProjectArtwork';
 
@@ -91,6 +92,66 @@ export interface ProjectItem {
 
 export const PROJECTS: ProjectItem[] = [
   // === FLAGSHIP LIVE APPLICATIONS ===
+  {
+    id: 'mireva-ai',
+    slotNumber: '38',
+    title: 'MIRÉVA AI — The Personal Fashion Universe',
+    shortDescription:
+      'Luxury full-stack AI fashion ecosystem featuring Virtual Try-On with complete-outfit validation, Pakistani Unstitched Fabric Tailoring Studio, Private Digital Wardrobe, Bilingual Urdu/English RTL AI Assistant, Fashion Journal, Marketplace, and Signed Android APK.',
+    fullDescription:
+      'MIRÉVA AI (v1.0.0) — Your Personal Fashion Universe — is a production luxury AI fashion technology platform Created by Sardar Mobeen • Mobeen Digital Solutions. Built with React 19, TypeScript, Tailwind CSS, Supabase (Auth, 22 RLS-protected PostgreSQL tables, 4 private signed-URL Storage buckets, Edge Functions), Capacitor 6 Android, and Vercel, it delivers a Virtual Try-On Studio with complete garment manifest validation and facial identity guardrails, a 10-slot Pakistani Unstitched Fabric Tailoring Studio, a 9-section Private Digital Wardrobe, Personal Body & Size Profile (metric/imperial), AI Personal Stylist, Beauty & Personal Look Studio, 11-set Luxury Photoshoot Studio, English/Urdu/Roman Urdu Prompt Studio, Bilingual AI Assistant, Curated 20-category Fashion Catalogue, Live RSS Editorial Journal, Marketplace with Pakistani/international payment adapters, Subscriptions, and a Role-Based Admin Control Center.',
+    category: 'Full-Stack & SaaS',
+    status: 'Live + Android APK',
+    featured: true,
+    artwork: 'mireva',
+    coverImage: 'assets/brands/mireva-ai-icon.png',
+    coverMode: 'logo-showcase',
+    brandIcon: 'assets/brands/mireva-ai-icon.png',
+    brandAccent: '#d4ae60',
+    coverTagline: 'Your Personal Fashion Universe · AI Try-On & Tailoring',
+    technologies: ['React', 'TypeScript', 'Supabase RLS', 'Capacitor Android', 'Urdu RTL', 'Vercel'],
+    githubRepoName: 'mireva-ai',
+    githubUrl: 'https://github.com/Sardar980/mireva-ai',
+    liveDemoUrl: 'https://mireva-ai.vercel.app',
+    releaseUrl: 'https://github.com/Sardar980/mireva-ai/releases/tag/v1.0.0',
+    androidApkUrl:
+      'https://drive.usercontent.google.com/download?id=1hvj_6w-ButE69D5zoZqjp0bqSgN4d2zq&export=download&confirm=t',
+    androidApkPreviewUrl:
+      'https://drive.google.com/file/d/1hvj_6w-ButE69D5zoZqjp0bqSgN4d2zq/view?usp=sharing',
+    androidApkLabel: 'Download Signed APK v1.0.0 (12.35 MiB)',
+    version: 'v1.0.0',
+    packageName: 'com.sardarmobeen.mirevaai',
+    apkSize: '12.35 MiB (12,949,857 bytes)',
+    apkSha256: '1dfd54f0dd94dff1b989402e49463a8d064c8e5af4ff4158ddd788b832085080',
+    galleryImages: [
+      {
+        src: 'assets/mireva-ai/hero-atelier.webp',
+        caption: 'MIRÉVA AI Luxury Obsidian & Champagne Gold Editorial Atelier',
+      },
+      {
+        src: 'assets/mireva-ai/fabric-studio.webp',
+        caption: 'Pakistani Unstitched Fabric to Stitched Outfit Tailoring Studio (10 Slots)',
+      },
+      {
+        src: 'assets/mireva-ai/bridal-couture.webp',
+        caption: 'Curated 20-Category Couture Catalogue & Virtual Try-On Manifest Engine',
+      },
+      {
+        src: 'assets/mireva-ai/haveli-photoshoot.webp',
+        caption: 'Luxury Photoshoot Studio — Traditional Pakistani Haveli & 11 Editorial Sets',
+      },
+    ],
+    updatedDate: 'December 31, 2026',
+    highlights: [
+      'Created by Sardar Mobeen • Mobeen Digital Solutions — Live HTTP 200 deployment on Vercel & Signed Android Release APK v1.0.0 (12.35 MiB, SHA-256 & v2 apksigner verified)',
+      'Virtual Try-On Studio with Complete Multi-Piece Outfit Manifest Validation, honest photo quality checks, and facial identity guardrails',
+      'Pakistani Unstitched Fabric Tailoring Studio supporting 10 fabric/border/neckline photo slots across Women, Men & Children silhouettes',
+      '22 isolated Supabase PostgreSQL tables protected by Row Level Security, 4 private signed-URL storage buckets, GDPR JSON export & account deletion Edge Function',
+      'Complete English (LTR) & Urdu (RTL, Noto Nastaliq Urdu) localization across all workflows plus offline-ready PWA shell',
+    ],
+    disclaimer:
+      'Live AI image synthesis, conversational AI replies, and payment gateway charges require server-side API credentials (GEMINI_API_KEY / OPENAI_API_KEY / FAL_KEY / REPLICATE_API_TOKEN and merchant payment keys); MIRÉVA AI never fabricates AI outputs or fake payment completions.',
+  },
   {
     id: 'noor-e-tilawat',
     slotNumber: '37',

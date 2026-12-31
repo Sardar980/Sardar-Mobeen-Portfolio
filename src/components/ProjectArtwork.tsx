@@ -49,6 +49,7 @@ const VARIANT_PALETTES: Record<ArtworkVariant, { bg: string; a: string; b: strin
   lostworld: { bg: '#061711', a: '#22c55e', b: '#38bdf8', glow: 'rgba(34,197,94,0.26)' },
   careerpilot: { bg: '#100b22', a: '#a78bfa', b: '#22d3ee', glow: 'rgba(167,139,250,0.28)' },
   nooretilawat: { bg: '#04241d', a: '#e2c273', b: '#10b981', glow: 'rgba(226,194,115,0.28)' },
+  mireva: { bg: '#0b0b0d', a: '#d4ae60', b: '#f5efe6', glow: 'rgba(212,174,96,0.32)' },
 };
 
 /**
