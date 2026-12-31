@@ -84,6 +84,9 @@ export interface ProjectItem {
   packageName?: string;
   apkSize?: string;
   apkSha256?: string;
+  apkBuildType?: 'Signed Release APK' | 'Debug APK' | 'Public APK';
+  apkReleaseDate?: string;
+  liveVerifiedDate?: string;
   galleryImages?: Array<{ src: string; caption: string }>;
   updatedDate?: string;
   highlights: string[];
@@ -123,6 +126,8 @@ export const PROJECTS: ProjectItem[] = [
     packageName: 'com.sardarmobeen.mirevaai',
     apkSize: '12.35 MiB (12,949,857 bytes)',
     apkSha256: '1dfd54f0dd94dff1b989402e49463a8d064c8e5af4ff4158ddd788b832085080',
+    apkBuildType: 'Signed Release APK',
+    apkReleaseDate: 'December 31, 2026',
     galleryImages: [
       {
         src: 'assets/mireva-ai/hero-atelier.webp',
@@ -178,11 +183,13 @@ export const PROJECTS: ProjectItem[] = [
       'https://drive.usercontent.google.com/download?id=13suDEHTFPlSTR0SnypzrVY_OfvUdVKvz&export=download&confirm=t',
     androidApkPreviewUrl:
       'https://drive.google.com/file/d/13suDEHTFPlSTR0SnypzrVY_OfvUdVKvz/view?usp=sharing',
-    androidApkLabel: 'Download Signed APK v1.2.1 (95.76 MB)',
+    androidApkLabel: 'Download Signed APK v1.2.1 (95.76 MiB)',
     version: 'v1.2.1',
     packageName: 'com.sardarmobeen.nooretilawat',
     apkSize: '95.76 MiB (100,409,074 bytes)',
     apkSha256: '9ad3014f89511c5d4a1c9f8a730b3479a7cf54bc4150b352fdad77b45f9b10e6',
+    apkBuildType: 'Signed Release APK',
+    apkReleaseDate: 'December 31, 2026',
     galleryImages: [
       {
         src: 'assets/noor-e-tilawat/mushaf-15line.webp',
@@ -230,8 +237,10 @@ export const PROJECTS: ProjectItem[] = [
     technologies: ['Web App', 'ERP / LMS', 'Vercel', 'Production'],
     liveDemoUrl: 'https://pak-wattan-school-management-system.vercel.app',
     androidApkUrl: 'https://pak-wattan-school-management-system.vercel.app/downloads/Pak-Wattan-School-ERP.apk',
-    androidApkLabel: 'Download Pak Wattan ERP APK',
-    updatedDate: 'Verified Live',
+    androidApkLabel: 'Download Pak Wattan ERP APK (0.74 MiB)',
+    apkSize: '0.74 MiB (780,388 bytes)',
+    apkBuildType: 'Public APK',
+    updatedDate: 'December 31, 2026',
     highlights: [
       'Verified HTTP 200 production deployment on Vercel',
       'Public Android APK download verified (780,388 bytes; Android package MIME type)',
@@ -287,8 +296,15 @@ export const PROJECTS: ProjectItem[] = [
     technologies: ['TypeScript', 'ARCore', 'CameraX', 'Supabase'],
     githubRepoName: 'mobeen-strike-ar',
     githubUrl: 'https://github.com/Sardar980/mobeen-strike-ar',
-    androidApkLabel: 'Download Mobeen Strike AR APK',
+    releaseUrl: 'https://github.com/Sardar980/mobeen-strike-ar/releases/tag/v8.1.3',
+    androidApkLabel: 'Download Mobeen Strike AR APK (v8.1.3 · 253.31 MiB)',
     androidApkUrl: 'https://drive.google.com/file/d/1tJQxNMMzMy2ZjEqvtSGAepQQDHxKkuwR/view?usp=sharing',
+    version: 'v8.1.3',
+    packageName: 'com.sardarmobeen.mobeenstrikear',
+    apkSize: '253.31 MiB (265,615,605 bytes)',
+    apkSha256: 'ce477da240dee9da9f1d38473ca8c60361ba5ada0ac7e8b677c61b49b59ba569',
+    apkBuildType: 'Signed Release APK',
+    apkReleaseDate: 'December 26, 2026',
     liveDemoUrl: 'https://mobeen-strike-ar.vercel.app',
     updatedDate: 'December 26, 2026',
     highlights: [
@@ -318,6 +334,9 @@ export const PROJECTS: ProjectItem[] = [
     githubUrl: 'https://github.com/Sardar980/mobeen-war',
     androidApkLabel: 'Download Mobeen War 10.2.1 APK',
     androidApkUrl: 'https://drive.google.com/file/d/1ZgvjPMyy4zOjjxvWDmmzMwVrIKampAig/view?usp=sharing',
+    version: 'v10.2.1',
+    apkBuildType: 'Public APK',
+    apkReleaseDate: 'December 28, 2026',
     liveDemoUrl: 'https://mobeen-war.vercel.app',
     updatedDate: 'December 28, 2026',
     highlights: [
@@ -346,8 +365,15 @@ export const PROJECTS: ProjectItem[] = [
     technologies: ['TypeScript', 'Three.js', 'cannon-es', 'WebSockets', 'Capacitor'],
     githubRepoName: 'mobeen-drive-open-world',
     githubUrl: 'https://github.com/Sardar980/mobeen-drive-open-world',
-    androidApkLabel: 'Download Mobeen Drive Open World APK',
+    releaseUrl: 'https://github.com/Sardar980/mobeen-drive-open-world/releases/tag/v1.3.0',
+    androidApkLabel: 'Download Mobeen Drive APK (v1.3.0 · 938.02 MiB)',
     androidApkUrl: 'https://drive.google.com/file/d/1CwFVl2LQJumJNTB7HqzIkLZ-NST8sNnk/view?usp=sharing',
+    version: 'v1.3.0',
+    packageName: 'com.mobeendigitalsolutions.mobeendrive',
+    apkSize: '938.02 MiB (983,582,379 bytes)',
+    apkSha256: 'b17e0d018a6dbced7df264596d6860fe1e31bd931f1a1152180140649cc5a5e8',
+    apkBuildType: 'Signed Release APK',
+    apkReleaseDate: 'December 27, 2026',
     liveDemoUrl: 'https://mobeen-drive-open-world.vercel.app',
     updatedDate: 'December 27, 2026',
     highlights: [
@@ -404,8 +430,14 @@ export const PROJECTS: ProjectItem[] = [
     technologies: ['Next.js', 'TypeScript', 'Capacitor', 'Weather APIs'],
     githubRepoName: 'weatherwise360',
     githubUrl: 'https://github.com/Sardar980/weatherwise360',
-    androidApkLabel: 'Download WeatherWise 360 APK',
+    releaseUrl: 'https://github.com/Sardar980/weatherwise360/releases/tag/v3.1.0',
+    androidApkLabel: 'Download WeatherWise 360 APK (v3.1.0 · 15.69 MiB)',
     androidApkUrl: 'https://drive.usercontent.google.com/download?id=1Th3NxV3vca5XiRTIX6JsWjcrk0KUnmUO&export=download&confirm=t',
+    version: 'v3.1.0',
+    packageName: 'com.sardarmobeen.weatherwise360',
+    apkSize: '15.69 MiB (16,453,529 bytes)',
+    apkBuildType: 'Signed Release APK',
+    apkReleaseDate: 'December 26, 2026',
     liveDemoUrl: 'https://weatherwise360.vercel.app',
     updatedDate: 'December 26, 2026',
     highlights: [
@@ -462,8 +494,13 @@ export const PROJECTS: ProjectItem[] = [
     technologies: ['React', 'TypeScript', 'HTML5 Canvas', 'PWA', 'Web Audio'],
     githubRepoName: 'mobeen-pocket-arcade',
     githubUrl: 'https://github.com/Sardar980/mobeen-pocket-arcade',
-    androidApkLabel: 'Download Mobeen Pocket Arcade APK (v1.0.0)',
+    releaseUrl: 'https://github.com/Sardar980/mobeen-pocket-arcade/releases/tag/v1.0.0',
+    androidApkLabel: 'Download Mobeen Pocket Arcade APK (v1.0.0 · 4.54 MiB)',
     androidApkUrl: 'https://github.com/Sardar980/mobeen-pocket-arcade/releases/download/v1.0.0/app-debug.apk',
+    version: 'v1.0.0',
+    apkSize: '4.54 MiB (4,758,805 bytes)',
+    apkBuildType: 'Debug APK',
+    apkReleaseDate: 'December 29, 2026',
     liveDemoUrl: 'https://mobeen-pocket-arcade.vercel.app',
     updatedDate: 'December 27, 2026',
     highlights: [
@@ -1047,14 +1084,22 @@ export const PROJECTS: ProjectItem[] = [
     githubRepoName: 'iron-crown-wrestling',
     githubUrl: 'https://github.com/Sardar980/iron-crown-wrestling',
     releaseUrl: 'https://github.com/Sardar980/iron-crown-wrestling/releases/tag/v1.1.0',
+    androidApkUrl:
+      'https://github.com/Sardar980/iron-crown-wrestling/raw/v1.1.0/release/iron-crown-wrestling-v1.1.0-debug.apk',
+    androidApkLabel: 'Download Iron Crown APK (v1.1.0 Debug · 39.99 MiB)',
+    version: 'v1.1.0',
+    apkSize: '39.99 MiB (41,928,878 bytes)',
+    apkSha256: '7c3564627499ea4b79934bbcecb11f0df90c10a5d3ea0f1a40bc39b059f4087c',
+    apkBuildType: 'Debug APK',
+    apkReleaseDate: 'December 30, 2026',
     updatedDate: 'December 30, 2026',
     highlights: [
-      'Version 1.1.0 public GitHub release',
+      'Version 1.1.0 public GitHub release with verified 39.99 MiB Android Debug APK',
       '3D wrestler roster and championship arenas',
       'Singles, tag-team, and multi-wrestler match modes',
-      'Android debug APK listed on the release page',
+      'Maintained as a dedicated game/APK release (not classified as a verified live web app)',
     ],
-    disclaimer: 'Release page verified. Physical Android device testing is not yet confirmed.',
+    disclaimer: 'Release page and APK download verified (HTTP 200, 41,928,878 bytes). Physical Android device testing is not yet confirmed.',
   },
   {
     id: 'lost-world-forbidden-island',
@@ -1127,7 +1172,10 @@ export const PROJECT_CATEGORIES: Array<'All' | ProjectCategory> = [
   'Concept',
 ];
 
-/** Verified live web applications (HTTP 200 confirmed Dec 28, 2026) */
+/** Verified live web applications (HTTP 200 re-verified December 31, 2026) */
 export const LIVE_APPLICATIONS = PROJECTS.filter(
   (p) => Boolean(p.liveDemoUrl) && (p.status === 'Live Web App' || p.status === 'Live + Android APK')
 );
+
+/** Dedicated verified Android APK releases — completely separate from Live Web Apps */
+export const ANDROID_APK_RELEASES = PROJECTS.filter((p) => Boolean(p.androidApkUrl));

@@ -1,8 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowUpRight,
-  ChevronDown,
-  ChevronUp,
+  BookOpen,
   ExternalLink,
   Globe,
   Layers,
@@ -24,16 +23,16 @@ import { resolveAssetUrl } from '../utils/assets';
 
 interface ProjectsSectionProps {
   onSelectProject: (project: ProjectItem) => void;
+  onOpenCaseStudy: (projectId: string) => void;
 }
 
-export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
+export function ProjectsSection({ onSelectProject, onOpenCaseStudy }: ProjectsSectionProps) {
   const [activeCategory, setActiveCategory] = useState<'All' | ProjectCategory>('All');
   const [query, setQuery] = useState('');
-  const [showAll, setShowAll] = useState(false);
 
   const normalizedQuery = query.trim().toLowerCase();
 
-  const matching = useMemo(() => {
+  const displayed = useMemo(() => {
     return PROJECTS.filter((p) => {
       const catOk = activeCategory === 'All' || p.category === activeCategory;
       if (!catOk) return false;
@@ -42,19 +41,11 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
         p.title.toLowerCase().includes(normalizedQuery) ||
         p.shortDescription.toLowerCase().includes(normalizedQuery) ||
         p.category.toLowerCase().includes(normalizedQuery) ||
+        p.slotNumber.includes(normalizedQuery) ||
         p.technologies.some((t) => t.toLowerCase().includes(normalizedQuery))
       );
     });
   }, [activeCategory, normalizedQuery]);
-
-  const displayed = useMemo(() => {
-    if (activeCategory === 'All' && !normalizedQuery && !showAll) {
-      return matching;
-    }
-    return matching;
-  }, [activeCategory, matching, normalizedQuery, showAll]);
-
-  const remainingCount = matching.length - displayed.length;
 
   return (
     <section
@@ -114,7 +105,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
           </div>
           <p className="text-xs text-[var(--text-muted)]">
             Showing <strong className="text-[var(--text-primary)]">{displayed.length}</strong> of{' '}
-            {matching.length} matching projects
+            {PROJECTS.length} projects
           </p>
         </div>
 
@@ -262,14 +253,24 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                   </div>
 
                   <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-4">
-                    <button
-                      type="button"
-                      onClick={() => onSelectProject(project)}
-                      className="inline-flex cursor-pointer items-center gap-1 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:text-[var(--accent-cyan)]"
-                    >
-                      Details
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </button>
+                    <div className="flex items-center gap-3">
+                      <button
+                        type="button"
+                        onClick={() => onOpenCaseStudy(project.id)}
+                        className="inline-flex cursor-pointer items-center gap-1 text-xs font-semibold text-[var(--accent-cyan)] transition-colors hover:underline"
+                      >
+                        <BookOpen className="h-3.5 w-3.5" />
+                        Case Study
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => onSelectProject(project)}
+                        className="inline-flex cursor-pointer items-center gap-0.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
+                      >
+                        Details
+                        <ArrowUpRight className="h-3 w-3" />
+                      </button>
+                    </div>
 
                     <div className="flex items-center gap-1.5">
                       {project.liveDemoUrl && (
@@ -306,28 +307,6 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
             ))}
           </AnimatePresence>
         </motion.div>
-      )}
-
-      {activeCategory === 'All' && !normalizedQuery && (remainingCount > 0 || showAll) && (
-        <div className="mt-10 flex justify-center">
-          <button
-            type="button"
-            onClick={() => setShowAll((prev) => !prev)}
-            className="btn-secondary"
-          >
-            {showAll ? (
-              <>
-                Show Top 9 Flagship Projects
-                <ChevronUp className="h-4 w-4" />
-              </>
-            ) : (
-              <>
-                Show All {PROJECTS.length} Projects (+{remainingCount} More)
-                <ChevronDown className="h-4 w-4" />
-              </>
-            )}
-          </button>
-        </div>
       )}
     </section>
   );

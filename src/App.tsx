@@ -2,12 +2,18 @@ import { MotionConfig } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import { AmbientBackground } from './components/AmbientBackground';
 import { BackToTop } from './components/BackToTop';
+import { CaseStudyModal } from './components/CaseStudyModal';
 import { CertificateModal } from './components/CertificateModal';
 import { CvModal } from './components/CvModal';
 import { Navbar } from './components/Navbar';
 import { NotFoundView } from './components/NotFoundView';
 import { ProjectModal } from './components/ProjectModal';
 import { ScrollProgress } from './components/ScrollProgress';
+import {
+  CASE_STUDIES,
+  getCaseStudyByProjectId,
+  type CaseStudyDocument,
+} from './data/caseStudies';
 import type { CertificateItem } from './data/certificates';
 import { PROFILE } from './data/profile';
 import type { ProjectItem } from './data/projects';
@@ -15,7 +21,9 @@ import { usePdfAvailability } from './hooks/useAssetAvailability';
 import { useGitHubData } from './hooks/useGitHubData';
 import { useTheme } from './hooks/useTheme';
 import { AboutSection } from './sections/AboutSection';
+import { AndroidApksSection } from './sections/AndroidApksSection';
 import { ArticlesSection } from './sections/ArticlesSection';
+import { CaseStudiesSection } from './sections/CaseStudiesSection';
 import { CertificationsSection } from './sections/CertificationsSection';
 import { ContactSection } from './sections/ContactSection';
 import { CreativeWorksSection } from './sections/CreativeWorksSection';
@@ -33,11 +41,12 @@ import { resolveAssetUrl } from './utils/assets';
 const SECTION_IDS = [
   'top',
   'about',
-  'skills',
   'education',
   'experience',
+  'skills',
   'projects',
   'live-apps',
+  'case-studies',
   'android-apks',
   'certifications',
   'posters',
@@ -60,6 +69,7 @@ export function App() {
 
   const [activeSection, setActiveSection] = useState<string>('top');
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [selectedCaseStudy, setSelectedCaseStudy] = useState<CaseStudyDocument | null>(null);
   const [selectedCertificate, setSelectedCertificate] = useState<CertificateItem | null>(null);
   const [cvModalOpen, setCvModalOpen] = useState(false);
   const [isNotFound, setIsNotFound] = useState<boolean>(() =>
@@ -94,6 +104,22 @@ export function App() {
     for (const el of elements) observer.observe(el);
     return () => observer.disconnect();
   }, [isNotFound]);
+
+  const handleOpenCaseStudyById = (projectId: string) => {
+    const found = getCaseStudyByProjectId(projectId);
+    if (found) setSelectedCaseStudy(found);
+  };
+
+  const handleNavigateCaseStudy = (direction: 'prev' | 'next') => {
+    if (!selectedCaseStudy) return;
+    const idx = CASE_STUDIES.findIndex((c) => c.projectId === selectedCaseStudy.projectId);
+    if (idx === -1) return;
+    const nextIdx =
+      direction === 'next'
+        ? (idx + 1) % CASE_STUDIES.length
+        : (idx - 1 + CASE_STUDIES.length) % CASE_STUDIES.length;
+    setSelectedCaseStudy(CASE_STUDIES[nextIdx]);
+  };
 
   const handleCvAction = (mode: 'view' | 'download') => {
     if (cvStatus === 'available') {
@@ -145,21 +171,35 @@ export function App() {
             <div className="section-divider" />
             <AboutSection />
             <div className="section-divider" />
-            <SkillsSection />
-            <div className="section-divider" />
             <EducationSection />
             <div className="section-divider" />
             <ExperienceSection />
             <div className="section-divider" />
-            <ProjectsSection onSelectProject={setSelectedProject} />
+            <SkillsSection />
             <div className="section-divider" />
-            <LiveAppsSection onSelectProject={setSelectedProject} />
+            <ProjectsSection
+              onSelectProject={setSelectedProject}
+              onOpenCaseStudy={handleOpenCaseStudyById}
+            />
+            <div className="section-divider" />
+            <LiveAppsSection
+              onSelectProject={setSelectedProject}
+              onOpenCaseStudy={handleOpenCaseStudyById}
+            />
+            <div className="section-divider" />
+            <CaseStudiesSection onSelectCaseStudy={setSelectedCaseStudy} />
+            <div className="section-divider" />
+            <AndroidApksSection
+              onOpenCaseStudy={handleOpenCaseStudyById}
+              onSelectProject={setSelectedProject}
+            />
             <div className="section-divider" />
             <CertificationsSection onSelectCertificate={setSelectedCertificate} />
             <div className="section-divider" />
             <CreativeWorksSection />
             <div className="section-divider" />
             <ArticlesSection />
+            <div className="section-divider" />
             <EuropassCvSection
               cvStatus={cvStatus}
               onCvAction={handleCvAction}
@@ -181,7 +221,16 @@ export function App() {
         <FooterSection />
         <BackToTop />
 
-        <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+        <ProjectModal
+          project={selectedProject}
+          onClose={() => setSelectedProject(null)}
+          onOpenCaseStudy={handleOpenCaseStudyById}
+        />
+        <CaseStudyModal
+          caseStudy={selectedCaseStudy}
+          onClose={() => setSelectedCaseStudy(null)}
+          onNavigate={handleNavigateCaseStudy}
+        />
         <CertificateModal
           certificate={selectedCertificate}
           onClose={() => setSelectedCertificate(null)}

@@ -19,9 +19,10 @@ import { ProjectArtwork } from './ProjectArtwork';
 interface ProjectModalProps {
   project: ProjectItem | null;
   onClose: () => void;
+  onOpenCaseStudy?: (projectId: string) => void;
 }
 
-export function ProjectModal({ project, onClose }: ProjectModalProps) {
+export function ProjectModal({ project, onClose, onOpenCaseStudy }: ProjectModalProps) {
   useEffect(() => {
     if (!project) return;
     const prevOverflow = document.body.style.overflow;
@@ -233,6 +234,20 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             </div>
 
             <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-[var(--border-subtle)] pt-5">
+              {onOpenCaseStudy && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    onOpenCaseStudy(project.id);
+                  }}
+                  className="btn-secondary cursor-pointer"
+                >
+                  <Sparkles className="h-4 w-4 text-[var(--accent-cyan)]" />
+                  Read Full Case Study
+                </button>
+              )}
+
               {project.liveDemoUrl && (
                 <a
                   href={project.liveDemoUrl}
