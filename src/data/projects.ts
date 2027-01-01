@@ -117,7 +117,7 @@ export const PROJECTS: ProjectItem[] = [
     technologies: ['React 19', 'TypeScript', 'Vite 8', 'Supabase RLS', 'Drag & Drop Editor', 'Design Tokens'],
     githubRepoName: 'buildora',
     githubUrl: 'https://github.com/Sardar980/buildora',
-    liveDemoUrl: 'https://buildora-mobeen-digital-solutions.vercel.app',
+    liveDemoUrl: 'https://buildora-gold-seven.vercel.app',
     version: 'v1.0.0',
     liveVerifiedDate: 'January 1, 2027',
     galleryImages: [
