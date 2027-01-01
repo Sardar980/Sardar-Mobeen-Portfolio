@@ -131,9 +131,9 @@ export function ProjectArtwork({
           }}
         />
 
-        <div className="relative flex flex-col items-center gap-2.5 px-4 text-center">
+        <div className="relative flex w-full min-w-0 flex-col items-center gap-1.5 px-3 text-center sm:gap-2.5 sm:px-4">
           <div
-            className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-2xl border bg-black/35 p-1.5 shadow-[0_18px_42px_-12px_rgba(0,0,0,0.85)] backdrop-blur-sm sm:h-[88px] sm:w-[88px]"
+            className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border bg-black/35 p-1 shadow-[0_18px_42px_-12px_rgba(0,0,0,0.85)] backdrop-blur-sm sm:h-[88px] sm:w-[88px] sm:rounded-2xl sm:p-1.5"
             style={{ borderColor: `${accent}55` }}
           >
             <img
@@ -141,16 +141,19 @@ export function ProjectArtwork({
               alt={alt}
               loading="lazy"
               decoding="async"
-              className="h-full w-full rounded-xl object-contain"
+              className="h-full w-full rounded-lg object-contain sm:rounded-xl"
             />
           </div>
           {brandLabel && (
-            <div className="space-y-0.5">
-              <p className="font-display text-sm font-semibold tracking-tight text-white/95">
+            <div className="min-w-0 max-w-full space-y-0.5">
+              <p className="break-words font-display text-xs leading-tight font-semibold tracking-tight text-white/95 sm:text-sm sm:leading-normal">
                 {brandLabel}
               </p>
               {brandTagline && (
-                <p className="font-mono text-[9.5px] tracking-[0.14em] uppercase" style={{ color: accent }}>
+                <p
+                  className="break-words font-mono text-[8.5px] leading-tight tracking-[0.1em] uppercase sm:text-[9.5px] sm:tracking-[0.14em]"
+                  style={{ color: accent }}
+                >
                   {brandTagline}
                 </p>
               )}
@@ -266,11 +269,16 @@ export function ProjectArtwork({
       </svg>
 
       {brandLabel && (
-        <div className="relative mt-auto bg-gradient-to-t from-black/80 via-black/35 to-transparent px-4 pt-6 pb-3">
-          <p className="font-mono text-[10px] tracking-[0.14em] uppercase" style={{ color: accent }}>
+        <div className="relative mt-auto min-w-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent px-3 pt-4 pb-2.5 sm:px-4 sm:pt-6 sm:pb-3">
+          <p
+            className="break-words font-mono text-[9px] leading-tight tracking-[0.12em] uppercase sm:text-[10px] sm:tracking-[0.14em]"
+            style={{ color: accent }}
+          >
             {brandTagline || 'ML / Data Science'}
           </p>
-          <p className="truncate font-display text-sm font-semibold text-white">{brandLabel}</p>
+          <p className="break-words font-display text-xs leading-snug font-semibold text-white sm:truncate sm:text-sm">
+            {brandLabel}
+          </p>
         </div>
       )}
     </div>

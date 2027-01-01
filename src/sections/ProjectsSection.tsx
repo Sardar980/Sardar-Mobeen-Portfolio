@@ -51,27 +51,27 @@ export function ProjectsSection({ onSelectProject, onOpenCaseStudy }: ProjectsSe
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="mx-auto max-w-6xl scroll-mt-24 px-5 py-20 sm:px-6 md:py-24"
+      className="mx-auto max-w-6xl scroll-mt-24 px-3.5 py-14 sm:px-6 sm:py-20 md:py-24"
     >
       <Reveal>
         <span className="section-label">All Projects</span>
         <div className="mt-3 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-          <div>
+          <div className="min-w-0">
             <h2
               id="projects-heading"
-              className="font-display text-3xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-4xl"
+              className="font-display text-2xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-4xl"
             >
               Complete Project Archive
             </h2>
-            <p className="mt-2 max-w-2xl text-sm text-[var(--text-muted)]">
+            <p className="mt-2 max-w-2xl text-[13px] leading-relaxed text-[var(--text-muted)] sm:text-sm">
               All meaningful applications, 3D/AR games, ML repositories, and documented concepts
               under <span className="font-mono text-[var(--accent-cyan)]">Sardar980</span> — empty
               and duplicate repos excluded.
             </p>
           </div>
 
-          <div className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3.5 py-2 text-xs text-[var(--text-secondary)]">
-            <Layers className="h-3.5 w-3.5 text-[var(--accent-cyan)]" />
+          <div className="inline-flex w-fit max-w-full flex-wrap items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3 py-1.5 text-[11px] text-[var(--text-secondary)] sm:px-3.5 sm:py-2 sm:text-xs">
+            <Layers className="h-3.5 w-3.5 shrink-0 text-[var(--accent-cyan)]" />
             <span>
               <strong className="text-[var(--text-primary)]">{PROJECTS.length}</strong> Projects ·{' '}
               <strong className="text-[var(--text-primary)]">{LIVE_APPLICATIONS.length}</strong>{' '}
@@ -81,8 +81,8 @@ export function ProjectsSection({ onSelectProject, onOpenCaseStudy }: ProjectsSe
         </div>
 
         {/* Search input */}
-        <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
-          <div className="relative flex-1 max-w-md">
+        <div className="mt-6 flex flex-col gap-3 sm:mt-7 sm:flex-row sm:items-center">
+          <div className="relative min-w-0 flex-1 max-w-md">
             <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
             <input
               type="search"
@@ -90,7 +90,7 @@ export function ProjectsSection({ onSelectProject, onOpenCaseStudy }: ProjectsSe
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search projects, technologies, or categories…"
               aria-label="Search projects"
-              className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] py-2.5 pr-9 pl-10 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-cyan)] focus:outline-none"
+              className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] py-2.5 pr-9 pl-10 text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-cyan)] focus:outline-none sm:text-sm"
             />
             {query && (
               <button
@@ -113,7 +113,7 @@ export function ProjectsSection({ onSelectProject, onOpenCaseStudy }: ProjectsSe
         <div
           role="tablist"
           aria-label="Filter projects by category"
-          className="mt-5 flex flex-wrap gap-2"
+          className="mt-4 flex flex-wrap gap-1.5 sm:mt-5 sm:gap-2"
         >
           {PROJECT_CATEGORIES.map((category) => {
             const isActive = activeCategory === category;
@@ -128,7 +128,7 @@ export function ProjectsSection({ onSelectProject, onOpenCaseStudy }: ProjectsSe
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveCategory(category)}
-                className={`cursor-pointer rounded-xl border px-3 py-1.5 text-xs font-semibold transition-all ${
+                className={`cursor-pointer rounded-xl border px-2.5 py-1.5 text-[11px] font-semibold transition-all sm:px-3 sm:text-xs ${
                   isActive
                     ? 'border-violet-400/45 bg-violet-500/16 text-[var(--accent-cyan)]'
                     : 'border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
@@ -144,7 +144,7 @@ export function ProjectsSection({ onSelectProject, onOpenCaseStudy }: ProjectsSe
 
       {/* Grid */}
       {displayed.length === 0 ? (
-        <div className="surface-glass mt-8 rounded-2xl p-10 text-center">
+        <div className="surface-glass mt-8 rounded-2xl p-8 text-center sm:p-10">
           <p className="font-display text-lg font-semibold text-[var(--text-primary)]">
             No matching projects found
           </p>
@@ -163,7 +163,10 @@ export function ProjectsSection({ onSelectProject, onOpenCaseStudy }: ProjectsSe
           </button>
         </div>
       ) : (
-        <motion.div layout className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <motion.div
+          layout
+          className="mt-6 grid grid-cols-1 gap-4 sm:mt-8 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3"
+        >
           <AnimatePresence mode="popLayout">
             {displayed.map((project) => (
               <motion.article
@@ -173,12 +176,12 @@ export function ProjectsSection({ onSelectProject, onOpenCaseStudy }: ProjectsSe
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.96 }}
                 transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                className="surface-glass-interactive group flex h-full flex-col rounded-2xl p-4"
+                className="surface-glass-interactive group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-2xl p-3.5 sm:p-4"
               >
                 <button
                   type="button"
                   onClick={() => onSelectProject(project)}
-                  className="block cursor-pointer text-left"
+                  className="block w-full cursor-pointer text-left"
                   aria-label={`Open details for ${project.title}`}
                 >
                   <div className="relative overflow-hidden rounded-xl">
@@ -194,11 +197,11 @@ export function ProjectsSection({ onSelectProject, onOpenCaseStudy }: ProjectsSe
                       alt={`${project.title} logo and cover artwork`}
                       className="transition-transform duration-500 group-hover:scale-[1.03]"
                     />
-                    <span className="absolute top-2.5 left-2.5 rounded-md border border-white/15 bg-black/70 px-2 py-0.5 font-mono text-[10px] font-medium text-violet-200 backdrop-blur-md">
+                    <span className="absolute top-2 left-2 rounded-md border border-white/15 bg-black/70 px-1.5 py-0.5 font-mono text-[9px] font-medium text-violet-200 backdrop-blur-md sm:top-2.5 sm:left-2.5 sm:px-2 sm:text-[10px]">
                       {project.slotNumber}
                     </span>
                     <span
-                      className={`absolute top-2.5 right-2.5 rounded-md border px-2 py-0.5 text-[10px] font-medium backdrop-blur-md ${
+                      className={`absolute top-2 right-2 rounded-md border px-1.5 py-0.5 text-[9px] leading-tight font-medium backdrop-blur-md sm:top-2.5 sm:right-2.5 sm:px-2 sm:text-[10px] ${
                         project.status.startsWith('Live')
                           ? 'border-emerald-400/35 bg-emerald-950/80 text-emerald-200'
                           : project.status === 'Concept / Planned'
@@ -211,8 +214,8 @@ export function ProjectsSection({ onSelectProject, onOpenCaseStudy }: ProjectsSe
                   </div>
                 </button>
 
-                <div className="mt-4 flex flex-1 flex-col">
-                  <div className="flex items-center gap-2.5">
+                <div className="mt-3.5 flex min-w-0 flex-1 flex-col sm:mt-4">
+                  <div className="flex min-w-0 items-start gap-2.5 sm:items-center">
                     {project.brandIcon && (
                       <img
                         src={resolveAssetUrl(project.brandIcon)}
@@ -221,9 +224,9 @@ export function ProjectsSection({ onSelectProject, onOpenCaseStudy }: ProjectsSe
                         className="h-8 w-8 shrink-0 rounded-lg border border-[var(--border-subtle)] bg-black/40 object-contain p-0.5"
                       />
                     )}
-                    <div className="min-w-0">
+                    <div className="min-w-0 flex-1">
                       <p
-                        className="font-mono text-[10px] tracking-[0.12em] uppercase"
+                        className="break-words font-mono text-[9.5px] leading-tight tracking-[0.1em] uppercase sm:text-[10px] sm:tracking-[0.12em]"
                         style={{ color: project.brandAccent || 'var(--accent-cyan)' }}
                       >
                         {project.category}
@@ -231,35 +234,35 @@ export function ProjectsSection({ onSelectProject, onOpenCaseStudy }: ProjectsSe
                       <button
                         type="button"
                         onClick={() => onSelectProject(project)}
-                        className="block w-full cursor-pointer truncate text-left font-display text-[17px] leading-snug font-semibold text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-cyan)]"
+                        className="mt-0.5 block w-full cursor-pointer break-words whitespace-normal text-left font-display text-[15px] leading-snug font-semibold text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-cyan)] sm:mt-0 sm:truncate sm:text-[17px]"
                       >
                         {project.title}
                       </button>
                     </div>
                   </div>
-                  <p className="mt-2.5 line-clamp-3 text-xs leading-relaxed text-[var(--text-muted)]">
+                  <p className="mt-2 break-words text-[12.5px] leading-relaxed text-[var(--text-muted)] sm:mt-2.5 sm:line-clamp-3 sm:text-xs">
                     {project.shortDescription}
                   </p>
 
-                  <div className="mt-4 mb-5 flex flex-wrap gap-1.5">
+                  <div className="mt-3 mb-4 flex flex-wrap gap-1.5 sm:mt-4 sm:mb-5">
                     {project.technologies.slice(0, 3).map((tech) => (
                       <span
                         key={tech}
-                        className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2 py-0.5 text-[11px] text-[var(--text-secondary)]"
+                        className="max-w-full break-words rounded-md border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2 py-0.5 text-[10.5px] text-[var(--text-secondary)] sm:text-[11px]"
                       >
                         {tech}
                       </span>
                     ))}
                   </div>
 
-                  <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-4">
-                    <div className="flex items-center gap-3">
+                  <div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-2.5 border-t border-[var(--border-subtle)] pt-3.5 sm:gap-2 sm:pt-4">
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
                       <button
                         type="button"
                         onClick={() => onOpenCaseStudy(project.id)}
                         className="inline-flex cursor-pointer items-center gap-1 text-xs font-semibold text-[var(--accent-cyan)] transition-colors hover:underline"
                       >
-                        <BookOpen className="h-3.5 w-3.5" />
+                        <BookOpen className="h-3.5 w-3.5 shrink-0" />
                         Case Study
                       </button>
                       <button
@@ -268,11 +271,11 @@ export function ProjectsSection({ onSelectProject, onOpenCaseStudy }: ProjectsSe
                         className="inline-flex cursor-pointer items-center gap-0.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
                       >
                         Details
-                        <ArrowUpRight className="h-3 w-3" />
+                        <ArrowUpRight className="h-3 w-3 shrink-0" />
                       </button>
                     </div>
 
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex flex-wrap items-center gap-1.5">
                       {project.liveDemoUrl && (
                         <a
                           href={project.liveDemoUrl}
@@ -280,7 +283,7 @@ export function ProjectsSection({ onSelectProject, onOpenCaseStudy }: ProjectsSe
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1 rounded-lg border border-emerald-400/35 bg-emerald-500/12 px-2.5 py-1.5 text-[11px] font-medium text-emerald-300 transition-colors hover:bg-emerald-500/20"
                         >
-                          <Globe className="h-3 w-3" />
+                          <Globe className="h-3 w-3 shrink-0" />
                           Live
                         </a>
                       )}
@@ -291,9 +294,9 @@ export function ProjectsSection({ onSelectProject, onOpenCaseStudy }: ProjectsSe
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2.5 py-1.5 text-[11px] font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
                         >
-                          <GitHubIcon className="h-3.5 w-3.5" />
+                          <GitHubIcon className="h-3.5 w-3.5 shrink-0" />
                           GitHub
-                          <ExternalLink className="h-2.5 w-2.5 opacity-70" />
+                          <ExternalLink className="h-2.5 w-2.5 shrink-0 opacity-70" />
                         </a>
                       ) : !project.liveDemoUrl ? (
                         <span className="rounded-lg border border-dashed border-[var(--border-subtle)] px-2.5 py-1 text-[10px] font-medium text-[var(--text-muted)]">
