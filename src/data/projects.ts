@@ -52,7 +52,8 @@ export type ArtworkVariant =
   | 'lostworld'
   | 'careerpilot'
   | 'nooretilawat'
-  | 'mireva';
+  | 'mireva'
+  | 'zunivo';
 
 import type { CoverMode } from '../components/ProjectArtwork';
 
@@ -95,6 +96,68 @@ export interface ProjectItem {
 
 export const PROJECTS: ProjectItem[] = [
   // === FLAGSHIP LIVE APPLICATIONS ===
+  {
+    id: 'zunivo',
+    slotNumber: '39',
+    title: 'ZUNIVO — Global Social Communication Super App',
+    shortDescription:
+      'Premium global communication & social networking platform uniting WebCrypto E2EE messaging, LiveKit SFU voice/video rooms, vertical short Clips, 24h Stories, Live Broadcasts, Communities, Universal Share Studio, AI Assistant, RBAC Admin Center, and Signed Android APK + Play Store AAB.',
+    fullDescription:
+      'ZUNIVO (v1.0.0) — "One World. Every Connection." — is a full-stack multi-device communication and creator ecosystem Designed & Developed by Sardar Mobeen • Mobeen Digital Solutions. Engineered with React 19, TypeScript, Vite 6, Adaptive Multi-Device CSS (verified across 11 viewports from 320×568 to 1366×900), Supabase (PostgreSQL 17 with 40+ normalized tables, strict RLS audited at 0 security lints, 7 Storage buckets, Realtime, and 6 deployed Edge Functions), LiveKit SFU WebRTC client, WebCrypto ECDH-P256 + HKDF-SHA-256 + AES-256-GCM end-to-end encryption, and Capacitor 7 with custom native Android plugins (Android Keystore AES-256-GCM vault, Foreground Call Service, Deep Links, Incoming Share Intents) compiled for Android 10–16 (API 29–36).',
+    category: 'Full-Stack & SaaS',
+    status: 'Live + Android APK',
+    featured: true,
+    artwork: 'zunivo',
+    coverImage: 'assets/brands/zunivo-icon.png',
+    coverMode: 'logo-showcase',
+    brandIcon: 'assets/brands/zunivo-icon.png',
+    brandAccent: '#60a5fa',
+    coverTagline: 'One World. Every Connection. · E2EE Messaging, Calls & Social',
+    technologies: ['React 19', 'TypeScript', 'Supabase RLS', 'WebCrypto E2EE', 'LiveKit SFU', 'Capacitor Android'],
+    githubRepoName: 'zunivo',
+    githubUrl: 'https://github.com/Sardar980/zunivo',
+    liveDemoUrl: 'https://zunivo-lake.vercel.app',
+    releaseUrl: 'https://github.com/Sardar980/zunivo/releases/tag/v1.0.0',
+    androidApkUrl:
+      'https://drive.usercontent.google.com/download?id=1ZUTBn4k4kDUG3_EilAa23TYxqpc9nHDE&export=download&confirm=t',
+    androidApkPreviewUrl:
+      'https://drive.google.com/file/d/1ZUTBn4k4kDUG3_EilAa23TYxqpc9nHDE/view?usp=sharing',
+    androidApkLabel: 'Download Signed APK v1.0.0 (14.36 MiB)',
+    version: 'v1.0.0',
+    packageName: 'com.mobeendigitalsolutions.zunivo',
+    apkSize: '14.36 MiB (15,058,524 bytes)',
+    apkSha256: 'a83e7044c67f6bbae4a3e9a85487bb209c1271c25d990c84c5fd0c00a0f0cac5',
+    apkBuildType: 'Signed Release APK',
+    apkReleaseDate: 'January 1, 2027',
+    liveVerifiedDate: 'January 1, 2027',
+    galleryImages: [
+      {
+        src: 'assets/zunivo/feature-graphic.jpg',
+        caption: 'ZUNIVO Brushed Titanium Global Brand Identity & Feature Artwork',
+      },
+      {
+        src: 'assets/zunivo/home-desktop.png',
+        caption: 'Desktop 3-Column Adaptive Feed, Stories Strip & Discovery Workspace (1366×900)',
+      },
+      {
+        src: 'assets/zunivo/home-mobile.png',
+        caption: 'Mobile Responsive Experience with Safe-Area Bottom Navigation (390×844)',
+      },
+      {
+        src: 'assets/zunivo/auth-mobile.png',
+        caption: 'Phone SMS OTP, Email/Password, Google OAuth & Account Recovery Flow',
+      },
+    ],
+    updatedDate: 'January 1, 2027',
+    highlights: [
+      'Designed & Developed by Sardar Mobeen • Mobeen Digital Solutions — Verified HTTP 200 live web deployment on Vercel, Signed Release APK (14.36 MiB, apksigner v2 verified) & Play Store AAB (7.04 MiB) targeting Android 10–16 (API 29–36)',
+      'Private Messaging with WebCrypto ECDH-P256 + HKDF-SHA-256 + AES-256-GCM E2EE, Safety Numbers, voice notes, file uploads, Realtime typing, reactions, pin/star, disappearing timers & PBKDF2-encrypted chat backups',
+      'LiveKit SFU voice & video room architecture, Universal Social Share Studio (ZUNIVO publishing, Android Native Share Sheet & official external OAuth/deep-link flows), ZUNIVO Clips, 24h Stories, Live Streaming & Communities',
+      '40+ normalized Supabase PostgreSQL 17 tables with strict RLS (0 security advisor lints), 7 storage buckets, 6 deployed Edge Functions, RBAC Admin Control Center & 53/53 Playwright responsive checks passing across 11 viewports',
+    ],
+    disclaimer:
+      'Live SMS OTP (Twilio Verify), LiveKit SFU media transport, server-side AI completions (Gemini/OpenAI), FCM push dispatch, and direct external social API posting require configuring server-side provider credentials in Supabase Edge Function secrets; ZUNIVO returns transparent HTTP 503 configuration guidance and never fabricates OTPs, AI responses, or simulated calls.',
+  },
   {
     id: 'mireva-ai',
     slotNumber: '38',

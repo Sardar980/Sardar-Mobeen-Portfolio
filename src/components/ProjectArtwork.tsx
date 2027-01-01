@@ -50,6 +50,7 @@ const VARIANT_PALETTES: Record<ArtworkVariant, { bg: string; a: string; b: strin
   careerpilot: { bg: '#100b22', a: '#a78bfa', b: '#22d3ee', glow: 'rgba(167,139,250,0.28)' },
   nooretilawat: { bg: '#04241d', a: '#e2c273', b: '#10b981', glow: 'rgba(226,194,115,0.28)' },
   mireva: { bg: '#0b0b0d', a: '#d4ae60', b: '#f5efe6', glow: 'rgba(212,174,96,0.32)' },
+  zunivo: { bg: '#080b12', a: '#60a5fa', b: '#cbd5e1', glow: 'rgba(59,130,246,0.32)' },
 };
 
 /**

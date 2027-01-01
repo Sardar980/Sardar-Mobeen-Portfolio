@@ -28,6 +28,21 @@ interface CustomCaseStudyOverride {
 }
 
 const CUSTOM_OVERRIDES: Record<string, CustomCaseStudyOverride> = {
+  zunivo: {
+    problemAndObjective:
+      'Modern users juggle fragmented apps for encrypted messaging, group video meetings, short-form videos, 24-hour stories, communities, live broadcasts, and cross-platform content sharing — often with weak privacy transparency or desktop-first UIs that break on compact phones, foldables, and tablets.',
+    solutionAndImplementation:
+      'Architected and shipped ZUNIVO v1.0.0 ("One World. Every Connection.") across responsive web (React 19 + TypeScript + Vite on Vercel) and native Android 10–16 (Capacitor 7 + custom Android Keystore AES-256-GCM vault & Foreground Call Service), backed by a dedicated Supabase PostgreSQL 17 cluster with 40+ RLS-hardened tables, 7 private Storage buckets, Realtime subscriptions, 6 deployed Edge Functions, WebCrypto ECDH-P256/AES-256-GCM E2EE messaging, and LiveKit SFU WebRTC client integration.',
+    designApproach:
+      'Original brushed-titanium metallic interlocking emblem with refined obsidian dark and pearl alabaster light themes, Plus Jakarta Sans + Inter + JetBrains Mono typography, safe-area inset handling, and a three-tier adaptive shell (mobile bottom bar + drawer, tablet icon rail, desktop sidebar + multi-column workspaces).',
+    developmentChallenges: [
+      'Enforcing zero-leak Row Level Security across 40+ interconnected social, messaging, moderation, and storage tables while resolving Postgres private-schema RLS helper permissions with zero Supabase Security Advisor warnings.',
+      'Guaranteeing zero horizontal overflow across 11 physical device viewport tiers (320×568 compact phones through 1366×900 desktop), validated with 53/53 automated Playwright layout assertions.',
+      'Building signed Android Release APK (14.36 MiB, apksigner v2 verified) and Google Play AAB (7.04 MiB) targeting API 29–36 alongside fail-closed server-side Edge Functions that never fabricate OTPs, AI replies, or simulated calls.',
+    ],
+    resultsAndStatus:
+      'Verified HTTP 200 live web deployment at zunivo-lake.vercel.app; signed Android Release APK v1.0.0 (15,058,524 bytes, SHA-256 & v2 apksigner verified) and Play Store AAB (7,381,089 bytes) published cleanly. External paid/reviewed providers (Twilio SMS OTP, LiveKit SFU cluster, Gemini/OpenAI keys, FCM service account, external OAuth app reviews) remain transparently gated until configured.',
+  },
   'mireva-ai': {
     problemAndObjective:
       'Shoppers and couture clients — especially in Pakistani unstitched fabric markets — struggle to visualize how unstitched shirt, trouser, dupatta, border, and neckline fabrics will look once stitched and worn on their own body without sacrificing privacy or facial identity.',
