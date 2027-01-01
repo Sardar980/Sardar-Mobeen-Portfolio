@@ -41,7 +41,7 @@ const CUSTOM_OVERRIDES: Record<string, CustomCaseStudyOverride> = {
       'Building signed Android Release APK (14.36 MiB, apksigner v2 verified) and Google Play AAB (7.04 MiB) targeting API 29–36 alongside fail-closed server-side Edge Functions that never fabricate OTPs, AI replies, or simulated calls.',
     ],
     resultsAndStatus:
-      'Verified HTTP 200 live web deployment at zunivo-lake.vercel.app; signed Android Release APK v1.0.0 (15,058,524 bytes, SHA-256 & v2 apksigner verified) and Play Store AAB (7,381,089 bytes) published cleanly. External paid/reviewed providers (Twilio SMS OTP, LiveKit SFU cluster, Gemini/OpenAI keys, FCM service account, external OAuth app reviews) remain transparently gated until configured.',
+      'Verified HTTP 200 live web deployment at zunivo-lake.vercel.app; signed Android Release APK v1.1.0 (versionCode 2, 15,075,415 bytes / 14.38 MiB, SHA-256 & v2 apksigner verified) and Play Store AAB (7,399,297 bytes / 7.06 MiB) verified online; 20/20 live two-user E2E & RLS penetration checks passed alongside 53/53 Playwright 11-viewport assertions. External provider credentials (Twilio/SMS Gateway, LiveKit SFU + TURN, free-tier cloud LLM keys, FCM, external OAuth reviews) remain honestly gated with zero automatic paid switching.',
   },
   'mireva-ai': {
     problemAndObjective:
