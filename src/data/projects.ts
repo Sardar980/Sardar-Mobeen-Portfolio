@@ -163,7 +163,7 @@ export const PROJECTS: ProjectItem[] = [
     shortDescription:
       'Premium global social communication platform uniting WebCrypto E2EE messaging, WhatsApp-style notifications & 12-control settings, Wallpaper Studio & Themes, Blocked/Blacklist controls, 195+ country SMS OTP & Google OAuth, 1:1 WebRTC/LiveKit calling, and Signed Android APK.',
     fullDescription:
-      'ZUNIVO (v1.4.0) — "One World. Every Connection." — is a production-hardened global communication and social networking platform Designed & Developed by Sardar Mobeen • Mobeen Digital Solutions. Engineered with React 19, TypeScript, Vite 6, Adaptive Multi-Device CSS (verified across 320×568 through 1366×900), Supabase (PostgreSQL 17 with 24 sequential hardened migrations, RLS-protected tables, owner-isolated push tokens, Realtime, Storage, and Edge Functions), Google OAuth + verified Resend SMTP Email Auth + TextBee Android SMS OTP with 195+ international dialing codes, permanent ZUNIVO IDs & Friend System, complete Chat Management (Pin/Mute/Archive/Forward/Delete-for-Me/Delete-for-Everyone/Clear/Delete-Chat), Wallpaper Studio (18 original artworks + custom upload), Blocked Users & Blacklist Management, WhatsApp-style FCM HTTP v1 notification architecture with 7 Android channels & studio tones, and Capacitor 7 compiled for Android 10–16 (API 29–36).',
+      'ZUNIVO (v1.4.1) — "One World. Every Connection." — is a production-hardened global communication and social networking platform Designed & Developed by Sardar Mobeen • Mobeen Digital Solutions. Engineered with React 19, TypeScript, Vite 6, Adaptive Multi-Device CSS (verified across 320×568 through 1366×900), Supabase (PostgreSQL 17 with 24 sequential hardened migrations, RLS-protected tables, owner-isolated push tokens, Realtime, Storage, and Edge Functions), Google OAuth + verified Resend SMTP Email Auth + TextBee Android SMS OTP with 195+ international dialing codes, permanent ZUNIVO IDs & Friend System, complete Chat Management (Pin/Mute/Archive/Forward/Delete-for-Me/Delete-for-Everyone/Clear/Delete-Chat), Wallpaper Studio (18 original artworks + custom upload), Blocked Users & Blacklist Management, compiled Firebase Cloud Messaging (FCM HTTP v1) notification architecture with 7 Android channels, deterministic priority-100 messaging service & studio tones, and Capacitor 7 compiled for Android 10–16 (API 29–36).',
     category: 'Full-Stack & SaaS',
     status: 'Live + Android APK',
     featured: true,
@@ -177,16 +177,16 @@ export const PROJECTS: ProjectItem[] = [
     githubRepoName: 'zunivo',
     githubUrl: 'https://github.com/Sardar980/zunivo',
     liveDemoUrl: 'https://zunivo-lake.vercel.app',
-    releaseUrl: 'https://github.com/Sardar980/zunivo/releases/tag/v1.4.0',
+    releaseUrl: 'https://github.com/Sardar980/zunivo/releases/tag/v1.4.1',
     androidApkUrl:
-      'https://drive.usercontent.google.com/download?id=1rYsJEpwTYELMUCIhU2aTECTv84J3AZFt&export=download&confirm=t',
+      'https://drive.usercontent.google.com/download?id=1Pr7oqoCplcy6tEkd19TXdnXHTs6vwJnl&export=download&confirm=t',
     androidApkPreviewUrl:
-      'https://drive.google.com/file/d/1rYsJEpwTYELMUCIhU2aTECTv84J3AZFt/view?usp=sharing',
-    androidApkLabel: 'Download Signed APK v1.4.0 (28.43 MB / 27.11 MiB)',
-    version: 'v1.4.0',
+      'https://drive.google.com/file/d/1Pr7oqoCplcy6tEkd19TXdnXHTs6vwJnl/view?usp=sharing',
+    androidApkLabel: 'Download Signed APK v1.4.1 (28.43 MB / 27.11 MiB)',
+    version: 'v1.4.1',
     packageName: 'com.mobeendigitalsolutions.zunivo',
-    apkSize: '28.43 MB / 27.11 MiB (28,428,527 bytes)',
-    apkSha256: '1dcd6ace0b0ba97b6801d4297bbe78523c69d1a00984955db4b649396405f5ff',
+    apkSize: '28.43 MB / 27.11 MiB (28,431,223 bytes)',
+    apkSha256: '27784a10bd030821e8a7b9b98da16c8236fb140d737033026f43e747b56eef47',
     apkBuildType: 'Signed Release APK',
     apkReleaseDate: 'January 1, 2027',
     liveVerifiedDate: 'January 1, 2027',
@@ -197,7 +197,7 @@ export const PROJECTS: ProjectItem[] = [
       },
       {
         src: 'assets/zunivo/home-desktop.png',
-        caption: 'ZUNIVO v1.4.0 Desktop Dashboard, Adaptive Sidebar & Feed Workspace (1366×900)',
+        caption: 'ZUNIVO v1.4.1 Desktop Dashboard, Adaptive Sidebar & Feed Workspace (1366×900)',
       },
       {
         src: 'assets/zunivo/wallpaper-studio-desktop.png',
@@ -218,13 +218,13 @@ export const PROJECTS: ProjectItem[] = [
     ],
     updatedDate: 'January 1, 2027',
     highlights: [
-      'Designed & Developed by Sardar Mobeen • Mobeen Digital Solutions — Live HTTP 200 Vercel deployment & Signed Release APK v1.4.0 (28.43 MB / 27.11 MiB, versionCode 5, apksigner v2 verified) for Android 10–16 (API 29–36)',
-      'WhatsApp-style notification system: hardened FCM HTTP v1 Edge Function with event-ownership verification, 12 independent user toggles, Quiet Hours, deduplication, stale token pruning, 7 Android channels, Answer/Decline call actions & synthesized studio tones',
+      'Designed & Developed by Sardar Mobeen • Mobeen Digital Solutions — Live HTTP 200 Vercel deployment & FCM-Enabled Signed Release APK v1.4.1 (28.43 MB / 27.11 MiB, versionCode 6, apksigner v2 verified) for Android 10–16 (API 29–36)',
+      'Compiled Firebase Cloud Messaging (FCM HTTP v1): official google-services.json compiled into Android resources, live fcm-notify Edge Function with event-ownership verification, priority-100 ZunivoFirebaseMessagingService, 12 user toggles, Quiet Hours, 7 Android channels & studio tones',
       'Complete authentication & identity: live Google OAuth, verified Resend SMTP Email Auth, TextBee Android SMS OTP with 195+ international dialing codes, permanent immutable ZUNIVO IDs, Friend System, and Blocked Users & Blacklist Management',
       'Full Chat Management & Polished Wallpaper Studio: WebCrypto ECDH-P256 + AES-256-GCM E2EE, Pin/Mute/Archive/Forward, Delete for Me & Everyone, Clear/Delete Chat, 18 original ZUNIVO wallpapers, custom gallery upload, and 51/51 Playwright visual & responsive checks passed',
     ],
     disclaimer:
-      'Live SMS OTP via TextBee (verified on Pakistan +92; international SMS depends on carrier SIM routing), Resend SMTP email auth, Google OAuth, and in-app Realtime notifications are active. Background/terminated Android FCM push awaits Firebase google-services.json + FCM_SERVICE_ACCOUNT_JSON, and multi-party LiveKit SFU/TURN + cloud LLM keys require owner configuration.',
+      'Live SMS OTP via TextBee (verified on Pakistan +92; international SMS depends on carrier SIM routing), Resend SMTP email auth, Google OAuth, in-app Realtime notifications, and compiled Firebase FCM (Android google-services.json + backend FCM HTTP v1) are configured. End-to-end physical Android 10–16 device push delivery awaits on-device QA, and multi-party LiveKit SFU/TURN + cloud LLM keys require owner configuration.',
   },
   {
     id: 'mireva-ai',
