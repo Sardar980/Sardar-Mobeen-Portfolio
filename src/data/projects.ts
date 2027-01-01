@@ -53,7 +53,8 @@ export type ArtworkVariant =
   | 'careerpilot'
   | 'nooretilawat'
   | 'mireva'
-  | 'zunivo';
+  | 'zunivo'
+  | 'buildora';
 
 import type { CoverMode } from '../components/ProjectArtwork';
 
@@ -96,6 +97,65 @@ export interface ProjectItem {
 
 export const PROJECTS: ProjectItem[] = [
   // === FLAGSHIP LIVE APPLICATIONS ===
+  {
+    id: 'buildora',
+    slotNumber: '40',
+    title: 'BUILDORA — Professional No-Code Website Builder SaaS',
+    shortDescription:
+      'Production-grade no-code website builder SaaS ("CREATE WITHOUT LIMITS.") uniting a visual drag-and-drop editor with 15 modular components, live design tokens, safe CSS validation, multi-page SEO & custom 404 routing, asset management, version history & restore, live form capture, RBAC team collaboration, and an Admin Control Center.',
+    fullDescription:
+      'BUILDORA — "CREATE WITHOUT LIMITS." — is a complete professional no-code website creation platform Created by Sardar Mobeen • Mobeen Digital Solutions. Engineered with React 19, TypeScript, Vite 8, React Router v7, a bespoke Light/Dark Architectural Swiss Studio Vanilla CSS design system, and a complete Supabase backend architecture (12 normalized PostgreSQL 17 tables, strict Row Level Security policies with private helper functions, upsert-safe Storage bucket policies, Realtime publications, and 4 Deno Edge Functions). Supports drag-and-drop editing, layers hierarchy, undo/redo, autosave, Desktop/Tablet/Mobile responsive preview, live published routes (/site/:slug), contact form submission inbox, and free-first platform administration.',
+    category: 'Full-Stack & SaaS',
+    status: 'Live Web App',
+    featured: true,
+    artwork: 'buildora',
+    coverImage: 'assets/brands/buildora-icon.jpg',
+    coverMode: 'logo-showcase',
+    brandIcon: 'assets/brands/buildora-icon.jpg',
+    brandAccent: '#2dd4bf',
+    coverTagline: 'CREATE WITHOUT LIMITS. · Visual Website Builder SaaS',
+    technologies: ['React 19', 'TypeScript', 'Vite 8', 'Supabase RLS', 'Drag & Drop Editor', 'Design Tokens'],
+    githubRepoName: 'buildora',
+    githubUrl: 'https://github.com/Sardar980/buildora',
+    liveDemoUrl: 'https://buildora-mobeen-digital-solutions.vercel.app',
+    version: 'v1.0.0',
+    liveVerifiedDate: 'January 1, 2027',
+    galleryImages: [
+      {
+        src: 'assets/buildora/buildora-landing.png',
+        caption: 'BUILDORA Editorial Studio Landing Page & Template Architecture (1366×860)',
+      },
+      {
+        src: 'assets/buildora/buildora-editor.png',
+        caption: '3-Pane Visual Drag-and-Drop Website Editor with Palette, Live Canvas & Property Inspector',
+      },
+      {
+        src: 'assets/buildora/buildora-projects.png',
+        caption: 'Multi-Project Workspace Dashboard with Search, Status Filters, Versioning & Publish Controls',
+      },
+      {
+        src: 'assets/buildora/buildora-published.png',
+        caption: 'Live Published Website Route with Interactive Contact Form Capture & Pricing Sections',
+      },
+      {
+        src: 'assets/buildora/buildora-admin.png',
+        caption: 'RBAC Admin Control Center with Storage Monitoring, Activity Audit Logs & Free-First Quotas',
+      },
+      {
+        src: 'assets/buildora/buildora-mobile.png',
+        caption: 'Verified Zero-Overflow Mobile Responsive Workspace (390×844)',
+      },
+    ],
+    updatedDate: 'January 1, 2027',
+    highlights: [
+      'Created by Sardar Mobeen • Mobeen Digital Solutions — Live on Vercel with 4/4 Vitest unit suites and 20/20 Playwright end-to-end QA checks passing with zero console errors',
+      'Visual Drag-and-Drop Editor with 15 component types (Header, Hero, Cards, Pricing, Testimonials, Gallery, Sidebar, Forms, Video, Footer, etc.), Layers hierarchy, Undo/Redo, Autosave, and Desktop/Tablet/Mobile responsive preview',
+      'Global Design System with curated color palettes, typography controls, Light/Dark editor themes, and a Safe Custom CSS Validator that blocks @import, javascript:, and expression() injection while scoping styles cleanly',
+      'Full Supabase SQL migrations (12 normalized tables, strict RLS, Storage upsert policies, 4 Deno Edge Functions), Asset Manager with in-place replacement, Form Submissions Inbox, RBAC Team Invitations, and Admin Control Center',
+    ],
+    disclaimer:
+      'Complete Supabase SQL migrations, RLS policies, Storage policies, and 4 Edge Functions are included and ready for instant cloud attachment via VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY; the live demo runs seamlessly in persistent Local Sandbox Mode while free-tier Supabase slots are reserved for ZUNIVO and MIRÉVA AI.',
+  },
   {
     id: 'zunivo',
     slotNumber: '39',
