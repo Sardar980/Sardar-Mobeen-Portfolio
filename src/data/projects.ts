@@ -105,7 +105,7 @@ export const PROJECTS: ProjectItem[] = [
     shortDescription:
       'Production-ready Pakistani-rooted, international-ready multi-vendor marketplace ("Everything You Love. One Marketplace.") uniting 6 departments & 45 dynamic subcategories, Amazon Creators API v3 / Daraz / Alibaba B2B Sourcing Hubs, Universal Search, Smart Shopping Assistant, Group Buying, Trust Center, Communities, Rewards, isolated buyer/seller accounts, and a Super Admin Control Center.',
     fullDescription:
-      'VELORA — "Everything You Love. One Marketplace." — is a complete multi-vendor e-commerce ecosystem Created by Sardar Mobeen • Mobeen Digital Solutions. Engineered with React 19, TypeScript, Vite 6, Tailwind CSS v4, Light/Dark & EN/UR themes, custom studio visuals, and a 4-migration Supabase PostgreSQL 17 architecture (44 normalized RLS-protected tables, private security helpers, atomic multi-vendor checkout RPC, HMAC-SHA256 webhook verification, and 6 Deno Edge Functions including official Amazon Creators API v3 OAuth 2.0 / LwA, SP-API, Daraz, Alibaba, and Resend transactional email adapters). Features strict per-user account & cart isolation, expiring single-use password recovery, complete shipping/billing Address Book, Universal Wishlist Collections, Cross-Marketplace Comparison, Alibaba Landed Import Cost Estimator, Smart Shopping Assistant, Group Buying, Authenticity & Trust Center, Shopping Communities, VELORA Rewards, and Super Admin API health & audit governance.',
+      'VELORA — "Everything You Love. One Marketplace." — is a complete multi-vendor e-commerce ecosystem Created by Sardar Mobeen • Mobeen Digital Solutions. Engineered with React 19, TypeScript, Vite 6, Tailwind CSS v4, Light/Dark & EN/UR themes, custom studio visuals, live Vercel Serverless Functions (/api/health, /api/email/send, /api/integrations/{amazon,daraz,alibaba}, /api/payments/verify), and a 4-migration Supabase PostgreSQL 17 architecture (44 normalized RLS-protected tables, private security helpers, atomic multi-vendor checkout RPC, and 6 Deno Edge Functions). Features a real server-side Gmail OAuth 2.0 / SMTP transactional email engine with 12 responsive VELORA HTML templates, deduplication & rate limiting; official Amazon Creators API v3 (OAuth 2.0 / LwA — PA-API 5.0 retired), SP-API, Daraz Open Platform HMAC-SHA256, and Alibaba Open Platform B2B adapters; approval-gated COD, JazzCash, Easypaisa & Stripe server-side verifiers; isolated per-user accounts/carts/addresses; Universal Search, Smart Shopping Assistant, Group Buying, Trust Center, Communities, VELORA Rewards, and Super Admin live readiness & audit governance.',
     category: 'Full-Stack & SaaS',
     status: 'Live Web App',
     featured: true,
@@ -115,11 +115,11 @@ export const PROJECTS: ProjectItem[] = [
     brandIcon: 'assets/brands/velora-icon.jpg',
     brandAccent: '#0f6b4e',
     coverTagline: 'Everything You Love. One Marketplace. · Multi-Vendor + Global Bridges',
-    technologies: ['React 19', 'TypeScript', 'Tailwind CSS v4', 'Supabase RLS', 'Amazon Creators v3', 'Multi-Vendor'],
+    technologies: ['React 19', 'TypeScript', 'Tailwind CSS v4', 'Vercel API', 'Supabase RLS', 'Gmail / Amazon v3'],
     githubRepoName: 'velora',
     githubUrl: 'https://github.com/Sardar980/velora',
     liveDemoUrl: 'https://velora-beige-mu.vercel.app',
-    version: 'v2.0.0',
+    version: 'v2.1.0',
     liveVerifiedDate: 'January 2, 2027',
     galleryImages: [
       {
@@ -141,13 +141,13 @@ export const PROJECTS: ProjectItem[] = [
     ],
     updatedDate: 'January 2, 2027',
     highlights: [
-      'Created by Sardar Mobeen • Mobeen Digital Solutions — Live on Vercel with 19/19 Vitest security & engine tests, 0 TypeScript/Oxlint issues, clean secret/PA-API scan, and verified zero-overflow 390px mobile + two-account isolation live browser QA',
-      'Dedicated Amazon Creators API v3 (OAuth 2.0 / LwA — PA-API 5.0 retired), Daraz.pk, and Alibaba B2B Sourcing Hubs + Universal Cross-Marketplace Search with honest API credential status and zero fabricated prices',
-      'Complete Buyer & Seller Ecosystem: isolated per-user carts/addresses/orders, expiring single-use password recovery, MFA/session revocation, atomic multi-vendor order splitting, Seller Portal with CSV import & Payout Ledger, and Super Admin API/Trust Control Center',
-      '12 Real Marketplace Differentiators: Smart Shopping Assistant & Pakistan Size Guide, Universal Wishlist Collections, Cross-Marketplace Comparison, Group Buying, Gift Registry, Authenticity & Trust Center, Shopping Communities, VELORA Rewards, and 44-table Supabase RLS architecture',
+      'Created by Sardar Mobeen • Mobeen Digital Solutions — Live on Vercel (v2.1.0) with 29/29 Vitest security, engine & live-integration tests, 0 TypeScript/Oxlint issues, clean secret & PA-API scan, and verified zero-overflow 390px mobile + two-account isolation live browser QA',
+      'Live Vercel Serverless APIs (/api/health, /api/email/send, /api/integrations/{amazon,daraz,alibaba}, /api/payments/verify) with Gmail OAuth 2.0 / SMTP engine (12 branded HTML templates, dedup, rate limiting & retries) plus Super Admin live readiness & email test probe',
+      'Official Amazon Creators API v3 (OAuth 2.0 / LwA — deprecated PA-API 5.0 never used), SP-API, Daraz Open Platform (HMAC-SHA256), and Alibaba Open Platform B2B adapters alongside approval-gated COD, JazzCash, Easypaisa & Stripe server-side payment verifiers',
+      'Complete Buyer/Seller Ecosystem & 12 Differentiators: isolated per-user carts/addresses/orders, expiring password recovery, atomic multi-vendor checkout, Seller Portal with CSV import & Payout Ledger, Smart Shopping Assistant, Group Buying, Trust Center, Communities, Rewards, and 44-table Supabase RLS architecture',
     ],
     disclaimer:
-      'Complete Supabase PostgreSQL migrations (44 RLS-protected tables across 4 additive migrations, atomic checkout RPC, and 6 Edge Functions) are ready for live cloud attachment via VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY; the live deployment transparently operates in Local Sandbox Mode while free-tier Supabase slots remain reserved for ZUNIVO and MIRÉVA AI, and external Amazon/Daraz/Alibaba APIs remain in curated reference-link mode until official API credentials are supplied.',
+      'Complete Supabase PostgreSQL migrations (44 RLS-protected tables across 4 additive migrations, atomic checkout RPC, and 6 Edge Functions) and live Vercel Serverless API endpoints are deployed and verified; Local Sandbox Mode stays safely active while free-tier Supabase project slots remain reserved for ZUNIVO and MIRÉVA AI, and live Gmail delivery, Amazon/Daraz/Alibaba API calls, and online payment charges remain honestly credential- and approval-gated until official secrets are added in Vercel.',
   },
   {
     id: 'buildora',
