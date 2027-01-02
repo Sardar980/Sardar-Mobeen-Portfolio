@@ -229,16 +229,16 @@ export const PROJECTS: ProjectItem[] = [
     githubRepoName: 'zunivo',
     githubUrl: 'https://github.com/Sardar980/zunivo',
     liveDemoUrl: 'https://zunivo-lake.vercel.app',
-    releaseUrl: 'https://github.com/Sardar980/zunivo/releases/tag/v4.0.0',
+    releaseUrl: 'https://github.com/Sardar980/zunivo/releases/tag/v4.0.1',
     androidApkUrl:
-      'https://drive.usercontent.google.com/download?id=123Cz4wBtPCUAySnf0YpAESYCUY08mV7k&export=download&confirm=t',
+      'https://drive.usercontent.google.com/download?id=1FPWuT-WGC4JXLcI6Nu9gtYKuEWuX14Hl&export=download&confirm=t',
     androidApkPreviewUrl:
-      'https://drive.google.com/file/d/123Cz4wBtPCUAySnf0YpAESYCUY08mV7k/view?usp=sharing',
-    androidApkLabel: 'Download Signed APK v4.0.0 (30.68 MB / 29.26 MiB)',
-    version: 'v4.0.0',
+      'https://drive.google.com/file/d/1FPWuT-WGC4JXLcI6Nu9gtYKuEWuX14Hl/view?usp=sharing',
+    androidApkLabel: 'Download Signed APK v4.0.1 (30.68 MB / 29.26 MiB)',
+    version: 'v4.0.1',
     packageName: 'com.mobeendigitalsolutions.zunivo',
-    apkSize: '30.68 MB / 29.26 MiB (30,679,263 bytes)',
-    apkSha256: '9052500722691384a61c58760b6c1adf3d091f1808f7e7ae2499190deb7efbf3',
+    apkSize: '30.68 MB / 29.26 MiB (30,684,971 bytes)',
+    apkSha256: 'b9c62c299dedc3f0776c6ed9191dccfaad13e09d4d5f49827988d564c792e636',
     apkBuildType: 'Signed Release APK',
     apkReleaseDate: 'January 2, 2027',
     liveVerifiedDate: 'January 2, 2027',
@@ -249,15 +249,15 @@ export const PROJECTS: ProjectItem[] = [
       },
       {
         src: 'assets/zunivo/v40-desktop-home-amoled.png',
-        caption: 'ZUNIVO v4.0.0 True AMOLED OLED Dashboard with Innovation Studio, WebRTC Calls & E2EE Discovery (1366×900)',
+        caption: 'ZUNIVO v4.0.1 True AMOLED OLED Dashboard with Innovation Studio, WebRTC Calls & E2EE Discovery (1366×900)',
       },
       {
         src: 'assets/zunivo/v40-wallpaper-studio-amoled.png',
-        caption: 'ZUNIVO v4.0.0 Wallpaper & Themes Studio — AMOLED Mode, Text Scaling, Accent Colors & Custom Gradient Creator',
+        caption: 'ZUNIVO v4.0.1 Wallpaper & Themes Studio — AMOLED Mode, Text Scaling, Accent Colors & Custom Gradient Creator',
       },
       {
         src: 'assets/zunivo/v40-mobile-drawer.png',
-        caption: 'ZUNIVO v4.0.0 Categorized Mobile Navigation Drawer with Innovation Studio & Privacy Control Room (390×844)',
+        caption: 'ZUNIVO v4.0.1 Categorized Mobile Navigation Drawer with Innovation Studio & Privacy Control Room (390×844)',
       },
       {
         src: 'assets/zunivo/v31-desktop-footer.png',
@@ -270,10 +270,10 @@ export const PROJECTS: ProjectItem[] = [
     ],
     updatedDate: 'January 2, 2027',
     highlights: [
-      'Designed & Developed by Sardar Mobeen • Mobeen Digital Solutions — Live HTTP 200 Vercel deployment & FCM-Enabled Signed Release APK v4.0.0 (30.68 MB / 29.26 MiB, versionCode 10, apksigner v2 & byte-for-byte SHA-256 verified) for Android 10–16',
-      'Real Native Android MediaProjection → WebRTC Screen Sharing: eliminated the WebView placeholder by streaming MediaProjection VirtualDisplay + ImageReader frames via HTMLCanvasElement.captureStream(0) + requestFrame() as a real outgoing WebRTC MediaStreamTrack with voice-to-screen SDP renegotiation, Pause/Resume/Stop, screen-lock auto-pause & fullscreen remote viewer (verified via two-peer Chromium WebRTC loopback)',
-      '10-Module Exclusive Innovation Studio (Migration 030, 8 new RLS tables + Realtime): Live Language Bridge, Opt-In AI Memory, Live Collaboration Canvas, Time Capsule 2.0, Consent-Enforced AI Meeting Intelligence, Digital Identity QR Card, Live Social Events (RSVP & Q&A), Private Life Timeline, Cross-Device Universal Share Hub, Privacy Control Room & Personal Reminders',
-      'Verified Production Engineering: 58/58 Vitest tests (9/9 files), live multi-user Supabase RLS & consent-constraint E2E suite (0 security advisor errors), frontend secret scan clean & 78/78 Playwright 6-viewport × 13-route responsive + AMOLED checks passed',
+      'Designed & Developed by Sardar Mobeen • Mobeen Digital Solutions — Live HTTP 200 Vercel deployment & FCM-Enabled Signed Release APK v4.0.1 (30.68 MB / 29.26 MiB, versionCode 11, apksigner v2 & byte-for-byte SHA-256 verified) for Android 10–16',
+      'Zero-Loss Multi-Device E2EE v2.1 & Key Recovery (Migration 031): Android Keystore + IndexedDB versioned Keyring preserving keys across re-login, zero-silent-trust QR/8-digit pairing with ECDH v1+v2 history sync, historical public key directory, instant revocation & zero-knowledge PBKDF2-SHA-256 (310k) + AES-256-GCM + HMAC-SHA-256 Encrypted Key Backup',
+      'Real Native Android MediaProjection → WebRTC Screen Sharing & 10-Module Innovation Studio: native VirtualDisplay/ImageReader WebRTC track bridge with voice-to-screen renegotiation + Live Language Bridge, Opt-In AI Memory, Collaboration Canvas, Time Capsule 2.0, Consent-Enforced Meeting Intelligence, Digital ID Card, Events, Life Timeline, Share Hub & Privacy Control Room',
+      'Verified Production Engineering: 63/63 Vitest tests (10/10 files including all 12 E2EE key recovery scenarios), live multi-user Supabase RLS & RPC E2E suite (0 security advisor errors), real-secret scan clean & Playwright responsive + WebRTC checks passed',
     ],
     disclaimer:
       'Live SMS OTP via TextBee (verified on Pakistan +92; international SMS depends on carrier SIM routing), Resend SMTP email auth, Google OAuth, Multi-Device E2EE v2, WebRTC screen-share track loopback, and compiled Firebase FCM (Android google-services.json + backend FCM HTTP v1) are configured and verified. Physical Android hardware QA (on-device MediaProjection outside-app capture, APK install/upgrade, two-device live calling, QR camera linking, and background FCM push delivery) requires physical Android 10–16 hardware; large 50–100 user meetings require self-hosted LiveKit SFU + Coturn TURN.',
