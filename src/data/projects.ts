@@ -54,7 +54,8 @@ export type ArtworkVariant =
   | 'nooretilawat'
   | 'mireva'
   | 'zunivo'
-  | 'buildora';
+  | 'buildora'
+  | 'velora';
 
 import type { CoverMode } from '../components/ProjectArtwork';
 
@@ -97,6 +98,57 @@ export interface ProjectItem {
 
 export const PROJECTS: ProjectItem[] = [
   // === FLAGSHIP LIVE APPLICATIONS ===
+  {
+    id: 'velora',
+    slotNumber: '41',
+    title: 'VELORA — Ultimate Multi-Category Multi-Vendor Marketplace',
+    shortDescription:
+      'Production-ready Pakistani-rooted, international-ready multi-vendor e-commerce marketplace ("Everything You Love. One Marketplace.") uniting 6 flagship departments & 45 dynamic subcategories, atomic multi-vendor order splitting, PKR Cash on Delivery, Fresh Grocery delivery rules, Style Studio, Seller Portal with CSV bulk import, Delivery Hub, and a Super Admin Control Center.',
+    fullDescription:
+      'VELORA — "Everything You Love. One Marketplace." — is a complete multi-vendor e-commerce platform Created by Sardar Mobeen • Mobeen Digital Solutions. Built with React 19, TypeScript, Vite 6, Tailwind CSS v4, Light/Dark & EN/UR themes, custom studio photography, and a full Supabase PostgreSQL 17 architecture (28 normalized tables, strict RLS policies with private security helpers, upsert-safe Storage buckets, atomic multi-vendor checkout RPC with FOR UPDATE inventory locks, HMAC-SHA256 payment webhook verification, and 3 Deno Edge Functions). Features Pakistani Rupee (PKR) Cash on Delivery, configurable delivery zones, perishable grocery rules & time slots, Shop the Look & Style Studio, Product Comparison, Smart Wishlist Price Alerts, Gift Registries, Wholesale B2B RFQs, Amazon/Daraz/Alibaba reference links with disclosure, and a secure owner-bootstrapped Super Admin Control Center.',
+    category: 'Full-Stack & SaaS',
+    status: 'Live Web App',
+    featured: true,
+    artwork: 'velora',
+    coverImage: 'assets/brands/velora-icon.jpg',
+    coverMode: 'logo-showcase',
+    brandIcon: 'assets/brands/velora-icon.jpg',
+    brandAccent: '#0f6b4e',
+    coverTagline: 'Everything You Love. One Marketplace. · Multi-Vendor Commerce',
+    technologies: ['React 19', 'TypeScript', 'Tailwind CSS v4', 'Supabase RLS', 'Multi-Vendor Splitting', 'PKR COD'],
+    githubRepoName: 'velora',
+    githubUrl: 'https://github.com/Sardar980/velora',
+    liveDemoUrl: 'https://velora-beige-mu.vercel.app',
+    version: 'v1.0.0',
+    liveVerifiedDate: 'January 2, 2027',
+    galleryImages: [
+      {
+        src: 'assets/velora/velora-hero.jpg',
+        caption: 'VELORA Warm Ivory, Charcoal & Emerald Editorial Hero Collection',
+      },
+      {
+        src: 'assets/velora/velora-fashion.jpg',
+        caption: 'Pakistani Heritage Raw Silk, Peshawari Footwear & Horology Collection',
+      },
+      {
+        src: 'assets/velora/velora-grocery.jpg',
+        caption: 'Fresh Pakistani Food & Grocery with Perishable, Expiry & Metro Slot Rules',
+      },
+      {
+        src: 'assets/velora/velora-wholesale.jpg',
+        caption: 'B2B Export Wholesale Lots — Multani Blue Pottery, Kashmiri Pashmina & Copperware',
+      },
+    ],
+    updatedDate: 'January 2, 2027',
+    highlights: [
+      'Created by Sardar Mobeen • Mobeen Digital Solutions — Live on Vercel with 11/11 Vitest engine tests, 0 TypeScript/Oxlint issues, and live browser QA verification',
+      '6 Flagship Departments & 45 Subcategories (Fashion, Electronics, Beauty, Food & Grocery, Home & Lifestyle, Business/Wholesale) managed dynamically by Super Admin without code changes',
+      'Atomic Multi-Vendor Checkout Engine with idempotency duplicate-order prevention, inventory reservation & stock deduction, automatic per-seller order splitting, commission ledger, and printable PKR invoices',
+      'Full Supabase PostgreSQL 17 backend architecture (28 tables, strict RLS, upsert-safe Storage buckets, SQL-only Super Admin bootstrap, 3 Edge Functions) with transparent Local Sandbox Mode while free-tier slots remain reserved for ZUNIVO and MIRÉVA AI',
+    ],
+    disclaimer:
+      'Complete Supabase PostgreSQL migrations (28 tables, strict RLS, atomic checkout RPC, and 3 Edge Functions) are included for instant cloud attachment via VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY; the live deployment runs in transparent Local Sandbox Mode until a dedicated Supabase project is provisioned, and online gateways remain strictly in sandbox mode.',
+  },
   {
     id: 'buildora',
     slotNumber: '40',
