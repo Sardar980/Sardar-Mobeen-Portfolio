@@ -55,7 +55,8 @@ export type ArtworkVariant =
   | 'mireva'
   | 'zunivo'
   | 'buildora'
-  | 'velora';
+  | 'velora'
+  | 'mobeenstudio';
 
 import type { CoverMode } from '../components/ProjectArtwork';
 
@@ -98,6 +99,55 @@ export interface ProjectItem {
 
 export const PROJECTS: ProjectItem[] = [
   // === FLAGSHIP LIVE APPLICATIONS ===
+  {
+    id: 'mobeen-studio',
+    slotNumber: '42',
+    title: 'MOBEEN STUDIO — Online Graphic Design Studio',
+    shortDescription:
+      'Premium dark-themed online graphic design workspace ("Create. Design. Inspire.") featuring a custom HTML5 Canvas 2D editor, 16 editable templates across 8 social & marketing categories, reusable Brand Kit, 60-step undo/redo, layer management, IndexedDB local persistence, and high-resolution 1x/2x/3x PNG & JPG export.',
+    fullDescription:
+      'MOBEEN STUDIO — "Create. Design. Inspire." — is a complete browser-based graphic design studio Designed & Developed by Sardar Mobeen • Mobeen Digital Solutions. Built with React 19, TypeScript, Vite 8, Tailwind CSS v4, Lucide React, and a deterministic high-resolution HTML5 Canvas 2D rendering engine. Creators can launch calibrated presets or custom canvas sizes, customize 16 editable multi-layer templates across 8 categories (Instagram Posts, Instagram Stories, Facebook Posts, YouTube Thumbnails, WhatsApp Statuses, Business Ads, Event Posters, and Educational Announcements), edit 14 Google Fonts with inline double-click typography controls, insert vector shapes and uploaded images, manipulate elements with 8-point resize handles, smooth rotation, and smart center/edge snap guides, organize layers, store reusable brand colors, logos, and font preferences in the Brand Kit, persist designs locally via IndexedDB + localStorage across browser refreshes, and export crisp 1x/2x/3x PNG and JPG files with live output verification.',
+    category: 'Web Apps & Tools',
+    status: 'Live Web App',
+    featured: true,
+    artwork: 'mobeenstudio',
+    coverImage: 'assets/mobeen-studio/mobeen-studio-editor.png',
+    coverMode: 'photo',
+    brandIcon: 'assets/brands/mobeen-studio-icon.svg',
+    brandAccent: '#f59e0b',
+    coverTagline: 'Create. Design. Inspire. · Canvas Editor, 16 Templates & HD Export',
+    technologies: ['React 19', 'TypeScript', 'Vite 8', 'Tailwind CSS v4', 'HTML5 Canvas 2D', 'IndexedDB'],
+    githubRepoName: 'mobeen-studio',
+    githubUrl: 'https://github.com/Sardar980/mobeen-studio',
+    liveDemoUrl: 'https://mobeen-studio.vercel.app',
+    version: 'v1.0.0',
+    liveVerifiedDate: 'January 2, 2027',
+    galleryImages: [
+      {
+        src: 'assets/mobeen-studio/mobeen-studio-editor.png',
+        caption: 'MOBEEN STUDIO Interactive Canvas Editor with Layers Panel, Selection Handles & Typography Inspector',
+      },
+      {
+        src: 'assets/mobeen-studio/mobeen-studio-dashboard.png',
+        caption: 'Dark Obsidian Studio Dashboard with Quick Format Presets, Recent Designs & Workspace Metrics',
+      },
+      {
+        src: 'assets/mobeen-studio/mobeen-studio-templates.png',
+        caption: '16 Handcrafted Editable Templates Across 8 Social Media, Poster & Business Categories',
+      },
+      {
+        src: 'assets/mobeen-studio/mobeen-studio-brandkit.png',
+        caption: 'Reusable Brand Kit for Brand Colors, Uploaded Logos & Typography Preferences',
+      },
+    ],
+    updatedDate: 'January 2, 2027',
+    highlights: [
+      'Designed & Developed by Sardar Mobeen • Mobeen Digital Solutions — Live on Vercel at mobeen-studio.vercel.app with zero TypeScript errors, zero Oxlint warnings, and end-to-end Playwright browser QA passing across desktop and mobile viewports',
+      'Custom DPR-aware HTML5 Canvas 2D rendering engine with 14 Google Fonts, 9 vector shapes, image uploads, 8-point resizing, smooth rotation, smart alignment snap guides, inline text editing, full layer stack management, and 60-step Undo/Redo',
+      '16 studio-grade editable templates covering Instagram Posts, Instagram Stories, Facebook Posts, YouTube Thumbnails, WhatsApp Statuses, Business Ads, Event Posters, and Educational Announcements',
+      'Reusable Brand Kit (colors, logos, typography), IndexedDB + localStorage persistent workspace surviving browser refreshes, and verified high-resolution 1x/2x/3x PNG & JPG exports',
+    ],
+  },
   {
     id: 'velora',
     slotNumber: '41',

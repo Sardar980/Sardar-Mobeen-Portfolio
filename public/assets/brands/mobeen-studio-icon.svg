@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="24" y1="24" x2="488" y2="488" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#171C28"/>
+      <stop offset="55%" stop-color="#0E1118"/>
+      <stop offset="100%" stop-color="#07090D"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="96" y1="110" x2="360" y2="410" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="45%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+    <linearGradient id="teal" x1="270" y1="120" x2="416" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5EEAD4"/>
+      <stop offset="55%" stop-color="#14B8A6"/>
+      <stop offset="100%" stop-color="#0E7490"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="16" y1="16" x2="496" y2="496" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.6"/>
+      <stop offset="50%" stop-color="#94A3B8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#14B8A6" stop-opacity="0.55"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#bg)" stroke="url(#rim)" stroke-width="8"/>
+  <!-- Subtle studio registration corner ticks -->
+  <path d="M72 96V72H96" stroke="#F59E0B" stroke-opacity="0.32" stroke-width="4" stroke-linecap="round"/>
+  <path d="M440 96V72H416" stroke="#14B8A6" stroke-opacity="0.32" stroke-width="4" stroke-linecap="round"/>
+  <path d="M72 416V440H96" stroke="#F59E0B" stroke-opacity="0.32" stroke-width="4" stroke-linecap="round"/>
+  <path d="M440 416V440H416" stroke="#14B8A6" stroke-opacity="0.32" stroke-width="4" stroke-linecap="round"/>
+  <!-- Left structural column -->
+  <path d="M104 388V148L164 148V388H104Z" fill="url(#gold)"/>
+  <!-- Center folded studio chevron ribbon -->
+  <path d="M104 148H166L256 254L346 148H408L256 324L104 148Z" fill="url(#gold)"/>
+  <!-- Right structural teal column with bevel cut -->
+  <path d="M348 148H408V388H348V242L284 316V238L348 148Z" fill="url(#teal)"/>
+  <!-- Pen-nib studio apex jewel -->
+  <path d="M256 76L288 126L256 176L224 126L256 76Z" fill="#FEF3C7"/>
+  <circle cx="256" cy="126" r="11" fill="#0B0E14"/>
+  <!-- Base precision rule -->
+  <rect x="196" y="366" width="120" height="14" rx="7" fill="#334155" fill-opacity="0.7"/>
+  <rect x="224" y="366" width="64" height="14" rx="7" fill="url(#teal)"/>
+</svg>

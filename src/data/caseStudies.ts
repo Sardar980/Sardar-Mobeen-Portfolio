@@ -28,6 +28,21 @@ interface CustomCaseStudyOverride {
 }
 
 const CUSTOM_OVERRIDES: Record<string, CustomCaseStudyOverride> = {
+  'mobeen-studio': {
+    problemAndObjective:
+      'Creators, marketers, and small businesses frequently rely on heavy, paywalled online graphic design tools to produce social posts, thumbnails, posters, and brand campaigns — needing a fast, distraction-free dark studio with real high-resolution export and offline-resilient persistence.',
+    solutionAndImplementation:
+      'Engineered MOBEEN STUDIO ("Create. Design. Inspire.") with React 19, TypeScript, Vite 8, Tailwind CSS v4, Lucide React, and a custom deterministic HTML5 Canvas 2D render engine. Built a complete studio dashboard, 16 editable multi-layer templates across 8 categories, direct canvas manipulation (drag with smart center/edge snap guides, 8-point resize, smooth rotation, inline double-click text editing), 14 Google Fonts, 9 vector shapes, image uploads, full layer stack management, 60-step Undo/Redo, a reusable Brand Kit, IndexedDB + localStorage persistence, and verified 1x/2x/3x PNG & JPG exports.',
+    designApproach:
+      'Original geometric amber-gold and studio-teal monogram identity set inside an obsidian dark workspace (#0B0D12) with elevated hairline panels, JetBrains Mono technical readouts, Plus Jakarta Sans UI hierarchy, and responsive desktop/mobile drawers.',
+    developmentChallenges: [
+      'Building a unified Canvas 2D rendering pipeline shared identically by the live Retina-DPR stage, live template thumbnails, and 1x/2x/3x PNG/JPG export engine so exported graphics match the editor pixel-for-pixel.',
+      'Handling rotated-element hit-testing, 8-handle resizing, center/edge snap alignment guides, and pointer-capture gestures smoothly across both desktop mice and touch screens.',
+      'Persisting multi-layer designs, rendered preview thumbnails, Brand Kit logos, and user-uploaded images reliably across browser refreshes using IndexedDB with localStorage fallback.',
+    ],
+    resultsAndStatus:
+      'Live on Vercel at https://mobeen-studio.vercel.app (HTTP 200 verified) and open-sourced at https://github.com/Sardar980/mobeen-studio. Verified with 0 TypeScript errors, 0 Oxlint warnings, and full Playwright E2E browser testing covering dashboard navigation, template customization, drag/resize, undo/redo, image upload, verified 2160×2160 PNG & JPG downloads, browser-refresh persistence, and responsive mobile layout.',
+  },
   zunivo: {
     problemAndObjective:
       'Modern users juggle fragmented apps for encrypted messaging, calling, screen sharing, AI productivity, short videos, stories, and communities — often suffering from broken Android WebView screen sharing, single-device encryption limits, or cluttered navigation.',

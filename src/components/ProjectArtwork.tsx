@@ -53,6 +53,7 @@ const VARIANT_PALETTES: Record<ArtworkVariant, { bg: string; a: string; b: strin
   zunivo: { bg: '#080b12', a: '#60a5fa', b: '#cbd5e1', glow: 'rgba(59,130,246,0.32)' },
   buildora: { bg: '#0c1314', a: '#2dd4bf', b: '#d95d39', glow: 'rgba(13,110,110,0.34)' },
   velora: { bg: '#141615', a: '#0f6b4e', b: '#c8a96a', glow: 'rgba(15,107,78,0.34)' },
+  mobeenstudio: { bg: '#0b0d12', a: '#f59e0b', b: '#14b8a6', glow: 'rgba(245,158,11,0.34)' },
 };
 
 /**
