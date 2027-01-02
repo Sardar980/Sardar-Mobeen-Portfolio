@@ -346,13 +346,11 @@ export function LiveAppsSection({ onSelectProject, onOpenCaseStudy }: LiveAppsSe
         <div className="mt-8 grid grid-cols-1 gap-4 sm:mt-10 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
           {LIVE_APPLICATIONS.map((app, idx) => (
             <Reveal key={app.id} delay={(idx % 6) * 0.03} className="w-full min-w-0">
-              <article className="surface-glass-interactive group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-2xl p-3.5 sm:p-4">
-                <button
-                  type="button"
-                  onClick={() => onSelectProject(app)}
-                  className="relative block w-full cursor-pointer overflow-hidden rounded-xl text-left"
-                  aria-label={`Open details for ${app.title}`}
-                >
+              <article
+                data-project-card={app.id}
+                className="surface-glass-interactive group relative flex h-full w-full min-w-0 cursor-pointer flex-col overflow-hidden rounded-2xl p-3.5 sm:p-4"
+              >
+                <div className="relative block w-full overflow-hidden rounded-xl text-left">
                   <ProjectArtwork
                     variant={app.artwork}
                     coverImage={app.coverImage ? resolveAssetUrl(app.coverImage) : undefined}
@@ -370,7 +368,7 @@ export function LiveAppsSection({ onSelectProject, onOpenCaseStudy }: LiveAppsSe
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                     Live · 200 OK
                   </span>
-                </button>
+                </div>
 
                 <div className="mt-3.5 flex min-w-0 flex-1 flex-col sm:mt-4">
                   <div className="flex min-w-0 items-start gap-2.5 sm:items-center">
@@ -389,20 +387,32 @@ export function LiveAppsSection({ onSelectProject, onOpenCaseStudy }: LiveAppsSe
                       >
                         {app.category}
                       </p>
-                      <button
-                        type="button"
-                        onClick={() => onSelectProject(app)}
-                        className="mt-0.5 block w-full cursor-pointer break-words whitespace-normal text-left font-display text-[15px] leading-snug font-semibold text-[var(--text-primary)] transition-colors hover:text-[var(--accent-cyan)] sm:mt-0 sm:truncate sm:text-[17px]"
-                      >
-                        {app.title}
-                      </button>
+                      {app.liveDemoUrl ? (
+                        <a
+                          href={app.liveDemoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Open ${app.title} live website in a new tab`}
+                          className="mt-0.5 block w-full break-words whitespace-normal text-left font-display text-[15px] leading-snug font-semibold text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-cyan)] after:absolute after:inset-0 after:z-[1] after:content-[''] sm:mt-0 sm:truncate sm:text-[17px]"
+                        >
+                          {app.title}
+                        </a>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => onSelectProject(app)}
+                          className="mt-0.5 block w-full cursor-pointer break-words whitespace-normal text-left font-display text-[15px] leading-snug font-semibold text-[var(--text-primary)] transition-colors hover:text-[var(--accent-cyan)] sm:mt-0 sm:truncate sm:text-[17px]"
+                        >
+                          {app.title}
+                        </button>
+                      )}
                     </div>
                   </div>
                   <p className="mt-2 mb-3.5 break-words text-[12.5px] leading-relaxed text-[var(--text-muted)] sm:mt-2.5 sm:mb-4 sm:line-clamp-2 sm:text-xs">
                     {app.shortDescription}
                   </p>
 
-                  <div className="mt-auto flex flex-wrap items-center gap-2 border-t border-[var(--border-subtle)] pt-3.5">
+                  <div className="relative z-10 mt-auto flex flex-wrap items-center gap-2 border-t border-[var(--border-subtle)] pt-3.5">
                     {app.liveDemoUrl && (
                       <a
                         href={app.liveDemoUrl}
@@ -411,7 +421,7 @@ export function LiveAppsSection({ onSelectProject, onOpenCaseStudy }: LiveAppsSe
                         className="btn-primary !px-3 !py-1.5 !text-xs"
                       >
                         <Globe className="h-3.5 w-3.5 shrink-0" />
-                        Visit Live App
+                        Live Demo
                         <ExternalLink className="h-3 w-3 shrink-0 opacity-80" />
                       </a>
                     )}
@@ -429,8 +439,15 @@ export function LiveAppsSection({ onSelectProject, onOpenCaseStudy }: LiveAppsSe
                     )}
                     <button
                       type="button"
-                      onClick={() => onOpenCaseStudy(app.id)}
+                      onClick={() => onSelectProject(app)}
                       className="ml-auto inline-flex cursor-pointer items-center gap-0.5 py-1 text-[11px] font-medium text-[var(--text-muted)] hover:text-[var(--accent-cyan)]"
+                    >
+                      Details
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onOpenCaseStudy(app.id)}
+                      className="inline-flex cursor-pointer items-center gap-0.5 py-1 text-[11px] font-medium text-[var(--text-muted)] hover:text-[var(--accent-cyan)]"
                     >
                       Case Study
                       <ArrowUpRight className="h-3 w-3 shrink-0" />

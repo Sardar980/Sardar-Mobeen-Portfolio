@@ -172,47 +172,83 @@ export function ProjectsSection({ onSelectProject, onOpenCaseStudy }: ProjectsSe
               <motion.article
                 layout
                 key={project.id}
+                data-archive-card={project.id}
                 initial={{ opacity: 0, y: 14, scale: 0.98 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.96 }}
                 transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                className="surface-glass-interactive group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-2xl p-3.5 sm:p-4"
+                className={`surface-glass-interactive group relative flex h-full w-full min-w-0 flex-col overflow-hidden rounded-2xl p-3.5 sm:p-4 ${
+                  project.liveDemoUrl ? 'cursor-pointer' : ''
+                }`}
               >
-                <button
-                  type="button"
-                  onClick={() => onSelectProject(project)}
-                  className="block w-full cursor-pointer text-left"
-                  aria-label={`Open details for ${project.title}`}
-                >
-                  <div className="relative overflow-hidden rounded-xl">
-                    <ProjectArtwork
-                      variant={project.artwork}
-                      coverImage={
-                        project.coverImage ? resolveAssetUrl(project.coverImage) : undefined
-                      }
-                      coverMode={project.coverMode}
-                      brandAccent={project.brandAccent}
-                      brandLabel={project.title}
-                      brandTagline={project.coverTagline || project.category}
-                      alt={`${project.title} logo and cover artwork`}
-                      className="transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
-                    <span className="absolute top-2 left-2 rounded-md border border-white/15 bg-black/70 px-1.5 py-0.5 font-mono text-[9px] font-medium text-violet-200 backdrop-blur-md sm:top-2.5 sm:left-2.5 sm:px-2 sm:text-[10px]">
-                      {project.slotNumber}
-                    </span>
-                    <span
-                      className={`absolute top-2 right-2 rounded-md border px-1.5 py-0.5 text-[9px] leading-tight font-medium backdrop-blur-md sm:top-2.5 sm:right-2.5 sm:px-2 sm:text-[10px] ${
-                        project.status.startsWith('Live')
-                          ? 'border-emerald-400/35 bg-emerald-950/80 text-emerald-200'
-                          : project.status === 'Concept / Planned'
-                            ? 'border-indigo-400/35 bg-indigo-950/80 text-indigo-200'
-                            : 'border-violet-400/35 bg-slate-950/80 text-violet-200'
-                      }`}
-                    >
-                      {project.status}
-                    </span>
+                {project.liveDemoUrl ? (
+                  <div className="block w-full text-left">
+                    <div className="relative overflow-hidden rounded-xl">
+                      <ProjectArtwork
+                        variant={project.artwork}
+                        coverImage={
+                          project.coverImage ? resolveAssetUrl(project.coverImage) : undefined
+                        }
+                        coverMode={project.coverMode}
+                        brandAccent={project.brandAccent}
+                        brandLabel={project.title}
+                        brandTagline={project.coverTagline || project.category}
+                        alt={`${project.title} logo and cover artwork`}
+                        className="transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                      <span className="absolute top-2 left-2 rounded-md border border-white/15 bg-black/70 px-1.5 py-0.5 font-mono text-[9px] font-medium text-violet-200 backdrop-blur-md sm:top-2.5 sm:left-2.5 sm:px-2 sm:text-[10px]">
+                        {project.slotNumber}
+                      </span>
+                      <span
+                        className={`absolute top-2 right-2 rounded-md border px-1.5 py-0.5 text-[9px] leading-tight font-medium backdrop-blur-md sm:top-2.5 sm:right-2.5 sm:px-2 sm:text-[10px] ${
+                          project.status.startsWith('Live')
+                            ? 'border-emerald-400/35 bg-emerald-950/80 text-emerald-200'
+                            : project.status === 'Concept / Planned'
+                              ? 'border-indigo-400/35 bg-indigo-950/80 text-indigo-200'
+                              : 'border-violet-400/35 bg-slate-950/80 text-violet-200'
+                        }`}
+                      >
+                        {project.status}
+                      </span>
+                    </div>
                   </div>
-                </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => onSelectProject(project)}
+                    className="block w-full cursor-pointer text-left"
+                    aria-label={`Open details for ${project.title}`}
+                  >
+                    <div className="relative overflow-hidden rounded-xl">
+                      <ProjectArtwork
+                        variant={project.artwork}
+                        coverImage={
+                          project.coverImage ? resolveAssetUrl(project.coverImage) : undefined
+                        }
+                        coverMode={project.coverMode}
+                        brandAccent={project.brandAccent}
+                        brandLabel={project.title}
+                        brandTagline={project.coverTagline || project.category}
+                        alt={`${project.title} logo and cover artwork`}
+                        className="transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                      <span className="absolute top-2 left-2 rounded-md border border-white/15 bg-black/70 px-1.5 py-0.5 font-mono text-[9px] font-medium text-violet-200 backdrop-blur-md sm:top-2.5 sm:left-2.5 sm:px-2 sm:text-[10px]">
+                        {project.slotNumber}
+                      </span>
+                      <span
+                        className={`absolute top-2 right-2 rounded-md border px-1.5 py-0.5 text-[9px] leading-tight font-medium backdrop-blur-md sm:top-2.5 sm:right-2.5 sm:px-2 sm:text-[10px] ${
+                          project.status.startsWith('Live')
+                            ? 'border-emerald-400/35 bg-emerald-950/80 text-emerald-200'
+                            : project.status === 'Concept / Planned'
+                              ? 'border-indigo-400/35 bg-indigo-950/80 text-indigo-200'
+                              : 'border-violet-400/35 bg-slate-950/80 text-violet-200'
+                        }`}
+                      >
+                        {project.status}
+                      </span>
+                    </div>
+                  </button>
+                )}
 
                 <div className="mt-3.5 flex min-w-0 flex-1 flex-col sm:mt-4">
                   <div className="flex min-w-0 items-start gap-2.5 sm:items-center">
@@ -231,13 +267,25 @@ export function ProjectsSection({ onSelectProject, onOpenCaseStudy }: ProjectsSe
                       >
                         {project.category}
                       </p>
-                      <button
-                        type="button"
-                        onClick={() => onSelectProject(project)}
-                        className="mt-0.5 block w-full cursor-pointer break-words whitespace-normal text-left font-display text-[15px] leading-snug font-semibold text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-cyan)] sm:mt-0 sm:truncate sm:text-[17px]"
-                      >
-                        {project.title}
-                      </button>
+                      {project.liveDemoUrl ? (
+                        <a
+                          href={project.liveDemoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Open ${project.title} live website in a new tab`}
+                          className="mt-0.5 block w-full break-words whitespace-normal text-left font-display text-[15px] leading-snug font-semibold text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-cyan)] after:absolute after:inset-0 after:z-[1] after:content-[''] sm:mt-0 sm:truncate sm:text-[17px]"
+                        >
+                          {project.title}
+                        </a>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => onSelectProject(project)}
+                          className="mt-0.5 block w-full cursor-pointer break-words whitespace-normal text-left font-display text-[15px] leading-snug font-semibold text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-cyan)] sm:mt-0 sm:truncate sm:text-[17px]"
+                        >
+                          {project.title}
+                        </button>
+                      )}
                     </div>
                   </div>
                   <p className="mt-2 break-words text-[12.5px] leading-relaxed text-[var(--text-muted)] sm:mt-2.5 sm:line-clamp-3 sm:text-xs">
@@ -255,7 +303,7 @@ export function ProjectsSection({ onSelectProject, onOpenCaseStudy }: ProjectsSe
                     ))}
                   </div>
 
-                  <div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-2.5 border-t border-[var(--border-subtle)] pt-3.5 sm:gap-2 sm:pt-4">
+                  <div className="relative z-10 mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-2.5 border-t border-[var(--border-subtle)] pt-3.5 sm:gap-2 sm:pt-4">
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
                       <button
                         type="button"
@@ -284,7 +332,8 @@ export function ProjectsSection({ onSelectProject, onOpenCaseStudy }: ProjectsSe
                           className="inline-flex items-center gap-1 rounded-lg border border-emerald-400/35 bg-emerald-500/12 px-2.5 py-1.5 text-[11px] font-medium text-emerald-300 transition-colors hover:bg-emerald-500/20"
                         >
                           <Globe className="h-3 w-3 shrink-0" />
-                          Live
+                          Live Demo
+                          <ExternalLink className="h-2.5 w-2.5 shrink-0 opacity-75" />
                         </a>
                       )}
                       {project.githubUrl ? (
